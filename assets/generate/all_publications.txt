@@ -1,3 +1,14 @@
+@online{Queissner2026DynoFluxBench,
+	title = {DynoFluxBench: Benchmarking Kinodynamic Space-Time Planners in Dynamic Environments},
+	author = {Queißner, Franz and Orthey, Andreas and Hönig, Wolfgang},
+	year = {2026},
+	eprint = {2609.18549},
+	archiveprefix = {arXiv},
+	primaryclass = {cs.RO},
+	url = {https://arxiv.org/abs/2609.18549},
+	arxiv = {https://arxiv.org/abs/2609.18549},
+}
+
 @online{Orthey2026FibrationTrees,
 	title = {Fibration Trees: A Unified Approach to Multi-Robot Motion Planning},
 	author = {Orthey, Andreas and Pokorny, Florian T. and Kavraki, Lydia E.},
