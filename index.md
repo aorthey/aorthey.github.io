@@ -2,13 +2,13 @@
 title: Home
 layout: home
 nav_order: 1
-hide_h1: true
 ---
 
-<link rel="stylesheet" href="/assets/css/main.css" type="text/css">
-
 <div class="image-text-container">
-  <img src="/assets/images/face_square.png" alt="Image of Andreas Orthey" title="Andreas Orthey" class="circular-image">
+  <picture>
+    <source srcset="/assets/images/face_square.webp" type="image/webp">
+    <img src="/assets/images/face_square.png" alt="Image of Andreas Orthey" title="Andreas Orthey" class="circular-image" width="200" height="200" fetchpriority="high" decoding="async">
+  </picture>
   <p>I am an Assistant Professor in Robotics and Autonomous Systems at Hong Kong University of Science and
 Technology (GZ). Previously, I was Principal Robotics Scientist at
   <a target="_blank" rel="noopener noreferrer" href="https://rtr.ai">Realtime Robotics</a>, a Guest Lecturer at <a href="https://www.tu.berlin" target="_blank" rel="noopener noreferrer">Technische Universität Berlin</a>, and a Postdoctoral Fellow at <a target="_blank" rel="noopener noreferrer" href="https://is.mpg.de/en">Max-Planck Institute for Intelligent Systems</a>.
@@ -54,38 +54,40 @@ Technology (GZ). Previously, I was Principal Robotics Scientist at
 </li>
 </ul>
 
+<div class="home-links">
 <h2>Profile Links</h2>
 <nav class="profile-icons" aria-label="Profile links">
   <a href="https://scholar.google.com/citations?user=bQKreEMAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar">
-    <img src="/assets/icons/google-scholar.svg" alt="" width="18" height="18">
+    {% include profile-icon.html name="google-scholar" %}
     <span>Scholar</span>
   </a>
   <a href="https://www.linkedin.com/in/aorthey/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-    <img src="/assets/icons/linkedin.svg" alt="" width="18" height="18">
+    {% include profile-icon.html name="linkedin" %}
     <span>LinkedIn</span>
   </a>
   <a href="https://github.com/aorthey" target="_blank" rel="noopener noreferrer" title="GitHub">
-    <img src="/assets/icons/github.svg" alt="" width="18" height="18">
+    {% include profile-icon.html name="github" %}
     <span>GitHub</span>
   </a>
 </nav>
 <h2>Podcast Links</h2>
 <nav class="profile-icons" aria-label="Podcast links">
   <a href="https://www.youtube.com/@andreasorthey" target="_blank" rel="noopener noreferrer" title="YouTube">
-    <img src="/assets/icons/youtube.svg" alt="" width="18" height="18">
+    {% include profile-icon.html name="youtube" %}
     <span>YouTube</span>
   </a>
   <a href="https://x.com/andreas_orthey" target="_blank" rel="noopener noreferrer" title="X">
-    <img src="/assets/icons/x.svg" alt="" width="18" height="18">
+    {% include profile-icon.html name="x" %}
     <span>X</span>
   </a>
   <a href="https://podcasters.spotify.com/pod/show/andreasorthey" target="_blank" rel="noopener noreferrer" title="Spotify">
-    <img src="/assets/icons/spotify.svg" alt="" width="18" height="18">
+    {% include profile-icon.html name="spotify" %}
     <span>Spotify</span>
   </a>
   <a href="https://podcasts.apple.com/us/podcast/andreas-orthey-podcast/id1812910570" target="_blank" rel="noopener noreferrer" title="Apple Podcasts">
-    <img src="/assets/icons/apple-podcasts.svg" alt="" width="18" height="18">
+    {% include profile-icon.html name="apple-podcasts" %}
     <span>Apple</span>
   </a>
 </nav>
+</div>
 

@@ -1,4 +1,304 @@
-@import url('https://fonts.googleapis.com/css2?family=CMU+Serif&display=swap');
+/* Theme tokens and site styles. Teaching notes still load theme.css on their own. */
+
+/*
+ * Theme color tokens.
+ * Edit the light and dark blocks below to retune either mode.
+ * Component CSS should use these variables rather than hardcoded colors.
+ */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fdfdfd;
+  --bg-header: #f5f5f5;
+  --bg-heading: #f5f5f5;
+  --bg-code: #f9f9f9;
+  --bg-chip: #e4e4e4;
+  --bg-chip-hover: #ddd;
+  --bg-button: #eee;
+  --bg-button-hover: #e0e0e0;
+  --bg-elevated: #f8f8f8;
+
+  --text: #111111;
+  --text-muted: #555555;
+  --heading: #545454;
+  --chip-text: #1a1a1a;
+
+  --link: #2a7ae2;
+  --link-visited: #1a5fb4;
+  --link-hover: #111111;
+
+  --border: #e8e8e8;
+  --border-strong: #545454;
+  --chip-border: #c8c8c8;
+  --hr: #cccccc;
+
+  --figure-bg: #fdfdfd;
+  --citation-bg: #f4f0e4;
+  --error: #d32f2f;
+  --pipe: #777777;
+
+  --icon-filter: none;
+  --toggle-bg: transparent;
+  --toggle-bg-hover: #e8e8e8;
+  --toggle-icon: #6b6b6b;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121212;
+  --bg-header: #1c1c1c;
+  --bg-heading: #1c1c1c;
+  --bg-code: #1e1e1e;
+  --bg-chip: #2a2a2a;
+  --bg-chip-hover: #3a3a3a;
+  --bg-button: #2a2a2a;
+  --bg-button-hover: #3a3a3a;
+  --bg-elevated: #1c1c1c;
+
+  --text: #e8e8e8;
+  --text-muted: #b0b0b0;
+  --heading: #f0f0f0;
+  --chip-text: #e8e8e8;
+
+  --link: #8cb4e8;
+  --link-visited: #c3b1e1;
+  --link-hover: #ffffff;
+
+  --border: #3a3a3a;
+  --border-strong: #8a8a8a;
+  --chip-border: #4a4a4a;
+  --hr: #3a3a3a;
+
+  --figure-bg: #f4f4f4;
+  --citation-bg: #3d3420;
+  --error: #ef9a9a;
+  --pipe: #9a9a9a;
+
+  --icon-filter: invert(1);
+  --toggle-bg: transparent;
+  --toggle-bg-hover: #2a2a2a;
+  --toggle-icon: #9a9a9a;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #121212;
+    --bg-header: #1c1c1c;
+    --bg-heading: #1c1c1c;
+    --bg-code: #1e1e1e;
+    --bg-chip: #2a2a2a;
+    --bg-chip-hover: #3a3a3a;
+    --bg-button: #2a2a2a;
+    --bg-button-hover: #3a3a3a;
+    --bg-elevated: #1c1c1c;
+
+    --text: #e8e8e8;
+    --text-muted: #b0b0b0;
+    --heading: #f0f0f0;
+    --chip-text: #e8e8e8;
+
+    --link: #8cb4e8;
+    --link-visited: #c3b1e1;
+    --link-hover: #ffffff;
+
+    --border: #3a3a3a;
+    --border-strong: #8a8a8a;
+    --chip-border: #4a4a4a;
+    --hr: #3a3a3a;
+
+    --figure-bg: #f4f4f4;
+    --citation-bg: #3d3420;
+    --error: #ef9a9a;
+    --pipe: #9a9a9a;
+
+    --icon-filter: invert(1);
+    --toggle-bg: transparent;
+    --toggle-bg-hover: #2a2a2a;
+    --toggle-icon: #9a9a9a;
+  }
+}
+
+.site-header {
+  background-color: var(--bg-header);
+  border-top-color: var(--border-strong);
+  border-bottom-color: var(--border);
+}
+
+.site-header .wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-title,
+.site-title:visited {
+  float: none;
+  color: var(--heading);
+  margin-right: auto;
+}
+
+.site-nav {
+  float: none;
+}
+
+.site-nav .page-link,
+.site-nav .page-link:visited {
+  color: var(--text);
+}
+
+.site-nav .page-link:hover {
+  color: var(--link-hover);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--toggle-bg);
+  color: var(--toggle-icon);
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: var(--toggle-bg-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  fill: currentColor;
+}
+
+.theme-toggle .theme-icon-moon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-icon-moon,
+html:not([data-theme="light"]) .theme-icon-moon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-icon-sun {
+    display: block;
+  }
+
+  html:not([data-theme="light"]) .theme-icon-moon {
+    display: none;
+  }
+}
+
+html[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] .theme-icon-moon {
+  display: block;
+}
+
+@media screen and (max-width: 600px) {
+  .site-header {
+    position: relative;
+  }
+
+  .site-title {
+    max-width: calc(100% - 104px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 50%;
+    right: 52px;
+    transform: translateY(-50%);
+    z-index: 3;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 11px;
+    right: 8px;
+    transform: none;
+    background-color: var(--bg-header);
+    border-color: var(--border);
+  }
+
+  .site-nav label[for="nav-trigger"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-nav .menu-icon {
+    width: 44px;
+    height: 44px;
+    padding-top: 14px;
+  }
+
+  .site-nav .menu-icon > svg {
+    fill: var(--heading);
+  }
+
+  .site-nav input:checked ~ .trigger {
+    background-color: var(--bg-header);
+  }
+}
+
+@media print {
+  html,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-header: #ffffff;
+    --bg-heading: #ffffff;
+    --bg-code: #f9f9f9;
+    --text: #000000;
+    --heading: #000000;
+    --link: #000000;
+    --link-visited: #000000;
+  }
+
+  .theme-toggle {
+    display: none !important;
+  }
+}
 
 html, body {
   font-family: 'CMU Serif', serif;
@@ -305,6 +605,10 @@ hr {
     padding: 0;
 }
 
+.image-text-container picture {
+    display: contents;
+}
+
 .circular-image {
     width: 200px; /* Set your desired width */
     height: 200px; /* Same as width to maintain square ratio */
@@ -354,12 +658,15 @@ hr {
     text-decoration: none;
 }
 
-.profile-icons img {
+.profile-icons img,
+.profile-icons svg {
     width: 18px !important;
     height: 18px !important;
     max-width: 18px !important;
     max-height: 18px !important;
     display: block;
+    flex: 0 0 18px;
+    fill: #6b6b6b;
     filter: var(--icon-filter);
 }
 

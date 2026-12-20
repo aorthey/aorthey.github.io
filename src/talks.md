@@ -3,8 +3,6 @@ title: Talks
 layout: default
 nav_order: 2
 ---
-<link rel="stylesheet" href="/assets/css/main.css" type="text/css">
-
 <h1>Talks and Presentations</h1>
 
 <p>Below is a list of invited talks, conference talks, and guest lectures, sorted by date (most recent first). All talks are in person unless marked as online.</p>

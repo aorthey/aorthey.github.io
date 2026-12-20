@@ -4,8 +4,6 @@ layout: default
 nav_order: 2
 ---
 
-<link rel="stylesheet" href="/assets/css/main.css" type="text/css">
-
 <h1>Andreas Orthey Podcast</h1>
 <div class="default" style="margin-bottom: 10px; text-align: center;">
     <p>
@@ -15,23 +13,23 @@ nav_order: 2
     </p>
     <nav class="profile-icons" aria-label="Podcast links">
       <a href="https://www.youtube.com/@andreasorthey" target="_blank" rel="noopener noreferrer" title="YouTube">
-        <img src="/assets/icons/youtube.svg" alt="" width="18" height="18">
+        {% include profile-icon.html name="youtube" %}
         <span>YouTube</span>
       </a>
       <a href="https://x.com/andreas_orthey" target="_blank" rel="noopener noreferrer" title="X">
-        <img src="/assets/icons/x.svg" alt="" width="18" height="18">
+        {% include profile-icon.html name="x" %}
         <span>X</span>
       </a>
       <a href="https://podcasters.spotify.com/pod/show/andreasorthey" target="_blank" rel="noopener noreferrer" title="Spotify">
-        <img src="/assets/icons/spotify.svg" alt="" width="18" height="18">
+        {% include profile-icon.html name="spotify" %}
         <span>Spotify</span>
       </a>
       <a href="https://podcasts.apple.com/us/podcast/andreas-orthey-podcast/id1812910570" target="_blank" rel="noopener noreferrer" title="Apple Podcasts">
-        <img src="/assets/icons/apple-podcasts.svg" alt="" width="18" height="18">
+        {% include profile-icon.html name="apple-podcasts" %}
         <span>Apple</span>
       </a>
       <a href="https://anchor.fm/s/fb9fc38c/podcast/rss" target="_blank" rel="noopener noreferrer" title="RSS Feed">
-        <img src="/assets/icons/rss.svg" alt="" width="18" height="18">
+        {% include profile-icon.html name="rss" %}
         <span>RSS</span>
       </a>
     </nav>

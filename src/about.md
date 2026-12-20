@@ -4,8 +4,6 @@ layout: default
 nav_order: 2
 ---
 
-<link rel="stylesheet" href="/assets/css/main.css" type="text/css">
-
 <h1>Curriculum Vitae</h1>
 
 <ul>
@@ -31,7 +29,7 @@ He received his PhD in Computer Science and Robotics from the National Polytechn
   Realtime Robotics, Boston, MA, USA / Berlin, Germany  
 
 - **Staff Robotics Scientist**  
-  *July 2021 - October 2024*
+  *July 2021 - October 2024*  
   Realtime Robotics, Boston, MA, USA / Berlin, Germany  
 
 - **Guest Lecturer "Motion Planning"**  

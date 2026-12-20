@@ -4,8 +4,6 @@ layout: default
 nav_order: 2
 ---
 
-<link rel="stylesheet" href="/assets/css/main.css" type="text/css">
-
 <h1>Publications</h1>
 
 <ul>

@@ -4,8 +4,6 @@ layout: default
 nav_order: 2
 ---
 
-<link rel="stylesheet" href="/assets/css/main.css" type="text/css">
-
 <h1>Resources</h1>
 
 Here are some learning resources that I created. This includes teaching notes, motion planning
