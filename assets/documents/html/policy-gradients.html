@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -182,14 +182,13 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 <link rel="stylesheet" href="notes.css" />
 </head>
 <body>
-<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/policy-gradients.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/policy-gradients.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/policy-gradients.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/policy-gradients.pdf" target="_blank" rel="noopener noreferrer">Download as PDF</a></p></nav>
 <header id="title-block-header">
 <h1 class="title">Policy Gradients</h1>
 <p class="author">Andreas Orthey</p>
@@ -235,8 +234,8 @@ policy gradients is to differentiate our cost function with respect to
 <span class="math inline">\(\theta\)</span>. This differentiation gives
 us the steepest descent in parameter space (and thereby in policy
 space). What we can do now is to follow this steepest descent until we
-converge to a local minimal solution. Concrete, this means that we make
-small steps in the steepest descent direction as <span class="math display" id="eq:gradientdescent">\[\theta^{\prime} \leftarrow \theta - \alpha
+converge to a local minimal solution. Concretely, this means that we
+make small steps in the steepest descent direction as <span class="math display" id="eq:gradientdescent">\[\theta^{\prime} \leftarrow \theta - \alpha
 \nabla_\theta J({\pi_{\theta}}),\]</span> with
 <span class="math inline">\(\alpha\)</span> being the step size and
 <span class="math inline">\(\nabla_\theta J({\pi_{\theta}})\)</span>
@@ -244,11 +243,11 @@ being the derivative of the cost function with respect to <span
 class="math inline">\(\theta\)</span>. We continue this procedure until
 we converge (measured by error between <span
 class="math inline">\(\theta^{\prime}\)</span> and <span
-class="math inline">\(\theta\)</span>) to a local minimum (or fixpoint)
-of the parameter landscape, which minimizes the cost function <span
-class="math inline">\(J({\pi_{\theta}})\)</span>. The major difficulty
-in this approach is to evaluate efficiently the derivative of the cost
-function.</p>
+class="math inline">\(\theta\)</span>) to a local minimum (or fixed
+point) of the parameter landscape, which minimizes the cost function
+<span class="math inline">\(J({\pi_{\theta}})\)</span>. The major
+difficulty in this approach is to evaluate the derivative of the cost
+function efficiently.</p>
 <h2 id="derivation-of-policy-gradients">Derivation of Policy
 Gradients</h2>
 <p>Our goal is therefore to differentiate the cost function <span
@@ -275,7 +274,7 @@ each step, please note that the last expression of the gradient can be
 numerically calculated. To do that, you would take your start policy
 <span class="math inline">\(\pi\)</span> and follow it until
 termination. At each step, you compute the log and gradient of the
-policy and multiply by the reward you obtain. Doing this iteratively,
+policy and multiply by the reward you obtain. Doing this iteratively
 gives you a way to (locally) minimize the cost over policies by applying
 gradient descent as in Eq. <a href="#eq:gradientdescent"
 data-reference-type="ref"
@@ -306,7 +305,7 @@ class="math inline">\(\nabla_x \log(f(x)) = \frac{\nabla_x
 f(x)}{f(x)}\)</span> <span class="citation"
 data-cites="wiki:log-derivative">(<a href="#ref-wiki:log-derivative" id="cite-wiki:log-derivative-1"
 role="doc-biblioref">Logarithmic derivative, 2018</a>)</span>. If we put
-in <span class="math inline">\(P_{\pi_{\theta}}\)</span> and rearrange
+in <span class="math inline">\(P_{\pi_{\theta}}\)</span> and rearrange,
 we get <span class="math display">\[\nabla_\theta P_{\pi}(\xi)
 =  P_{\pi}(\xi) \nabla_\theta\log P_{\pi}(\xi).\]</span> The reason for
 this rearrangement is that the gradient of the logarithm is often much

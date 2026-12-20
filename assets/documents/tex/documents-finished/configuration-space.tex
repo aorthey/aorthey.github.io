@@ -34,13 +34,14 @@
 
 \maketitle
 
-One of the fundamental concepts in robotics are configuration
-spaces~\cite{lavalle2006planning}. 
+\cbox{
+  \textbf{Outline.}
+Configuration spaces are one of the fundamental concepts in
+robotics~\cite{lavalle2006planning}. 
 This document gives a gentle introduction to
 them including a discussion about the topological equivalence of spaces. 
 I assume a basic mathematics background on the level of a first-year university student.
-
-\section{Configuration Spaces}
+}
 
 A configuration space represents the set of all possible configurations a robot can achieve. A configuration thereby defines the position and orientation of the robot’s entire mechanical structure by specifying the values of all its degrees of freedom (DoFs). A DoF is an independent parameter governing a robot’s movement or actuation, such as a drawer’s linear motion or a motor’s rotation. Collectively, these DoFs describe the robot’s geometry, enabling the configuration space to capture every possible way the robot can be positioned in its environment.
 
@@ -70,13 +71,13 @@ Let us take the disk one step further by transforming it into a car on the floor
     X = [0, 1] \times [0, 1] \times [0, 2\pi).
 \end{equation}
 %
-Let us make this example even more complex, such that we get closer to a realistic robot platform. Imagine that the car is instead a swivel chair. This chair can additionally rotate around its platform and might have an adjustable back, which can be moved forward and backward. Those add two additional DoF to the configuration space to give us
+Let us make this example even more complex, such that we get closer to a realistic robot platform. Imagine that the car is instead a swivel chair. This chair can additionally rotate around its platform and might have an adjustable back, which can be moved forward and backward. These add two additional DoFs to the configuration space to give us
 %
 \begin{equation}
     X = [0, 1] \times [0, 1] \times [0, 2\pi) \times [0, 2\pi) \times [0, 1].
 \end{equation}
 %
-Note that this chair requires five parameters (DoF) to uniquely define all possible configurations. We say that the configuration space is of dimension five.
+Note that this chair requires five parameters (DoFs) to uniquely define all possible configurations. We say that the configuration space is of dimension five.
 
 \begin{question}
 Can you define the configuration space of a car with two doors and a trunk lid? How many total DoF does this car have?
@@ -111,7 +112,7 @@ What kind of classification do we want to have? Here are some requirements.
       those are very similar problems which only differ by a scaling from the
       real number line $\R$. This suggests that spaces should be equivalent
       under scaling.
-    \item \textbf{Bending} Imagine two 1-Dof robots, one moving on a circle, one
+    \item \textbf{Bending} Imagine two 1-DoF robots, one moving on a circle, one
       moving on an ellipse. Those problems look the same when bending the spaces
       into each other. We would want such spaces to also be equivalent.
     \item \textbf{Path-Connectivity} If two configurations are connected by a
@@ -127,7 +128,7 @@ where homeomorphisms come in. A homeomorphism is a bijective,
 continuous transformation with continuous inverse that preserves topological properties like path-connectivity~\cite{Munkres2000}. 
 It turns out that
 homeomorphisms not only adhere to the requirements listed above, but that
-homeomorphisms are also act as equivalence classes of spaces, meaning they
+homeomorphisms also act as equivalence classes of spaces, meaning they
 create a partitioning of spaces.
 
 If a homeomorphism exists between two spaces, we call them homeomorphic. This is
@@ -185,11 +186,11 @@ This involves $[0, 2\pi)$, the set of all orientations in 2D. Since $0$ and $2\p
 \end{equation}
 
 \begin{question}
-Which prototype spaces is the configuration space of the swivel chair equivalent to?
+Which prototype spaces are the configuration space of the swivel chair equivalent to?
 \end{question}
 
 \begin{question}
-Is the circle $\S^1$ and the interval $[0, 1]$ equivalent? Why?
+Are the circle $\S^1$ and the interval $[0, 1]$ equivalent? Why?
 \end{question}
 
 \bibliographystyle{plain}

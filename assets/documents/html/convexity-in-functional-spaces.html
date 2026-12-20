@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -182,14 +182,13 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 <link rel="stylesheet" href="notes.css" />
 </head>
 <body>
-<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/convexity-in-functional-spaces.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/convexity-in-functional-spaces.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/convexity-in-functional-spaces.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/convexity-in-functional-spaces.pdf" target="_blank" rel="noopener noreferrer">Download as PDF</a></p></nav>
 <header id="title-block-header">
 <h1 class="title">Convexity Constraints in Optimization over Functional
 Spaces</h1>
@@ -197,7 +196,7 @@ Spaces</h1>
 <p class="date">April 2014</p>
 </header>
 <p>Let <span class="math inline">\(\tau \in F = C([0,1],X)\)</span> with
-<span class="math inline">\(F\)</span> being an infinite dimensional
+<span class="math inline">\(F\)</span> being an infinite-dimensional
 functional space containing all continuous functions from <span
 class="math inline">\([0,1]\)</span> to a space <span
 class="math inline">\(X\)</span> <span class="citation"
@@ -222,7 +221,7 @@ corresponding to a linear program: <span class="math display">\[\begin{aligned}
                 \tau = \sum\limits_{k=0}^\infty w_k f_k(t).
         \end{aligned}\]</span></p>
 <p>Let us approximate this linear program by using only a finite number
-of basis function, corresponding to a subspace of <span
+of basis functions, corresponding to a subspace of <span
 class="math inline">\(F\)</span>. This corresponds to a loss of
 completeness. However, for applications where for example high frequency
 functions are undesirable, this approximation will actually be almost
@@ -253,7 +252,7 @@ function <span class="math inline">\(\tau\)</span> to have the value
 <span class="math inline">\(z_i\)</span>, corresponding for example to a
 waypoint at <span class="math inline">\(z_i\)</span>. <span class="math display">\[\begin{aligned}
                 \boxed{\tau(t_i) = z_i, \hspace{0.5cm}i=1,\cdots,m}
-        \end{aligned}\]</span> this is an LEC on the functional
+        \end{aligned}\]</span> This is an LEC on the functional
 space.</p>
 <h3 id="neighborhood-constraint-lic">Neighborhood Constraint (LIC)</h3>
 <p>We can also require the function to be in an <span
@@ -284,26 +283,28 @@ class="math inline">\(\tau\)</span> is given by</p>
 <p><span class="math display">\[\begin{aligned}
                 \dfrac{d}{dt}\tau(t) = \sum\limits_{k=0}^K w_k
 \dfrac{d}{dt} f_k(t)
-        \end{aligned}\]</span> which is again a linear function of x. We
-can therefore apply any constraints which we applied to <span
-class="math inline">\(\tau\)</span> also to its derivative <span
+        \end{aligned}\]</span> which is again a linear function of <span
+class="math inline">\(t\)</span>. We can therefore apply any constraints
+which we applied to <span class="math inline">\(\tau\)</span> also to
+its derivative <span
 class="math inline">\(\dfrac{d}{dt}\tau\)</span>.</p>
 <h3 id="maximum-gradient-norm-qic">Maximum Gradient Norm (QIC)</h3>
-<p>If we like to constraint the maximum gradient of <span
+<p>If we want to constrain the maximum gradient of <span
 class="math inline">\(\tau\)</span> (corresponding to a maximum speed),
 we can do this via a QIC <span class="math display">\[\begin{aligned}
                 \boxed{\| \dfrac{d}{dt}\tau (t_i)\| \leq M}
         \end{aligned}\]</span></p>
-<h3 id="monotonity-lic">Monotonity (LIC)</h3>
+<h3 id="monotonicity-lic">Monotonicity (LIC)</h3>
 <p>If we like our function to be increasing we can restrict the
 derivative to the positive halfspace <span class="math display">\[\begin{aligned}
-                \boxed{\tau(t_i) \geq 0 \hspace{0.5cm}i=1,\cdots,m}
+                \boxed{ \dfrac{d}{dt}\tau (t_i) \geq 0
+\hspace{0.5cm}i=1,\cdots,m}
         \end{aligned}\]</span></p>
 <h2 id="combination-constraints">Combination Constraints</h2>
 <h3 id="circle-on-polygonal-surface-constraint">Circle on Polygonal
 Surface Constraint</h3>
 <figure>
-<img src="convexity-in-functional-spaces-fig1.svg" />
+<img src="convexity-in-functional-spaces-fig1.svg" alt="Circle contained in a polygonal surface element" />
 </figure>
 <p>Let a polytope be given by <span class="math inline">\(P =\{x\in
 R^n|a_k x \leq b_k, k=1,\cdots,D\}\)</span>, non-empty, bounded. Given a
@@ -341,7 +342,7 @@ class="math inline">\(A&#39;=\{a&#39;_1,\cdots,a&#39;_D\}\)</span> with
 role="list">
 <div id="ref-boyd" class="csl-entry" role="listitem">
 Boyd, Stephen, and Lieven Vandenberghe. 2004. <em><a
-href="http://stanford.edu/~boyd/cvxbook/">Convex Optimization</a></em>.
+href="https://stanford.edu/~boyd/cvxbook/">Convex Optimization</a></em>.
 Cambridge university press. <span class="citation-backs"><a href="#cite-boyd-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-boyd-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
 </div>
 <div id="ref-kreyszig1991introductory" class="csl-entry"

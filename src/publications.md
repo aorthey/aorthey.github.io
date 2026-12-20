@@ -11,22 +11,22 @@ nav_order: 2
 <ul>
 
 <li>
-<a href="/assets/generate/all_publications.txt" target="_blank">View all Publications as BibTeX</a>
+<a href="/assets/generate/all_publications.txt" target="_blank" rel="noopener noreferrer">View all Publications as BibTeX</a>
 </li>
 <li>
-<a href="https://scholar.google.com/citations?user=bQKreEMAAAAJ" target="_blank">Link to Google Scholar Profile</a>
+<a href="https://scholar.google.com/citations?user=bQKreEMAAAAJ" target="_blank" rel="noopener noreferrer">Link to Google Scholar Profile</a>
 </li>
 <li>
-<a href="https://arxiv.org/search/?query=Andreas+Orthey&searchtype=all&abstracts=show&order=-announced_date_first&size=100" target="_blank">Link to arXiv Preprints</a>
+<a href="https://arxiv.org/search/?query=Andreas+Orthey&searchtype=all&abstracts=show&order=-announced_date_first&size=100" target="_blank" rel="noopener noreferrer">Link to arXiv Preprints</a>
 </li>
 <li>
-<a href="https://dblp.org/pid/133/2362.html" target="_blank">Link to dblp Profile</a>
+<a href="https://dblp.org/pid/133/2362.html" target="_blank" rel="noopener noreferrer">Link to dblp Profile</a>
 </li>
 <li>
-<a href="https://orcid.org/0000-0002-1478-1405" target="_blank">Link to orcid Profile</a>
+<a href="https://orcid.org/0000-0002-1478-1405" target="_blank" rel="noopener noreferrer">Link to ORCID Profile</a>
 </li>
 <li>
-<a href="https://www.researchgate.net/profile/Andreas-Orthey" target="_blank">Link to ResearchGate Profile</a>
+<a href="https://www.researchgate.net/profile/Andreas-Orthey" target="_blank" rel="noopener noreferrer">Link to ResearchGate Profile</a>
 </li>
 
 
@@ -52,11 +52,11 @@ nav_order: 2
     <button class="general-link toggle-bibtex" data-target="bibtex-{{ global_index }}">
       BibTeX
     </button>
-    <a href="{{ pub.pdf }}" class="general-link" target="_blank">PDF</a> 
-    {% if pub.youtube %}<a href="https://youtube.com/watch?v={{ pub.youtube }}" class="general-link" target="_blank">YouTube</a>{% endif %} 
-    {% if pub.website %}<a href="{{ pub.website }}" class="general-link" target="_blank">Website</a>{% endif %}
-    {% if pub.code %}<a href="{{ pub.code }}" class="general-link" target="_blank">Code</a>{% endif %}
-    {% if pub.arxiv %}<a href="{{ pub.arxiv }}" class="general-link" target="_blank">arXiv</a>{% endif %}
+    <a href="{{ pub.pdf }}" class="general-link" target="_blank" rel="noopener noreferrer">PDF</a> 
+    {% if pub.youtube %}<a href="https://youtube.com/watch?v={{ pub.youtube }}" class="general-link" target="_blank" rel="noopener noreferrer">YouTube</a>{% endif %} 
+    {% if pub.website %}<a href="{{ pub.website }}" class="general-link" target="_blank" rel="noopener noreferrer">Website</a>{% endif %}
+    {% if pub.code %}<a href="{{ pub.code }}" class="general-link" target="_blank" rel="noopener noreferrer">Code</a>{% endif %}
+    {% if pub.arxiv %}<a href="{{ pub.arxiv }}" class="general-link" target="_blank" rel="noopener noreferrer">arXiv</a>{% endif %}
   </div>
   <div id="bibtex-{{ global_index }}" class="bibtex-textfield hidden">
     <button class="general-link copy-bibtex-button" title="Copy BibTeX to clipboard">

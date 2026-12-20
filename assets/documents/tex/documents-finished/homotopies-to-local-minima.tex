@@ -86,7 +86,7 @@ A relation $\simeq$ is an equivalence relation on a set $X$~\citep{Munkres2000},
 \begin{itemize}
     \item Reflexivity: $a \simeq a$.
     \item Symmetry: If $a \simeq b$, then $b \simeq a$.
-    \item Transitivity: If $a \simeq b$ and $b \simeq c$ then so is $a \simeq c$.
+    \item Transitivity: If $a \simeq b$ and $b \simeq c$, then $a \simeq c$.
 \end{itemize}
 \end{minipage}
 }. This is important, because an equivalence relation has the property that it
@@ -123,7 +123,7 @@ It can be readily seen that the linear homotopy relation induces a finer
 decomposition of the path space. This intuition can be visualized by analyzing
 the path space of a simple spherical spacecraft in 3-dimensional space, when it has to navigate through a small asteroid field. 
 While each path of this spacecraft might go around different asteroids, make turns, and meander around, in the end we can always stretch each path until it can be moved outside the asteroid field~\citep{Orthey2020RAL}. 
-In this case, any path can be continuously deformed into any other, and we end up with a single homotopy class. However, the asteroids would split the paths into linear homotopy classes (because paths might fail to see each other) which together would cover the path space of our spacecraft. We can say that the linear homotopy induces a finer decomposition as the homotopy decomposition.
+In this case, any path can be continuously deformed into any other, and we end up with a single homotopy class. However, the asteroids would split the paths into linear homotopy classes (because paths might fail to see each other) which together would cover the path space of our spacecraft. We can say that the linear homotopy induces a finer decomposition than the homotopy decomposition.
 
 While linear homotopies are more practical than
 homotopies~\citep{jaillet2008path}, they do not create equivalence classes, which makes them often difficult to deal with. 
@@ -148,7 +148,7 @@ the path space.
 
 To understand this, let us look closer at path optimization. Let $\phi: \Fab \rightarrow \Fab$ be a path optimizer. This path optimizer takes as input a path in $\Fab$ and returns another path in $\Fab$ which is hopefully more optimal with respect to some internal optimization criterion. One can think about such a path optimizer $\phi$ as having multiple regions of attraction in $\Fab$, where every path is optimized to a common locally minimal (optimal) path $p^*$. Note that those regions do not overlap. 
 
-Given two paths $f$ and $g$ in $\Fab$, we can thus define an equivalence relation $f \overset{\phi}{\simeq} g$. This equivalence relation defines both paths to be equivalent, if, after application of $\phi$, they converge to the same local minima path $p^*$. Note that this is again symmetric, reflexive, and transitive. Thus we arrive at a decomposition of the path space as
+Given two paths $f$ and $g$ in $\Fab$, we can thus define an equivalence relation $f \overset{\phi}{\simeq} g$. This equivalence relation defines both paths to be equivalent, if, after application of $\phi$, they converge to the same local minimum path $p^*$. Note that this is again symmetric, reflexive, and transitive. Thus we arrive at a decomposition of the path space as
 %
 \begin{equation}
         \begin{aligned}
@@ -156,7 +156,7 @@ Given two paths $f$ and $g$ in $\Fab$, we can thus define an equivalence relatio
         \end{aligned}
 \end{equation}
 %
-whereby each equivalence class $P_{\alpha,\beta}$ is associated with a specific local minima path $p^*_{\alpha,\beta}$ to which any path in $P_{\alpha,\beta}$ converges to.  
+whereby each equivalence class $P_{\alpha,\beta}$ is associated with a specific local minimum path $p^*_{\alpha,\beta}$ to which any path in $P_{\alpha,\beta}$ converges.  
 This is a finer partitioning than homotopy classes, but more efficient. 
 Given any two paths, one can readily check if the associated path optimizer converges to
 the same path~\citep{Orthey2021RSSws}. 

@@ -35,7 +35,7 @@
 
 \maketitle
 
-Uniform sampling of spaces is fundamental to many algorithms like Monte Carlo methods~\citep{kroese2012monte} or sampling-based planning~\citep{Orthey2023AnnualReview}. However, when the spaces are non-euclidean, it is often difficult to generate uniform samples. Even for simple non-euclidean spaces like the sphere, it is not trivial to sample uniformly~\citep{yershova2004deterministic}. If spaces become more complicated, it is sometimes almost impossible to find a sampling sequence which is really uniform.
+Uniform sampling of spaces is fundamental to many algorithms like Monte Carlo methods~\citep{kroese2012monte} or sampling-based planning~\citep{Orthey2023AnnualReview}. However, when the spaces are non-Euclidean, it is often difficult to generate uniform samples. Even for simple non-Euclidean spaces like the sphere, it is not trivial to sample uniformly~\citep{yershova2004deterministic}. If spaces become more complicated, it is sometimes almost impossible to find a sampling sequence which is really uniform.
 
 Fortunately, there exists a method to generate uniform sampling sequences for parameterized surfaces, which is called curvature-based rejection sampling \citep{williamson1987random}.
 
@@ -44,14 +44,14 @@ Fortunately, there exists a method to generate uniform sampling sequences for pa
 The curvature-based rejection sampling method~\citep{williamson1987random} is able to generate uniform sampling sequences over arbitrary parameterized surfaces. This method works for parameterized surfaces which are defined by mappings $f: (u,v) \rightarrow (x,y,z)$. The norm of the gradient of this mapping gives a measure of the curvature of this space. Note how the curvature is important for sampling:
 
 \begin{itemize}
-    \item If a point of the space has a high curvature (small norm of the gradient), there are sharper bends at this point, and consequently smaller surface area elements. Sampling should be less in those areas. 
-    \item If a point of the space has a low curvature (high norm of the gradient), the area is relatively flat, and the surface area element larger. Sampling should be higher at those areas. 
+    \item If a point of the space has a high curvature (small norm of the gradient), there are sharper bends at this point, and consequently smaller surface area elements. Sampling should be sparser in those areas. 
+    \item If a point of the space has a low curvature (high norm of the gradient), the area is relatively flat, and the surface area element larger. Sampling should be denser in those areas. 
 \end{itemize}
 
 This curvature-based rejection sampling method~\citep{williamson1987random} exploits this fact by utilizing the norm of the gradient as a proxy for curvature and rejecting points more often in high-curvature areas.
 
 The full algorithm is shown in 
-Alg.~\ref{Algorithm1}. It takes as input the coordinate mapping $f: (u,v) \rightarrow (x,y,z)$ and the maximum norm gradient on the surface $\maxnorm$. The output is a sample drawn from the parameterized surface which is uniformly distributed. This works in the following way. First, we loop while we found a sample (Line 1). We sample points $(u,v)$ (Line 2,3), and compute the norm gradient on the surface (Line 4). This gradient is normed over the surface by dividing through the maximum gradient norm (Line 5). We then sample a random number in $[0,1]$ (Line 6) and check if the normed gradient is above this number. If yes, we accept the sample and return the surface point. If not, we reject the sample and continue.  
+Alg.~\ref{Algorithm1}. It takes as input the coordinate mapping $f: (u,v) \rightarrow (x,y,z)$ and the maximum norm gradient on the surface $\maxnorm$. The output is a sample drawn from the parameterized surface which is uniformly distributed. This works in the following way. First, we loop until we find a sample (Line 1). We sample points $(u,v)$ (Line 2,3), and compute the gradient norm on the surface (Line 4). This gradient is normalized over the surface by dividing by the maximum gradient norm (Line 5). We then sample a random number in $[0,1]$ (Line 6) and check if the normalized gradient is above this number. If yes, we accept the sample and return the surface point. If not, we reject the sample and continue.  
 
 \begin{algorithm}[htp]
 \caption{Curvature-Based Rejection Sampling}\label{Algorithm1}

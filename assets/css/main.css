@@ -47,10 +47,6 @@ a.pdf-icon-link svg {
   border: none;
 }
 
-.home-links {
-  padding-top: 18px;
-}
-
 .links-below-publication {
   position: relative;          /* for the absolute dropdown */
   margin-top: 0px;
@@ -139,6 +135,10 @@ details summary:hover, .bibtex-link:hover, .general-link:hover {
   background-color: #f5f5f5;
 }
 
+main.page-content:not(:has(.home)) {
+  padding-top: 15px;
+}
+
 .podcast-header {
   width: 100vw;
   overflow: hidden; /* Crops the image */
@@ -157,7 +157,7 @@ details summary:hover, .bibtex-link:hover, .general-link:hover {
 }
 
 h1 {
-  margin: 10px 0 20px 0;
+  margin: 5px 0 20px 0;
   position: relative; /* Keeps it above the pseudo-element */
   vertical-align: middle;
   font-size: 26px; /* Match summary font size */
@@ -233,7 +233,50 @@ hr {
     display: flex;
     align-items: center; /* Vertically centers the items */
     gap: 20px; /* Adds space between image and text */
-    padding: 10px 15px; /* Padding inside the header */
+    padding: 0px 15px; /* Padding inside the header */
+    margin-bottom: 30px;
+}
+
+.profile-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 22px;
+    padding: 8px 15px 0;
+}
+
+.profile-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 4px 14px;
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.4;
+    background-color: #e4e4e4;
+    border: 1px solid #c8c8c8;
+    border-radius: 16px;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.profile-icons a:hover,
+.profile-icons a:focus-visible {
+    background-color: #ddd !important;
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.profile-icons img {
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+    display: block;
 }
 
 .image-text-container-podcast{

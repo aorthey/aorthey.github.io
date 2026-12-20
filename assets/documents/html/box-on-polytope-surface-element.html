@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Andreas Orthey" />
-  <title>Geometry of Quaders on Top of Surface Elements of Polytopes</title>
+  <title>Geometry of Cuboids on Top of Surface Elements of Polytopes</title>
   <style>
     html {
       color: #1a1a1a;
@@ -182,25 +182,23 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 <link rel="stylesheet" href="notes.css" />
 </head>
 <body>
-<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/box-on-polytope-surface-element.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/box-on-polytope-surface-element.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/box-on-polytope-surface-element.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/box-on-polytope-surface-element.pdf" target="_blank" rel="noopener noreferrer">Download as PDF</a></p></nav>
 <header id="title-block-header">
-<h1 class="title">Geometry of Quaders on Top of Surface Elements of
+<h1 class="title">Geometry of Cuboids on Top of Surface Elements of
 Polytopes</h1>
 <p class="author">Andreas Orthey</p>
 <p class="date">November 2014</p>
 </header>
 <div class="center">
-<p><img src="box-on-polytope-surface-element-fig1.svg"
-alt="image" /></p>
+<p><img src="box-on-polytope-surface-element-fig1.svg" alt="Cuboid hovering above a surface element of a polytope" /></p>
 </div>
-<p>Let us give an explicit expression for a quader which is hovering on
+<p>Let us give an explicit expression for a cuboid that is hovering on
 top of a surface element of a polytope. First we start with the
 definition of a polytope <span class="citation" data-cites="boyd">(<a href="#ref-boyd" id="cite-boyd-1" role="doc-biblioref">Boyd and Vandenberghe, 2004</a>)</span>:</p>
 <div class="definition">
@@ -229,10 +227,10 @@ class="math inline">\(a_p^{(i)}\)</span> is the surface normal with
 distance <span class="math inline">\(b_p^{(i)}\)</span> to the
 origin.</em></p>
 </div>
-<p>A quader on top of <span class="math inline">\(S_i^p\)</span> can now
+<p>A cuboid on top of <span class="math inline">\(S_i^p\)</span> can now
 be defined as</p>
 <div class="definition">
-<p><strong>Definition 3</strong>. <em>The quader <span
+<p><strong>Definition 3</strong>. <em>The cuboid <span
 class="math inline">\(B_i^p(\Delta_L, \Delta_U)\)</span> of height <span
 class="math inline">\(\delta=\Delta_U-\Delta_L\)</span> located with
 distance <span class="math inline">\(\Delta_L\)</span> above <span
@@ -269,19 +267,19 @@ k=1,\cdots,j-1,j+1,\cdots,p-1,p+1,\cdots,M_i}\}, \\
                             &amp;a_p^{(i)T}y = b_p^{(i)},\\
                             &amp;\| x-y \|^2 = 0\}
                 \end{aligned}\]</span> Note that <span
-class="math inline">\(x_0\)</span> does only exist, when there is a
-common border between <span class="math inline">\(S_i^p\)</span> and
-<span class="math inline">\(H_j\)</span>. If there is no border, then
-<span class="math inline">\(\hat{a}_j^{(i)}\)</span> and <span
+class="math inline">\(x_0\)</span> exists only when there is a common
+border between <span class="math inline">\(S_i^p\)</span> and <span
+class="math inline">\(H_j\)</span>. If there is no border, then <span
+class="math inline">\(\hat{a}_j^{(i)}\)</span> and <span
 class="math inline">\(\hat{b}_j^{(i)}\)</span> do not exist, i.e. they
-are not halfspace intersections of the box.</em></p>
+are not among the half-spaces of the cuboid.</em></p>
 </div>
 <h2 id="references" class="references-title">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
 <div id="ref-boyd" class="csl-entry" role="listitem">
 Boyd, Stephen, and Lieven Vandenberghe. 2004. <em><a
-href="http://stanford.edu/~boyd/cvxbook/">Convex Optimization</a></em>.
+href="https://stanford.edu/~boyd/cvxbook/">Convex Optimization</a></em>.
 Cambridge university press. <span class="citation-backs"><a href="#cite-boyd-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
 </div>
 </div>

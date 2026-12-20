@@ -62,7 +62,7 @@ Algorithm $X$ reduces cost by a non-negligible amount. This means: Let $\costbar
 whereby $w > 0$ is a constant positive value. 
 \end{assumption}
 
-By assuming Assumption $1$ and $2$, we can state and prove the following theorem.
+Assuming Assumptions $1$ and $2$, we can state and prove the following theorem.
 
 \begin{theorem}
 AO-x is asymptotically optimal.
@@ -75,7 +75,7 @@ Our goal is to prove that the sequence converges almost surely, i.e.
 \begin{equation}
 P(\limn S_n = 0) = 1 \label{eq:converge_as}.  
 \end{equation}
-This means, that the sequence $S_0, \ldots, S_n$ will converge to $0$ when $n$ goes to infinity with probability $1$. The proof itself consists of $4$ steps.
+This means that the sequence $S_0, \ldots, S_n$ will converge to $0$ when $n$ goes to infinity with probability $1$. The proof itself consists of $4$ steps.
 
 \noindent\textbf{Step 1: Transformation to convergence in probability} 
 
@@ -101,7 +101,7 @@ The Markov inequality states that $P(S_n \geq \epsilon) \leq \frac{\E[S_n]}{\eps
 \end{equation}
 then this would imply Eq.~\ref{eq:aox:convergence_in_prob}. This is a valuable step, since our assumptions already provide an upper bound for the expected value. 
 
-\noindent\textbf{Step 3: Find upper bound to conditional expectancy}
+\noindent\textbf{Step 3: Find an upper bound on the conditional expectation}
 
 By using Assumption~\eqref{assumption:suboptimality}, we can find an upper bound to the expected value of $S_n$ as
 \begin{align}
@@ -110,9 +110,9 @@ By using Assumption~\eqref{assumption:suboptimality}, we can find an upper bound
     &= (1-w) \E[S_{n-1}] = (1-w)^n \E[S_0]
 \end{align}
 
-\noindent\textbf{Step 4: Evaluate the expectancy}
+\noindent\textbf{Step 4: Evaluate the expectation}
 
-Using the upper bound for the expectancy we can now evaluate 
+Using the upper bound for the expectation we can now evaluate 
 
 \begin{align}
     \limn P(S_n > \epsilon) 

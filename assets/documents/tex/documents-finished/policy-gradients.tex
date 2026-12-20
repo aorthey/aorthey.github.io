@@ -47,13 +47,13 @@ To select the best parameter vector, we first need to define a cost function ove
     \Jpi = \EX\limits_{\xi \sim P_{\pit}} \left[ \sum\limits_{t=0}^{\infty} \gamma^t R(s_t,a_t) \right],
 \end{equation}
 %
-whereby $\gamma$ is the discount factor, $R(s,a)$ is the reward, $\xi$ is a trajectory $\xi=(s_{0:T+1},a_{0:T})$ (which is the set of states and actions we reach if we play a certain policy) and $P_{\pit}$ is the probability distribution over trajectories (think about it as a set from which we can sample). To evaluate a policy, we thereby evaluate trajectories. Each trajectory gives us a certain cumulative return. The trick with policy gradients is to differentiate our cost function with respect to $\theta$. This differentiation gives us the steepest descent in parameter space (and thereby in policy space). What we can do now is to follow this steepest descent until we converge to a local minimal solution. Concrete, this means that we make small steps in the steepest descent direction as
+whereby $\gamma$ is the discount factor, $R(s,a)$ is the reward, $\xi$ is a trajectory $\xi=(s_{0:T+1},a_{0:T})$ (which is the set of states and actions we reach if we play a certain policy) and $P_{\pit}$ is the probability distribution over trajectories (think about it as a set from which we can sample). To evaluate a policy, we thereby evaluate trajectories. Each trajectory gives us a certain cumulative return. The trick with policy gradients is to differentiate our cost function with respect to $\theta$. This differentiation gives us the steepest descent in parameter space (and thereby in policy space). What we can do now is to follow this steepest descent until we converge to a local minimal solution. Concretely, this means that we make small steps in the steepest descent direction as
 %
 \begin{equation}
     \theta^{\prime} \leftarrow \theta - \alpha \dJ,\label{eq:gradientdescent}
 \end{equation}
 %
-with $\alpha$ being the step size and $\dJ$ being the derivative of the cost function with respect to $\theta$. We continue this procedure until we converge (measured by error between $\theta^{\prime}$ and $\theta$) to a local minimum (or fixpoint) of the parameter landscape, which minimizes the cost function $\Jpi$. The major difficulty in this approach is to evaluate efficiently the derivative of the cost function. 
+with $\alpha$ being the step size and $\dJ$ being the derivative of the cost function with respect to $\theta$. We continue this procedure until we converge (measured by error between $\theta^{\prime}$ and $\theta$) to a local minimum (or fixed point) of the parameter landscape, which minimizes the cost function $\Jpi$. The major difficulty in this approach is to evaluate the derivative of the cost function efficiently. 
 
 \section{Derivation of Policy Gradients}
 
@@ -67,7 +67,7 @@ Our goal is therefore to differentiate the cost function $\Jpi$. To do this, we 
     &= \EX\limits_{\xi|\theta}\{\sum_{t=0}^{T_\xi} \dtheta \log \pi(a_t|s_t)R(\xi)\}\tag{Grad-log-prob}
 \end{align}
 %
-Before continuing with detailed descriptions of each step, please note that the last expression of the gradient can be numerically calculated. To do that, you would take your start policy $\pi$ and follow it until termination. At each step, you compute the log and gradient of the policy and multiply by the reward you obtain. Doing this iteratively, gives you a way to (locally) minimize the cost over policies by applying gradient descent as in Eq.~\ref{eq:gradientdescent}.
+Before continuing with detailed descriptions of each step, please note that the last expression of the gradient can be numerically calculated. To do that, you would take your start policy $\pi$ and follow it until termination. At each step, you compute the log and gradient of the policy and multiply by the reward you obtain. Doing this iteratively gives you a way to (locally) minimize the cost over policies by applying gradient descent as in Eq.~\ref{eq:gradientdescent}.
 
 We now will discuss each of the five steps in the derivation. The first step is the definition, which was already motivated in the last section. We thus need to detail the next four steps. 
 
@@ -85,7 +85,7 @@ In the expansion of the expectation, we next take the sum (integral) over all po
 
 \subsection{Log-Derivative Trick}
 
-Next, we bring the gradient inside the integral. Since $R(\xi)$ does not depend on $\theta$, we can apply the gradient to the probability distribution. We then apply the log-derivative trick which uses the logarithm identity from calculus: $\nabla_x \log(f(x)) = \frac{\nabla_x f(x)}{f(x)}$~\cite{wiki:log-derivative}. If we put in $P_{\pit}$ and rearrange we get
+Next, we bring the gradient inside the integral. Since $R(\xi)$ does not depend on $\theta$, we can apply the gradient to the probability distribution. We then apply the log-derivative trick which uses the logarithm identity from calculus: $\nabla_x \log(f(x)) = \frac{\nabla_x f(x)}{f(x)}$~\cite{wiki:log-derivative}. If we put in $P_{\pit}$ and rearrange, we get
 \begin{equation}
     \dtheta P_{\pi}(\xi) =  P_{\pi}(\xi) \dtheta \log P_{\pi}(\xi).
 \end{equation}

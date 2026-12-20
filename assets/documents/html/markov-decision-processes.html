@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -163,14 +163,13 @@
       vertical-align: middle;
     }
   </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 <link rel="stylesheet" href="notes.css" />
 </head>
 <body>
-<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/markov-decision-processes.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/markov-decision-processes.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/markov-decision-processes.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/markov-decision-processes.pdf" target="_blank" rel="noopener noreferrer">Download as PDF</a></p></nav>
 <header id="title-block-header">
 <h1 class="title">Markov Decision Processes</h1>
 <p class="author">Andreas Orthey</p>
@@ -180,25 +179,25 @@
 class="math inline">\((S, A, R, P)\)</span> with <span
 class="math inline">\(S\)</span> being the states, <span
 class="math inline">\(A\)</span> being the actions, rewards <span
-class="math inline">\(R=R(s,a)\)</span> which you get when in state
-<span class="math inline">\(s\)</span> and applying action <span
-class="math inline">\(a\)</span> and a transition probability <span
+class="math inline">\(R=R(s,a)\)</span> which you get when you are in
+state <span class="math inline">\(s\)</span> and applying action <span
+class="math inline">\(a\)</span>, and a transition probability <span
 class="math inline">\(P=P(s&#39;\mid s,a)\)</span> which gives the
 probability of ending in state <span
 class="math inline">\(s&#39;\)</span> if we are at state <span
 class="math inline">\(s\)</span> and apply action <span
 class="math inline">\(a\)</span>. Additional information can be an
 initial state probability distribution <span
-class="math inline">\(P(s_0)\)</span>, which tells us where we likely
-will start. If rewards are non-deterministic (same action and state
+class="math inline">\(P(s_0)\)</span>, which tells us where we will
+likely start. If rewards are non-deterministic (same action and state
 transition might lead to different rewards), you need to replace <span
 class="math inline">\(R(s,a)\)</span> by a probability distribution
 <span class="math inline">\(P(r\mid s,a)\)</span>. We consider here only
 <em>stationary</em> MDPs, which are independent of time. To define a
-<em>non-stationary</em> MDP, every state, action and reward becomes time
-dependent, i.e. <span class="math inline">\(s \rightarrow s_t\)</span>,
-<span class="math inline">\(a \rightarrow a_t\)</span> and <span
-class="math inline">\(r \rightarrow r_t\)</span>.</p>
+<em>non-stationary</em> MDP, every state, action, and reward becomes
+time dependent, i.e. <span class="math inline">\(s \rightarrow
+s_t\)</span>, <span class="math inline">\(a \rightarrow a_t\)</span> and
+<span class="math inline">\(r \rightarrow r_t\)</span>.</p>
 <p>Given an MDP, our goal is to find an optimal policy <span
 class="math inline">\(\pi^{\star}(s)\)</span>. A policy tells us, in
 each state, which action to take. An optimal policy gives us the action
@@ -208,7 +207,7 @@ which we define as <span class="math display">\[\pi^{\star}(s) =
 \underset{\pi}{\mathop{\mathrm{\arg\!\max}}}\ E_{\pi} \left\{
 \sum\limits_{i=0}^\infty \gamma^i r_i \mid s \right\}.\]</span></p>
 <p>There are two main motivations for this formulation. First, it makes
-intuitively sense to maximize the cumulative reward over all future
+intuitive sense to maximize the cumulative reward over all future
 actions. Rewards close in time should have a bigger influence because we
 should try to avoid disastrous outcomes (airplane crashing, humanoid
 robot falling down). Actions further away in time could potentially be

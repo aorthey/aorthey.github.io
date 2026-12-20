@@ -35,7 +35,7 @@ whereby $x_{\text{CM}}$ is the center of mass (CM) for points $\{x_1,\cdots,x_N\
 \section{Vector Field Formulation}
 
 When the points do not lie in Euclidean space, but on a manifold $M$, the case becomes more complicated. 
-Computing the CM on a manifold $M$ would almost always result in a CM outside the manifold $M$, which does not represent a valid point. Imagine computing the center of mass for points on a circle---the resulting CM would almost always lie away from the circle, not on the circle. A way to deal with such cases was presented by german mathematician Hermann Karcher~\citep{karcher1977riemannian, karcher_2014}. His idea was to reformulate the Euclidean center of mass as a vector field on Euclidean space, which he defined as
+Computing the CM on a manifold $M$ would almost always result in a CM outside the manifold $M$, which does not represent a valid point. Imagine computing the center of mass for points on a circle---the resulting CM would almost always lie away from the circle, not on the circle. A way to deal with such cases was presented by German mathematician Hermann Karcher~\citep{karcher1977riemannian, karcher_2014}. His idea was to reformulate the Euclidean center of mass as a vector field on Euclidean space, which he defined as
 \begin{equation}
     V(x) = \sum\limits_{i=1}^N w_i \cdot (x_i - x)\label{eq:vector-field}.
 \end{equation}
@@ -43,15 +43,15 @@ This represents for any point $x \in \R^m$ a direction which points towards the 
 
 \section{Vector Field on Manifolds}
 
-It turns out that such a vector field formulation can be transferred to an arbitrary manifold $M$. \citep{karcher_2014} does it in the following way: He notes that $V(x)$ represents a tangent vector on the Euclidean space along a straight line towards the center of mass. Since $M$ is probably curved, we would $V(x)$ like to represent a tangent vector \emph{along the geodesic} from $x$ to $x_{\text{CM}}$. Note that this center of mass lies exclusively inside the manifold. It is therefore called the Riemannian center of mass (RCM).
+It turns out that such a vector field formulation can be transferred to an arbitrary manifold $M$. \citep{karcher_2014} does it in the following way: He notes that $V(x)$ represents a tangent vector on the Euclidean space along a straight line towards the center of mass. Since $M$ is probably curved, we would like $V(x)$ to represent a tangent vector \emph{along the geodesic} from $x$ to $x_{\text{CM}}$. Note that this center of mass lies exclusively inside the manifold. It is therefore called the Riemannian center of mass (RCM).
 
-Finding the RCM then amounts to following the gradient of this vector field on the manifold. A computationally efficient way is to compute the RCM incrementally \citep{salehian_2014}[Ch. 3]. The idea is simple and analogues to the euclidean case. Let us assume that we start with two points and all points are equally weighted. The center of mass lies in the middle of the geodesic (shortest path) between those two points. Once we add a third point, we need to move the center of mass towards the third point. This can be accomplished by imagining that the center of mass has the weight of the first two points. To find the new center of mass, we move one third in the direction of the third point.
+Finding the RCM then amounts to following the gradient of this vector field on the manifold. A computationally efficient way is to compute the RCM incrementally \citep{salehian_2014}[Ch. 3]. The idea is simple and analogous to the Euclidean case. Let us assume that we start with two points and all points are equally weighted. The center of mass lies in the middle of the geodesic (shortest path) between those two points. Once we add a third point, we need to move the center of mass towards the third point. This can be accomplished by imagining that the center of mass has the weight of the first two points. To find the new center of mass, we move one third in the direction of the third point.
 
 In general, if a point $x_N \in M$ is added to an existing RCM $m_{N-1}$, we need to move a distance of $\frac{1}{N}$ along the geodesic from the previous mean $m_{N-1}$ to the new $x_N$ point to reach the new RCM $m_N$. The incremental update rule for the mean is then
 \begin{equation}
     m_N = m_{N-1} + \gamma\left(\frac{1}{N}\right)
 \end{equation}
-\noindent whereby $\gamma: [0,1] \rightarrow M$ is the geodesic on $M$ from $\gamma(0)=m_{N-1}$ to $\gamma(1)=x_N$ and $m_1=x_1$. Note that the RCM is a local property, i.e. it might not be unique. Think about two points directly opposite on a circle---two possible solutions are valid center of masses.
+\noindent whereby $\gamma: [0,1] \rightarrow M$ is the geodesic on $M$ from $\gamma(0)=m_{N-1}$ to $\gamma(1)=x_N$ and $m_1=x_1$. Note that the RCM is a local property, i.e. it might not be unique. Think about two points directly opposite on a circle---two possible solutions are valid centers of mass.
 
 \subsection{Proofs\label{sec:proofs}}
 

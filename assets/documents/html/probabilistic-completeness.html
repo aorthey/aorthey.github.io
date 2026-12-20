@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -182,14 +182,13 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 <link rel="stylesheet" href="notes.css" />
 </head>
 <body>
-<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/probabilistic-completeness.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/probabilistic-completeness.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/probabilistic-completeness.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/probabilistic-completeness.pdf" target="_blank" rel="noopener noreferrer">Download as PDF</a></p></nav>
 <header id="title-block-header">
 <h1 class="title">Probabilistic Completeness Proofs for Sampling-Based
 Motion Planning</h1>
@@ -200,13 +199,13 @@ Motion Planning</h1>
 be constructed for sampling-based motion planners <span class="citation"
 data-cites="Orthey2023AnnualReview">(<a href="#ref-Orthey2023AnnualReview" id="cite-Orthey2023AnnualReview-1" role="doc-biblioref">Orthey, Chamzas,
 and Kavraki, 2024</a>)</span>. Probabilistic completeness means that a
-motion planner will find a solution if one exists if time goes to
+motion planner will find a solution if one exists when time goes to
 infinity <span class="citation" data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-1" role="doc-biblioref">LaValle, 2006</a>)</span>. The proof covers tree-based planners like the
 rapidly-exploring random tree (RRT) <span class="citation"
 data-cites="kuffner2000rrt">(<a href="#ref-kuffner2000rrt" id="cite-kuffner2000rrt-1"
 role="doc-biblioref">Kuffner and LaValle, 2000</a>)</span> and relies on
-some mild assumptions, namely that the configuration space is well
-behaved <span class="citation" data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-1" role="doc-biblioref">Munkres, 2000</a>)</span>,
+some mild assumptions, namely that the configuration space is
+well-behaved <span class="citation" data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-1" role="doc-biblioref">Munkres, 2000</a>)</span>,
 that it has an attached metric, and that there exists a feasible path
 with <span class="math inline">\(\epsilon\)</span> clearance to any
 constraints. Given those assumptions and a motion planner, we can use
@@ -217,7 +216,7 @@ role="doc-biblioref">Berenson, Srinivasa, and Kuffner, 2011</a>)</span>
 to verify that the motion planner fulfills probabilistic
 completeness.</p>
 <h2 id="motion-planning-problem">Motion Planning Problem</h2>
-<p>Let <span class="math inline">\(X\)</span> a configuration
+<p>Let <span class="math inline">\(X\)</span> be a configuration
 space <span class="citation" data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-2" role="doc-biblioref">LaValle, 2006</a>)</span> and <span
 class="math inline">\(X_{\text{free}}\)</span> the constraint-free
 region of the configuration space (i.e. avoiding obstacles, respecting
@@ -236,18 +235,19 @@ space.</p>
 <p>Let <span class="math inline">\(A\)</span> be a motion planner, i.e.
 an algorithm which solves motion planning problems <span
 class="math inline">\((X, X_{\text{free}}, x_I, X_G)\)</span> by
-computing paths connection initial configuration to goal region.</p>
-<p>We say that <span class="math inline">\(A\)</span> is complete, if it
-finds a solution if one exists or to correctly report that no solution
-exists. This is a desirable property of any planning algorithm, because
-it gives us a guarantee that eventually we will find a valid solution if
-there is one.</p>
-<p>Probabilistic completeness is a weaker notion as completeness and is
-defined as: <span class="math inline">\(A\)</span> will find a feasible
-path if one exists when time goes to infinity. Note the difference to
-completeness in that it will not report that no solution exists, i.e. if
-there is no solution, a probabilistically complete planner would not
-terminate.</p>
+computing paths connecting the initial configuration to the goal
+region.</p>
+<p>We say that <span class="math inline">\(A\)</span> is complete if it
+finds a solution whenever one exists, or correctly reports that no
+solution exists. This is a desirable property of any planning algorithm,
+because it gives us a guarantee that eventually we will find a valid
+solution if there is one.</p>
+<p>Probabilistic completeness is a weaker notion than completeness and
+is defined as: <span class="math inline">\(A\)</span> will find a
+feasible path if one exists when time goes to infinity. Note the
+difference to completeness in that it will not report that no solution
+exists, i.e. if there is no solution, a probabilistically complete
+planner would not terminate.</p>
 <h2 id="proof-of-probabilistic-completeness">Proof of Probabilistic
 Completeness</h2>
 <p>The proof idea is relatively straightforward and done by construction
@@ -271,7 +271,7 @@ detail.</p>
 probabilistic completeness, we focus in this document on tree-based
 sampling-based planners <span class="citation"
 data-cites="kuffner2000rrt">(<a href="#ref-kuffner2000rrt" id="cite-kuffner2000rrt-2"
-role="doc-biblioref">Kuffner and LaValle, 2000</a>)</span>, who’s
+role="doc-biblioref">Kuffner and LaValle, 2000</a>)</span>, whose
 structure is detailed in Alg. <a href="#alg:treebased"
 data-reference-type="ref"
 data-reference="alg:treebased">1</a>. This tree-based
@@ -283,7 +283,7 @@ each iteration of this loop, the planner samples a random configuration
 (Line 5), computes the nearest configuration in the tree (Line 6), and
 connects both (Line 7) if possible. Finally, the planner checks if a
 solution exists in the tree (Line 8), and returns a feasible solution
-path on success (Line 9). This is the basic structure which underlines
+path on success (Line 9). This is the basic structure which underlies
 several tree-based planners like RRT <span class="citation"
 data-cites="kuffner2000rrt">(<a href="#ref-kuffner2000rrt" id="cite-kuffner2000rrt-3"
 role="doc-biblioref">Kuffner and LaValle, 2000</a>)</span> or the
@@ -307,7 +307,7 @@ x_{\text{rand}})\)</span></span></div><div class="alg-line numbered" style="--in
 class="math inline">\(T\)</span>) <strong>then</strong></span></div><div class="alg-line numbered" style="--indent:2"><span class="alg-text"><strong>return</strong> Path(<span
 class="math inline">\(T\)</span>)</span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><strong>end if</strong></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>end while</strong></span></div></div></div>
 <figure id="fig:clearance">
-<img src="probabilistic-completeness-fig1.svg" />
+<img src="probabilistic-completeness-fig1.svg" alt="Path with clearance covered by spaced balls" />
 <figcaption>Covering a path of <span
 class="math inline">\(\epsilon\)</span> clearance with <span
 class="math inline">\(\delta\)</span>-spaced balls of radius <span
@@ -327,7 +327,7 @@ undefined.</p></li>
 class="math inline">\(\epsilon &gt; 0\)</span> clearance, meaning the
 distance between the path image and the constraints on the configuration
 space is at least <span class="math inline">\(\epsilon\)</span>. If this
-is not the case, sampling-based planner will not be able to find
+is not the case, sampling-based planners will not be able to find
 solutions.</p></li>
 <li><p>There exists a sampling function <span
 class="math inline">\(f\)</span> on <span
@@ -356,7 +356,7 @@ cover a feasible path with a sequence of balls. For that, we use the
 assumption that there exists some feasible path (Assumption 1) and that
 this path has at least <span class="math inline">\(\epsilon &gt;
 0\)</span> clearance to the environment (Assumption 2). To compute
-balls, we have to chose their radius and their spacing along the path.
+balls, we have to choose their radius and their spacing along the path.
 One option is to choose a <span class="math inline">\(\delta\)</span>
 radius given by <span
 class="math inline">\(\delta=\frac{\epsilon}{3}\)</span> and to create
@@ -386,7 +386,7 @@ ensure that the start configuration is added. This is fulfilled for
 example by RRT, since it creates a search tree with the start
 configuration as its root.</p>
 <figure id="fig:rrt">
-<img src="probabilistic-completeness-fig2.svg" />
+<img src="probabilistic-completeness-fig2.svg" alt="Search tree that has reached one ball and must reach the next" />
 <figcaption>The tree of Alg. <a href="#alg:treebased"
 data-reference-type="ref"
 data-reference="alg:treebased">1</a> (green) has reached
@@ -410,16 +410,16 @@ overlap region. This new sample will have a distance upper-bounded by
 <span class="math inline">\(2\delta\)</span> (the diameter) to the
 sample in ball <span class="math inline">\(k\)</span>. That means that
 this sample is either the nearest or there exists a nearer one. However,
-if another sample exists, which is nearer, than this has to be distance
-bounded by <span class="math inline">\(2\delta &lt; \epsilon\)</span>
-(Assumption 4), and thereby lie inside the <span
+if another sample exists, which is nearer, then this has to be
+distance-bounded by <span class="math inline">\(2\delta &lt;
+\epsilon\)</span> (Assumption 4), and thereby lie inside the <span
 class="math inline">\(\epsilon\)</span>-neighborhood of the path. This
 shows that the new sample will be connected to the tree, which concludes
 our proof.</p>
 <h2 id="conclusion-and-limitations">Conclusion and Limitations</h2>
 <p>We presented a proof of probabilistic completeness for sampling-based
 motion planners. While this proof is general and could be applied to any
-sampling-based motion planners, we have focused here on tree-based
+sampling-based motion planner, we have focused here on tree-based
 planners.</p>
 <p>There are two limitations of this proof concerning optimality and
 dynamics. While this proof works for probabilistic completeness, you
@@ -430,7 +430,7 @@ that all past balls have also been reached (and not only the <span
 class="math inline">\(k\)</span>-th ball) <span class="citation"
 data-cites="solovey2020revisiting">(<a href="#ref-solovey2020revisiting" id="cite-solovey2020revisiting-1"
 role="doc-biblioref">Solovey et al., 2020</a>)</span>.</p>
-<p>Another limitation are kinodynamic systems like a kinematic car. It
+<p>Another limitation is kinodynamic systems like a kinematic car. It
 turns out that this proof can only be extended for such systems if a
 steering function exists <span class="citation"
 data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-4"

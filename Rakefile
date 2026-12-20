@@ -32,7 +32,12 @@ task :proofer => :build do
       %r{twitter\.com},
       %r{orcid\.org},
       %r{scholar\.google\.com},
-      %r{addons\.mozilla\.org}
+      %r{addons\.mozilla\.org},
+      %r{researchgate\.net},
+      %r{medium\.com},
+      %r{is\.mpg\.de},
+      %r{doi\.org/10\.1177},
+      %r{journals\.sagepub\.com}
     ]
   }
   HTMLProofer.check_directory("./_site", options).run
@@ -166,7 +171,7 @@ end
 # ──────────────────────────────────────────────────────────────
 desc "Run the full test suite"
 task :test => [
-  # :proofer,        # uncomment when you want to test external links (slow)
+  :proofer,
   :minitest,
   :feed,
   :sitemap,

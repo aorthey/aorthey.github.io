@@ -11,16 +11,36 @@ nav_order: 2
     <p>
     This long-form podcast (around 60-90 minutes per episode) explores the lives and ideas of technological visionaries. Each episode discusses state-of-the-art topics in science and technology while exploring the personal stories and biographies of the people behind them.
 
-    Available on
+    Available on:
     </p>
-    <div class="links-wrapper">
-    <a target="_blank" class="general-link" href="https://www.youtube.com/@andreasorthey">@YouTube</a>
-    <a target="_blank" class="general-link" href="https://podcasters.spotify.com/pod/show/andreasorthey">@Spotify</a>
-    <a target="_blank" class="general-link" href="https://podcasts.apple.com/us/podcast/andreas-orthey-podcast/id1812910570">@Apple</a>
-    <a target="_blank" class="general-link" href="https://x.com/andreas_orthey">@X</a>
-    <a target="_blank" class="general-link" href="https://anchor.fm/s/fb9fc38c/podcast/rss">RSS Feed</a>
-
-    </div>
+    <style>
+      .profile-icons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 0 0 22px; padding: 8px 15px 0; }
+      .profile-icons a { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; color: #1a1a1a; font-size: 14px; line-height: 1.4; background: #e4e4e4; border: 1px solid #c8c8c8; border-radius: 16px; text-decoration: none; }
+      .profile-icons a:hover, .profile-icons a:focus-visible { background: #ddd !important; color: #1a1a1a; text-decoration: none; }
+      .profile-icons img { width: 18px; height: 18px; display: block; }
+    </style>
+    <nav class="profile-icons" aria-label="Podcast links">
+      <a href="https://www.youtube.com/@andreasorthey" target="_blank" rel="noopener noreferrer" title="YouTube" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+        <img src="/assets/icons/youtube.svg" alt="" width="18" height="18">
+        <span>YouTube</span>
+      </a>
+      <a href="https://x.com/andreas_orthey" target="_blank" rel="noopener noreferrer" title="X" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+        <img src="/assets/icons/x.svg" alt="" width="18" height="18">
+        <span>X</span>
+      </a>
+      <a href="https://podcasters.spotify.com/pod/show/andreasorthey" target="_blank" rel="noopener noreferrer" title="Spotify" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+        <img src="/assets/icons/spotify.svg" alt="" width="18" height="18">
+        <span>Spotify</span>
+      </a>
+      <a href="https://podcasts.apple.com/us/podcast/andreas-orthey-podcast/id1812910570" target="_blank" rel="noopener noreferrer" title="Apple Podcasts" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+        <img src="/assets/icons/apple-podcasts.svg" alt="" width="18" height="18">
+        <span>Apple</span>
+      </a>
+      <a href="https://anchor.fm/s/fb9fc38c/podcast/rss" target="_blank" rel="noopener noreferrer" title="RSS Feed" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+        <img src="/assets/icons/rss.svg" alt="" width="18" height="18">
+        <span>RSS</span>
+      </a>
+    </nav>
 </div>
 
 <h2 align="left">List of Episodes</h2>
@@ -51,25 +71,25 @@ nav_order: 2
     </h3>
     <p>
       {% if podcast.youtube %}
-        <a target="_blank" class="general-link" href="{% if podcast.youtube contains 'http' %}{{ podcast.youtube }}{% else %}https://www.youtube.com/watch?v={{ podcast.youtube }}{% endif %}">Watch on YouTube</a>
+        <a target="_blank" rel="noopener noreferrer" class="general-link" href="{% if podcast.youtube contains 'http' %}{{ podcast.youtube }}{% else %}https://www.youtube.com/watch?v={{ podcast.youtube }}{% endif %}">Watch on YouTube</a>
       {% endif %}
       {% if podcast.spotify %}
-        <a target="_blank" class="general-link" href="{% if podcast.spotify contains 'http' %}{{ podcast.spotify }}{% else %}https://open.spotify.com/episode/{{ podcast.spotify }}{% endif %}">Listen on Spotify</a>
+        <a target="_blank" rel="noopener noreferrer" class="general-link" href="{% if podcast.spotify contains 'http' %}{{ podcast.spotify }}{% else %}https://open.spotify.com/episode/{{ podcast.spotify }}{% endif %}">Listen on Spotify</a>
       {% endif %}
       {% if podcast.apple %}
-        <a target="_blank" class="general-link" href="{{ podcast.apple }}">Listen on Apple</a>
+        <a target="_blank" rel="noopener noreferrer" class="general-link" href="{{ podcast.apple }}">Listen on Apple</a>
       {% endif %}
       {% if podcast.x %}
-        <a target="_blank" class="general-link" href="{% if podcast.x contains 'http' %}{{ podcast.x }}{% else %}https://x.com/i/web/status/{{ podcast.x }}{% endif %}">View on X</a>
+        <a target="_blank" rel="noopener noreferrer" class="general-link" href="{% if podcast.x contains 'http' %}{{ podcast.x }}{% else %}https://x.com/i/web/status/{{ podcast.x }}{% endif %}">View on X</a>
       {% endif %}
       {% if podcast.outline %}
-        <a target="_blank" class="general-link" href="{{ podcast.outline }}">Outline</a>
+        <a target="_blank" rel="noopener noreferrer" class="general-link" href="{{ podcast.outline }}">Outline</a>
       {% endif %}
       {% if podcast.transcript %}
-        <a target="_blank" class="general-link" href="{{ podcast.transcript }}">Transcript</a>
+        <a target="_blank" rel="noopener noreferrer" class="general-link" href="{{ podcast.transcript }}">Transcript</a>
       {% endif %}
       {% if podcast.errata %}
-        <a target="_blank" class="general-link" href="{{ podcast.errata }}">Errata</a>
+        <a target="_blank" rel="noopener noreferrer" class="general-link" href="{{ podcast.errata }}">Errata</a>
       {% endif %}
     </p>
   </div>

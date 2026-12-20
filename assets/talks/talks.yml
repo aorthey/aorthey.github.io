@@ -57,7 +57,7 @@ talks:
 
   - title: "Multi-Robot Task and Motion Planning"
     type: invited talk
-    venue: "Hong Kong University of Science and Technology Guangzhou (HKUST(GZ))"
+    venue: "HKUST (GZ)"
     location: "Guangzhou, China"
     date: 2026-01-29
     online: true
@@ -168,7 +168,7 @@ talks:
     location: "Hotel Schreiberhof, Munich, Germany"
     date: 2019-09
 
-  - title: "As a Postdoc Abroad - Experiences from Two Years Japan"
+  - title: "As a Postdoc Abroad - Experiences from Two Years in Japan"
     type: invited talk
     venue: "Networking Event Alexander von Humboldt Foundation"
     location: "Maritim Hotel, Bonn, Germany"
@@ -189,19 +189,19 @@ talks:
   - title: "Life of a Robotics Researcher"
     type: invited talk
     venue: "Japan Society for the Promotion of Science (JSPS) Science Dialog"
-    location: "Takezono Highschool, Tsukuba, Japan"
+    location: "Takezono High School, Tsukuba, Japan"
     date: 2018-06
 
   - title: "Quotient-Space Motion Planning"
     type: invited talk
-    venue: "Movement Generation and Control Group at Max-Planck Institute"
+    venue: "Movement Generation and Control Group at Max Planck Institute"
     location: "Tübingen, Germany"
     date: 2018-05
 
   - title: "Making Ideas Stick"
     type: invited talk
     venue: "Japan Society for the Promotion of Science (JSPS) Orientation Meeting"
-    location: "Hotel Moterey Hanzomon, Tokyo, Japan"
+    location: "Hotel Monterey Hanzomon, Tokyo, Japan"
     date: 2018-02
 
   - title: "Robotics, Motion Planning and Topology"

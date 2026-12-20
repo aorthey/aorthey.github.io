@@ -8,7 +8,7 @@
 \input{util/util-tikz.tex}
 \input{util/metadata}
 
-\title{Geometry of Quaders on Top of Surface Elements of Polytopes}
+\title{Geometry of Cuboids on Top of Surface Elements of Polytopes}
 \author{Andreas Orthey}
 \date{November 2014}
 \makeatletter
@@ -17,7 +17,7 @@
 \edef\pdfdate{\@date}
 \makeatother
 
-\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{How to formulate geometric quaders above the surface of a polytope}
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{How to formulate geometric cuboids above the surface of a polytope}
 
 
 \def\R{\ensuremath{\mathbb{R}}}
@@ -29,7 +29,7 @@
 \input{figures/figure-stack-of-boxes-on-surface-element.tex}
 \end{center}
 
-\noindent Let us give an explicit expression for a quader which is hovering on top of a surface element of a polytope. First we start with the definition of a polytope~\cite{boyd}:
+\noindent Let us give an explicit expression for a cuboid that is hovering on top of a surface element of a polytope. First we start with the definition of a polytope~\cite{boyd}:
 
 \begin{definition}
         Let an object $O_i$ be a convex bounded polytope 
@@ -56,10 +56,10 @@
         surface normal with distance $\bpi$ to the origin.
 \end{definition}
 
-\noindent A quader on top of $\sip$ can now be defined as
+\noindent A cuboid on top of $\sip$ can now be defined as
 
 \begin{definition}
-        The quader $\bip(\Delta_L, \Delta_U)$ of height $\delta=\Delta_U-\Delta_L$ located
+        The cuboid $\bip(\Delta_L, \Delta_U)$ of height $\delta=\Delta_U-\Delta_L$ located
         with distance $\Delta_L$ above $\sip$ is defined as the set of points in
 
         \begin{equation}
@@ -90,9 +90,9 @@
                             &\| x-y \|^2 = 0\}
                 \end{aligned}
         \end{equation}
-        Note that $x_0$ does only exist, when there is a common border between $\sip$ and
+        Note that $x_0$ exists only when there is a common border between $\sip$ and
         $H_j$. If there is no border, then $\ajip$ and $\bjip$ do not exist, i.e. they are not
-        halfspace intersections of the box.
+        among the half-spaces of the cuboid.
 \end{definition}
 
 \bibliographystyle{plainnat}

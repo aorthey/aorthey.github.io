@@ -30,7 +30,7 @@
 \maketitle
 
 %%%%%%%%%%%%%%%%%
-Let $\tau \in F = C([0,1],X)$ with $F$ being an infinite dimensional
+Let $\tau \in F = C([0,1],X)$ with $F$ being an infinite-dimensional
 functional space containing all continuous functions from $[0,1]$ to a space
 $X$~\citep{kreyszig1991introductory}. We can represent $F$ by an orthonormal basis of an infinite number of
 basis functions $\{f_1,f_2,\cdots\}$. Any function $\tau$ in $F$ can then be
@@ -55,7 +55,7 @@ corresponding to a linear program:
 %
 
 Let us approximate this linear program by using only a finite number of basis
-function, corresponding to a subspace of $F$. This corresponds to a loss of
+functions, corresponding to a subspace of $F$. This corresponds to a loss of
 completeness. However, for applications where for example high frequency functions
 are undesirable, this approximation will actually be
 almost not noticeable. Let us choose a $K\gg0$ such that
@@ -92,7 +92,7 @@ corresponding for example to a waypoint at $z_i$.
                 \boxed{\tau(t_i) = z_i, \hspace{0.5cm}i=1,\cdots,m}
         \end{aligned}
 \end{equation}
-this is an LEC on the functional space.
+This is an LEC on the functional space.
 
 \subsection{Neighborhood Constraint (LIC)}
 
@@ -131,12 +131,12 @@ differentiable. Given a point $t_i$, the derivative of $\tau$ is given by
                 \dfrac{d}{dt}\tau(t) = \sum\limits_{k=0}^K w_k \dfrac{d}{dt} f_k(t)
         \end{aligned}
 \end{equation}
-which is again a linear function of x. We can therefore apply any constraints
+which is again a linear function of $t$. We can therefore apply any constraints
 which we applied to $\tau$ also to its derivative $\dtau$.
 
 
 \subsection{Maximum Gradient Norm (QIC)}
-If we like to constraint the maximum gradient of $\tau$ (corresponding to a
+If we want to constrain the maximum gradient of $\tau$ (corresponding to a
 maximum speed), we can do this via a QIC
 \begin{equation}
         \begin{aligned}
@@ -144,13 +144,13 @@ maximum speed), we can do this via a QIC
         \end{aligned}
 \end{equation}
 
-\subsection{Monotonity (LIC)}
+\subsection{Monotonicity (LIC)}
 
 If we like our function to be increasing we can restrict the derivative to the
 positive halfspace
 \begin{equation}
         \begin{aligned}
-                \boxed{\tau(t_i) \geq 0 \hspace{0.5cm}i=1,\cdots,m}
+                \boxed{\dtau(t_i) \geq 0 \hspace{0.5cm}i=1,\cdots,m}
         \end{aligned}
 \end{equation}
 

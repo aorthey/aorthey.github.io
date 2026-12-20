@@ -10,28 +10,28 @@ nav_order: 2
 
 <ul>
 <li>
-<a target="_blank" href="https://grokipedia.com/page/Andreas_Orthey">Read Bio @Grokipedia</a>
+<a target="_blank" rel="noopener noreferrer" href="https://grokipedia.com/page/Andreas_Orthey">Read Bio @Grokipedia</a>
 </li>
 </ul>
 
 <h2>Short Bio (120 words)</h2>
 
-Andreas Orthey is an Assistant Professor in robotics and autonomous systems at HKUST (Guangzhou). 
+Andreas Orthey is an Assistant Professor in robotics and autonomous systems at HKUST (GZ) in Guangzhou, China.
 Previously, he was Principal Robotics Scientist at Realtime Robotics, where he pioneered real-time motion planning for industrial automation. 
-His academic career includes a postdoc at the Max Planck Institute for Intelligent Systems, a Feodor Lynen Return Fellowship from the Alexander von Humboldt Foundation at the University of Stuttgart, a two-year JSPS fellowship at the National Institute of Advanced Industrial Science and Technology in Japan, and guest lectures on motion planning at the Technical University of Berlin. 
+His academic career includes a postdoc at the Max Planck Institute for Intelligent Systems, a Feodor Lynen Return Fellowship from the Alexander von Humboldt Foundation at the University of Stuttgart, a two-year JSPS fellowship at the National Institute of Advanced Industrial Science and Technology in Japan, and being Guest Lecturer at the Technical University of Berlin. 
 He received his PhD in Computer Science and Robotics from the National Polytechnic Institute of Toulouse, France, with a thesis on motion planning for humanoid robots.
 
 <h2>Professional Experience</h2>
 - **Assistant Professor**  
   *January 2027 - Present*  
-  Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China
+  HKUST (GZ), Guangzhou, China
 
 - **Principal Robotics Scientist**  
   *October 2024 - July 2026*  
   Realtime Robotics, Boston, MA, USA / Berlin, Germany  
 
 - **Staff Robotics Scientist**  
-  *July 2021 - Oct 2024*  
+  *July 2021 - October 2024*
   Realtime Robotics, Boston, MA, USA / Berlin, Germany  
 
 - **Guest Lecturer "Motion Planning"**  
@@ -40,7 +40,7 @@ He received his PhD in Computer Science and Robotics from the National Polytechn
 
 - **Postdoctoral Researcher**  
   *December 2019 - June 2021*  
-  Max-Planck Institute for Intelligent Systems, Stuttgart, Germany  
+  Max Planck Institute for Intelligent Systems, Stuttgart, Germany
 
 - **Research Fellow (Feodor Lynen Return Fellowship)**  
   *December 2018 - November 2019*  
@@ -68,11 +68,11 @@ He received his PhD in Computer Science and Robotics from the National Polytechn
 
 <h3>Technical Committees</h3>
 
-- Associate Co-Chair <a href="https://www.ieee-ras.org/algorithms-for-planning-and-control-of-robot-motion/contact">TC for Algorithms for Planning and Control of Robot Motion</a> (Since 2025)
+- Associate Co-Chair <a href="https://www.ieee-ras.org/algorithms-for-planning-and-control-of-robot-motion/contact" target="_blank" rel="noopener noreferrer">TC for Algorithms for Planning and Control of Robot Motion</a> (Since 2025)
 
 <h3>Program Committee</h3>
 
-- World Symposium on the Algorithmic Foundations of Robotics (WAFR), 2026, <a href="https://algorithmic-robotics.org/committee">Link</a>
+- World Symposium on the Algorithmic Foundations of Robotics (WAFR), 2026, <a href="https://algorithmic-robotics.org/committee" target="_blank" rel="noopener noreferrer">Link</a>
 
 <h3>Associate Editor</h3>
 
@@ -97,5 +97,5 @@ He received his PhD in Computer Science and Robotics from the National Polytechn
 
 <h3>Member of Academic Alumni Associations</h3>
 
-- German Humboldt-Network e.V. (Since 2019)
+- German Humboldt Network (Since 2019)
 - German JSPS Alumni Association (Since 2019)

@@ -7,7 +7,7 @@ nav_order: 2
 
 <h1>Talks and Presentations</h1>
 
-<p>Below is a list of invited talks, conference talks, and guest lectures, sorted by date (most recent first). All talks are in-person if not marked as online.</p>
+<p>Below is a list of invited talks, conference talks, and guest lectures, sorted by date (most recent first). All talks are in person unless marked as online.</p>
 
 {% if site.data.talks.talks %}
   <ul class="talks-list">
@@ -33,12 +33,12 @@ nav_order: 2
         
         {% if presentation.video %}
           <span class="pipe">|</span>
-          <a href="{{ presentation.video }}" target="_blank">Video</a>
+          <a href="{{ presentation.video }}" target="_blank" rel="noopener noreferrer">Video</a>
         {% endif %}
 
         {% if presentation.url %}
           <span class="pipe">|</span>
-          <a href="{{ presentation.url }}" target="_blank">Link</a>
+          <a href="{{ presentation.url }}" target="_blank" rel="noopener noreferrer">Link</a>
         {% endif %}
       </span>
     </li>
@@ -47,5 +47,5 @@ nav_order: 2
   {% endfor %}
   </ul>
 {% else %}
-  <p class="error">Error: No presentation data found. Please check <code>_data/talks/talks.yml</code>.</p>
+  <p class="error">Error: No presentation data found. Please check <code>assets/talks/talks.yml</code>.</p>
 {% endif %}

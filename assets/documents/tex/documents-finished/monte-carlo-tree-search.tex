@@ -48,9 +48,9 @@
 
 Monte Carlo tree search (MCTS) is a search algorithm for sequential decision problems, which tries to estimate the best available decision (action) to take. As a prototypical example, you could think about the game of chess, which you play by making a sequence of actions. MCTS is one of the most successful algorithms to solve such sequential decision problems.
 
-To understand MCTS, you should be familiar with tree datastructures~\cite{wiki:tree} and with Upper Confidence Bounds (UCB). MCTS operates on a search tree, which is, in our case, a tree in which every vertex represents a state (e.g. a configuration of a chess board) and every edge represents an action (e.g. a chess piece move). Note that you can often not \emph{explicitly} compute this search tree because there are too many states and it might take you years to create it. MCTS tackles this problem by only using stochastic sampling of paths through this tree.
+To understand MCTS, you should be familiar with tree data structures~\cite{wiki:tree} and with Upper Confidence Bounds (UCB). MCTS operates on a search tree, which is, in our case, a tree in which every vertex represents a state (e.g. a configuration of a chess board) and every edge represents an action (e.g. a chess piece move). Note that you can often not \emph{explicitly} compute this search tree because there are too many states and it might take you years to create it. MCTS tackles this problem by only using stochastic sampling of paths through this tree.
 
-To find the best available action, the basic idea of MCTS is to iterate over the search tree while a time budget is fulfilled. In one iteration, we choose an action (using a \emph{tree policy}), expand the states for this action (\emph{expansion} step), then follow random paths through the tree (using a \emph{rollout} policy), estimate a reward (binary win/loss or a value) and use this reward to update the utility of the actions in the tree (the \emph{backup} step). Let us write down the complete algorithm in pseudocode. As input, we use a tree $\tree$ which can be empty or filled with nodes and values from previous runs. 
+To find the best available action, the basic idea of MCTS is to iterate over the search tree while time remains. In one iteration, we choose an action (using a \emph{tree policy}), expand the states for this action (\emph{expansion} step), then follow random paths through the tree (using a \emph{rollout} policy), estimate a reward (binary win/loss or a value) and use this reward to update the utility of the actions in the tree (the \emph{backup} step). Let us write down the complete algorithm in pseudocode. As input, we use a tree $\tree$ which can be empty or filled with nodes and values from previous runs. 
 
 \begin{algorithm}[h]
 \caption{\textsc{Monte Carlo Tree Search}}
@@ -94,7 +94,7 @@ Starting at the newly expanded node, we use a \emph{rollout policy} to traverse 
 
 \section{Backup}
 
-Once you receive a reward, you need to update the expansion node and all its parents. This is done in the backup step. Starting at our last expanded node $v$ and the reward $\Delta$ from the rollout, we traverse the tree upwards towards the root node while adding the reward to each node. The pseudocode is shown in Tab.~\ref{alg:backup}.
+Once you receive a reward, you need to update the expansion node and all its parents. This is done in the backup step. Starting at our last expanded node $v$ and the reward $\Delta$ from the rollout, we traverse the tree upwards towards the root node while adding the reward to each node. The pseudocode is shown in Alg.~\ref{alg:backup}.
 
 \begin{algorithm}[h]
 \caption{\textsc{Backup}}
@@ -130,14 +130,14 @@ Consider the following simple 2-player game:
     \item Your return (the win value $\Delta$) is equal to the end state.
 \end{itemize}
 
-Obviously, the optimal policy is to always choose a = +1, but our MCTS method does not know that.
+Obviously, the optimal policy is to always choose $a_t = +1$, but our MCTS method does not know that.
 
 \textbf{Exercise}: Manually (on paper) simulate 5 iterations of MCTS, where each iteration includes 1) using a tree policy to
 select a leaf node, 2) expansion, 3) using a rollout policy to finish the game, 4) backpropagating the delta.
 
 After each iteration, write down:
 \begin{itemize}
-    \item [a)] full rollout as sequence of tuples (state, your-action, opponent-action) and resulting $\Delta$, e.g.: $(0, -1, -1), (-2, +1, -1), ..., (-2, +1, -1), \Delta=2$.
+    \item [a)] a full rollout as a sequence of tuples (state, your-action, opponent-action) and resulting $\Delta$, e.g.: $(0, -1, -1), (-2, +1, -1), ..., (-2, +1, -1), \Delta=2$.
     \item [b)] The state of the MCTS tree, including the N and Q values at each node, written as $(N,Q)$.
 \end{itemize}
 
@@ -147,10 +147,10 @@ Additional considerations:
     \item To simplify simulating the rollout policy, assume that both---you and the opponent---play optimally in the rollouts: you always choose $a_t = +1$ and the opponent always chooses $a_t = -1$. (In a real implementation, you would simulate the rollouts using random policies.)
     \item To simulate the tree policy, use UCT, that is, both---you and the opponent---make UCB decisions to walk to a leaf node.
     \item Remember to flip signs when assigning the backup to "your nodes" and the "opponent nodes".
-    \item The initial MCTS only has the root node with empty data $(n = 0, Q = 0)$.
+    \item The initial MCTS tree only has the root node with empty data $(n = 0, Q = 0)$.
 \end{itemize}
 
-You can find the solution below, but I would suggest to only use it to compare with your own solution.
+You can find the solution below, but I would suggest using it only to compare with your own solution.
 
 \newcommand{\rollout}[4]{
 \makecell{
@@ -399,10 +399,6 @@ Iteration & Tree Policy / Expansion & Rollout & Backup \\
 \end{tikzpicture}
 &
 \makecell{...} &
-\begin{tikzpicture}[baseline=(current bounding box.center)]
-  \scriptsize
-  % fill in after you calculate the numbers
-\end{tikzpicture}
 \\ \hline
 \end{tabularx}
 \caption{MCTS on the robot escape task. Dashed nodes = expansion steps.}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -182,14 +182,13 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   type="text/javascript"></script>
 <link rel="stylesheet" href="notes.css" />
 </head>
 <body>
-<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/homotopies-to-local-minima.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/homotopies-to-local-minima.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/homotopies-to-local-minima.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/homotopies-to-local-minima.pdf" target="_blank" rel="noopener noreferrer">Download as PDF</a></p></nav>
 <header id="title-block-header">
 <h1 class="title">From Homotopy to Local Minima: Efficient Path Space
 Partitioning</h1>
@@ -338,7 +337,7 @@ deformed into any other, and we end up with a single homotopy class.
 However, the asteroids would split the paths into linear homotopy
 classes (because paths might fail to see each other) which together
 would cover the path space of our spacecraft. We can say that the linear
-homotopy induces a finer decomposition as the homotopy
+homotopy induces a finer decomposition than the homotopy
 decomposition.</p>
 <p>While linear homotopies are more practical than homotopies <span
 class="citation" data-cites="jaillet2008path">(<a href="#ref-jaillet2008path" id="cite-jaillet2008path-2" role="doc-biblioref">Jaillet and Siméon, 2008</a>)</span>, they do not create equivalence classes, which makes
@@ -348,9 +347,9 @@ Minima</h2>
 <p>While homotopy is an intuitive, rigorous concept, it is, however,
 difficult to compute efficiently. Finding a homotopy to deform one path
 into another can be almost as hard as solving a motion planning problem
-itself <span class="citation" data-cites="bhattacharya2018path">(<a href="#ref-bhattacharya2018path" id="cite-bhattacharya2018path-1" role="doc-biblioref">Bhattacharya,
-Ghrist, and Kumar, 2018</a>)</span>. It is therefore difficult to talk
-about homotopy classes, because computing them is computationally
+itself <span class="citation" data-cites="bhattacharya2018path">(<a href="#ref-bhattacharya2018path" id="cite-bhattacharya2018path-1" role="doc-biblioref">Bhattacharya and
+Ghrist, 2018</a>)</span>. It is therefore difficult to talk about
+homotopy classes, because computing them is computationally
 impracticable. Moreover, as some of the above examples have shown (point
 in asteroid belt), many realistic scenarios have a single homotopy
 class, thereby making it of limited value for motion planning,
@@ -383,17 +382,17 @@ equivalence relation <span class="math inline">\(f
 \overset{\phi}{\simeq} g\)</span>. This equivalence relation defines
 both paths to be equivalent, if, after application of <span
 class="math inline">\(\phi\)</span>, they converge to the same local
-minima path <span class="math inline">\(p^*\)</span>. Note that this is
+minimum path <span class="math inline">\(p^*\)</span>. Note that this is
 again symmetric, reflexive, and transitive. Thus we arrive at a
 decomposition of the path space as <span class="math display">\[\begin{aligned}
           \mathcal{F}_{ab}= \bigsqcup_{\alpha \in I} \bigsqcup_{\beta
 \in J_\alpha} P_{\alpha,\beta},
         \end{aligned}\]</span> whereby each equivalence class <span
 class="math inline">\(P_{\alpha,\beta}\)</span> is associated with a
-specific local minima path <span
+specific local minimum path <span
 class="math inline">\(p^*_{\alpha,\beta}\)</span> to which any path in
-<span class="math inline">\(P_{\alpha,\beta}\)</span> converges to. This
-is a finer partitioning than homotopy classes, but more efficient. Given
+<span class="math inline">\(P_{\alpha,\beta}\)</span> converges. This is
+a finer partitioning than homotopy classes, but more efficient. Given
 any two paths, one can readily check if the associated path optimizer
 converges to the same path <span class="citation"
 data-cites="Orthey2021RSSws">(<a href="#ref-Orthey2021RSSws" id="cite-Orthey2021RSSws-1"
@@ -401,11 +400,10 @@ role="doc-biblioref">Orthey, Pokorny, and Toussaint, 2021</a>)</span>.</p>
 <h2 id="conclusion-and-summary">Conclusion and Summary</h2>
 <p>Homotopies have been well-studied in motion planning <span
 class="citation" data-cites="jaillet2008path bhattacharya2018path">(<a href="#ref-jaillet2008path" id="cite-jaillet2008path-3" role="doc-biblioref">Jaillet and Siméon, 2008</a>; <a href="#ref-bhattacharya2018path" id="cite-bhattacharya2018path-2"
-role="doc-biblioref">Bhattacharya, Ghrist, and Kumar, 2018</a>)</span>,
-but they have limited applicability to path planning because they are
-often impracticable to compute. Instead, the concept of local minima
-shows a better alternative. To this end, here is some actionable
-advice.</p>
+role="doc-biblioref">Bhattacharya and Ghrist, 2018</a>)</span>, but they
+have limited applicability to path planning because they are often
+impracticable to compute. Instead, the concept of local minima shows a
+better alternative. To this end, here is some actionable advice.</p>
 <ul>
 <li><p>Homotopies, especially in higher-dimensional spaces, are
 difficult to compute and often highly non-intuitive. Let us therefore
@@ -422,11 +420,11 @@ are an efficient way to accomplish this.</p></li>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
 <div id="ref-bhattacharya2018path" class="csl-entry" role="listitem">
-Bhattacharya, Subhrajit, Robert Ghrist, and Vijay Kumar. 2018.
-<span>“Path Homotopy Invariants and Their Application to Optimal
-Trajectory Planning.”</span> <em>Annals of Mathematics and Artificial
-Intelligence</em> 84 (3-4): 139–60. <a
-href="https://doi.org/10.1007/s10472-018-9602-8">https://doi.org/10.1007/s10472-018-9602-8</a>. <span class="citation-backs"><a href="#cite-bhattacharya2018path-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-bhattacharya2018path-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+Bhattacharya, Subhrajit, and Robert Ghrist. 2018. <span>“Path Homotopy
+Invariants and Their Application to Optimal Trajectory Planning.”</span>
+<em>Annals of Mathematics and Artificial Intelligence</em> 84 (3-4):
+139–60. <a
+href="https://doi.org/10.1007/s10472-018-9596-8">https://doi.org/10.1007/s10472-018-9596-8</a>. <span class="citation-backs"><a href="#cite-bhattacharya2018path-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-bhattacharya2018path-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
 </div>
 <div id="ref-farber2003topological" class="csl-entry" role="listitem">
 Farber, Michael. 2003. <span>“Topological Complexity of Motion
@@ -442,7 +440,7 @@ Jaillet, Léonard, and Thierry Siméon. 2008. <span>“Path Deformation
 Roadmaps: Compact Graphs with Useful Cycles for Motion Planning.”</span>
 <em>The International Journal of Robotics Research</em> 27 (11-12):
 1175–88. <a
-href="https://doi.org/10.1177/0278364908097583">https://doi.org/10.1177/0278364908097583</a>. <span class="citation-backs"><a href="#cite-jaillet2008path-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-jaillet2008path-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-jaillet2008path-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a></span>
+href="https://doi.org/10.1177/0278364908098411">https://doi.org/10.1177/0278364908098411</a>. <span class="citation-backs"><a href="#cite-jaillet2008path-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-jaillet2008path-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-jaillet2008path-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a></span>
 </div>
 <div id="ref-Kamat2022IROS" class="csl-entry" role="listitem">
 Kamat, Jay, Joaquim Ortiz-Haro, Marc Toussaint, Florian T Pokorny, and
@@ -480,7 +478,7 @@ Problems.”</span> <span class="citation-backs"><a href="#cite-14-toussaint-KOM
 Zucker, Matthew, Nathan Ratliff, Anca Dragan, Mihail Pivtoraiko, Matthew
 Klingensmith, Christopher Dellin, J. Andrew (Drew) Bagnell, and
 Siddhartha Srinivasa. 2013. <span>“<a
-href="http://www.ri.cmu.edu/pub_files/2013/5/CHOMP_IJRR.pdf">CHOMP:
+href="https://personalrobotics-files.cs.washington.edu/zucker2013chomp.pdf">CHOMP:
 Covariant Hamiltonian Optimization for Motion Planning</a>.”</span>
 <em>International Journal of Robotics Research</em>. <span class="citation-backs"><a href="#cite-zucker_2013-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
 </div>
@@ -502,7 +500,7 @@ a\)</span>.</p></li>
 <li><p>Symmetry: If <span class="math inline">\(a \simeq b\)</span>,
 then <span class="math inline">\(b \simeq a\)</span>.</p></li>
 <li><p>Transitivity: If <span class="math inline">\(a \simeq b\)</span>
-and <span class="math inline">\(b \simeq c\)</span> then so is <span
+and <span class="math inline">\(b \simeq c\)</span>, then <span
 class="math inline">\(a \simeq c\)</span>.</p></li>
 </ul>
 <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>

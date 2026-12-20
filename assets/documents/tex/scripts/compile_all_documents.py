@@ -601,8 +601,8 @@ def document_toolbar(slug):
         '<nav class="doc-toolbar" aria-label="Document">'
         f'<a class="back-link" href="/src/resources.html">{back_icon}Back</a>'
         '<p class="pdf-download">'
-        f'<a href="{href}" target="_blank" rel="noopener" aria-label="Download as Pdf">{pdf_icon}</a>'
-        f'<a href="{href}" target="_blank" rel="noopener">Download as Pdf</a>'
+        f'<a href="{href}" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF">{pdf_icon}</a>'
+        f'<a href="{href}" target="_blank" rel="noopener noreferrer">Download as PDF</a>'
         "</p>"
         "</nav>"
     )
@@ -1231,7 +1231,53 @@ def repair_converted_html(html):
     names.update(equation_numbers)
     html = _replace_raw_references(html, names)
     html = html.replace("<em></em>", "")
+    html = re.sub(
+        r'\s*<script src="https://polyfill\.io/v3/polyfill\.min\.js\?features=es6"></script>',
+        "",
+        html,
+    )
+    html = html.replace('lang=""', 'lang="en"').replace('xml:lang=""', 'xml:lang="en"')
+    html = _add_figure_alt_text(html)
     return html
+
+
+FIGURE_ALT_TEXT = {
+    "box-on-polytope-surface-element-fig1.svg": "Cuboid hovering above a surface element of a polytope",
+    "max-ball-on-polytope-surface-fig1.svg": "Maximum ball inscribed in a polytope surface element",
+    "convexity-in-functional-spaces-fig1.svg": "Circle contained in a polygonal surface element",
+    "principle-of-maximum-entropy-fig1.svg": "Histogram of the maximum-entropy distribution with no extra constraints",
+    "principle-of-maximum-entropy-fig2.svg": "Histogram of the maximum-entropy distribution given a mean value",
+    "projection-point-onto-hyperplane-fig1.svg": "Orthogonal projection of a point onto a hyperplane",
+    "probabilistic-completeness-fig1.svg": "Path with clearance covered by spaced balls",
+    "probabilistic-completeness-fig2.svg": "Search tree that has reached one ball and must reach the next",
+    "polytope-split-by-polytope-fig1.svg": "Projected polytope that does not intersect the walkable surface",
+    "polytope-split-by-polytope-fig2.svg": "Projected polytope that intersects the walkable surface without cutting a hole",
+    "polytope-split-by-polytope-fig3.svg": "Projected polytope that cuts a hole in the walkable surface",
+}
+
+
+def _add_figure_alt_text(html):
+    def replace_img(match):
+        tag = match.group(0)
+        src_match = re.search(r'src="([^"]+)"', tag)
+        if not src_match:
+            return tag
+        src = src_match.group(1)
+        alt = FIGURE_ALT_TEXT.get(src)
+        if alt is None and src.startswith("monte-carlo-tree-search-fig"):
+            number = src.rsplit("fig", 1)[-1].removesuffix(".svg")
+            alt = f"MCTS search tree, figure {number}"
+        if alt is None:
+            return tag
+        if re.search(r'\salt="[^"]*"', tag):
+            return re.sub(r'\salt="[^"]*"', f' alt="{alt}"', tag, count=1)
+        if tag.endswith("/>"):
+            return tag[:-2].rstrip() + f' alt="{alt}" />'
+        if tag.endswith(">"):
+            return tag[:-1] + f' alt="{alt}">'
+        return tag
+
+    return re.sub(r"<img\b[^>]*>", replace_img, html)
 
 
 def _ensure_references_heading(html):
@@ -1513,25 +1559,6 @@ def main():
             else:
                 print(f"Warning: {source_pdf} was not produced")
         compile_html(tex_path, slug, bib_file)
-
-    # A published PDF whose source is not finished yet still needs an HTML page.
-    finished_slugs = {name[:-4] for name in tex_files}
-    for folder in ("documents-in-progress", "documents-todo"):
-        directory = os.path.join(TEX_ROOT, folder)
-        if not os.path.isdir(directory):
-            continue
-        for tex_file in sorted(name for name in os.listdir(directory) if name.endswith(".tex")):
-            slug = tex_file[:-4]
-            if slug in finished_slugs:
-                continue
-            if requested and slug not in requested and tex_file not in requested:
-                continue
-            if not os.path.exists(os.path.join(PDF_DIR, f"{slug}.pdf")):
-                continue
-            tex_path = os.path.join(directory, tex_file)
-            print(f"HTML for published note {tex_file} ({folder})")
-            _title, _author, _description, _date, bib_file = extract_metadata_from_tex(tex_path)
-            compile_html(tex_path, slug, bib_file)
 
     print("-" * 80)
     for path in produced:

@@ -34,13 +34,13 @@ maximum ball $\mathcal{B}_R=\{x \in \R^N | \|x\| \leq R\}$, inside a polytope
 $\mathcal{P} = \{x \in \R^N| a_i^T x \leq b_i, i=1,\cdots,M\}$.  As explained in
 \cite{boyd}, this problem can be formulated as a linear programming problem.
 The main insight is: Each hyperplane of the polytope can be seen as a
-tangential plane for a specific ball radius. The shortest distance between the
-tangential plane and the center of the ball is given by the radius multiplied by
-the normal of the plane. To see if the ball is inside of the halfspace
+tangent plane for a specific ball radius. The shortest distance between the
+tangent plane and the center of the ball is given by the radius multiplied by
+the normal of the plane. To see if the ball is inside the half-space
 defined by the hyperplane, we need to check the shortest distance only. Let us
 denote this intersection of ball with the hyperplane normal as $v_i = y +
 R\frac{a_i}{\|a_i\|}$, with $y$ being the center of the ball. Intuitively, the ball is
-inside of the polytope if and only if (iff) each $v_i$ is inside of the polytope, meaning we need
+inside the polytope if and only if (iff) each $v_i$ is inside the polytope, meaning we need
 to have the inequalities $a_i^Tv_i \leq b_i$ fulfilled. This gives us the linear programming formulation which can be found in \cite{boyd}:
 
 \begin{equation}
@@ -57,14 +57,14 @@ Let us now consider the problem of finding the maximum ball in dimension $N-1$, 
 $\mathcal{S} = \{x \in \R^N| a_p^Tx=b_p, a_i^T x \leq b_i, i=1,\cdots,p-1,p+1,\cdots,M\}$
 \end{center}
 
-Meaning, the surface element $a_p^Tx=b_p$ will be intersected by the other
-hyperplanes, which essentially makes this problem a lowerdimensional one. Since
+That is, the surface element $a_p^Tx=b_p$ will be intersected by the other
+hyperplanes, which essentially makes this problem a lower-dimensional one. Since
 we are operating on our surface element, we are interested in finding the normal
 vectors, lying on the surface and pointing towards the intersection of the other
-hyperplanes. Meaning, instead of having $v_i = y + R\frac{a_i}{\|a_i\|}$, we
+hyperplanes. That is, instead of having $v_i = y + R\frac{a_i}{\|a_i\|}$, we
 need to find the orthogonal projection of $a_i$ onto the surface element, which
 we get by $v_i = y + R\frac{a_i'}{\|a_i'\|}$ with $a_i' = a_i -
-(a_i^Ta_p)a_p$ being the orthogonal projected vector. The resulting
+(a_i^Ta_p)a_p$ being the orthogonally projected vector. The resulting
 linear optimization problem is
 
 \begin{equation}

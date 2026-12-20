@@ -1,0 +1,75 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{url}
+\usepackage{adjustbox}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{hyperref}
+\usepackage{natbib}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\tikzset{
+  roundnode/.style={circle, draw, minimum size=0.8cm, align=center, font=\scriptsize},
+  dashednode/.style={circle, draw, dashed, minimum size=0.8cm, align=center, font=\scriptsize},
+}
+\usepackage{makecell}
+\input{util/metadata}
+\title{Batched Multi-Arm Bandits}
+\author{Andreas Orthey}
+\date{November 2026}
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{A brief overview on multi-arm bandits (MAB)}
+
+\begin{document}
+
+\maketitle
+\cbox{
+  \textbf{Outline.}
+This document describes briefly what multi-arm bandits (MAB) are, where they are
+used, and how they can be used as a decision-making framework. An overview about
+regret maximization is given. Afterwards, we describe the upper confidence bound
+(UCB) algorithm to solve MABs. Finally, we describe how UCB can be adjusted for
+special cases of MABs, including the sliding-window UCB and the Batched
+successive elimination (BaSE) for batched MABs.
+}
+
+\vspace*{0.2cm}
+
+Multi-arm bandits are decision making frameworks which tackle situations where
+one has to make a decision under uncertainty from $N$
+alternatives. 
+This resembles the situation in a casino, where a gambler is faced
+with $N$ one-armed bandits and has to decide which to play. After each play, the
+player gets a reward from the bandit arm. In the long run we
+are interested in making the best decision, i.e. we like to maximize our reward.
+
+More formally, we can describe this situation in the following way. We are given
+a set of $K$ arms $\{a_1,\ldots,a_K\}$ each with an (unknown) associated reward
+distribution $D_a$ for each arm. There are T rounds, whereby the player has to
+decide an arm $a_t$ in each round and receives a reward $r_t$ independently
+sampled from $D_{a_t}$. 
+
+There are different ways of how we can decide which arm to play next. We could
+play for a time, then choose the one which performs the best (uniform
+exploration). Alternatively, we can choose every couple of plays a random arm to
+further check if our arm is still the best (epsilon-greedy). 
+
+Multi-arm bandits are a well studied framework since many real world decisions
+can be modelled after it. Examples include deciding to allocate budget to
+independent clinical trials, deciding which version of a website to show to
+users, 
+
+\bibliographystyle{unsrtnat}
+\bibliography{bib/general}
+\end{document}
