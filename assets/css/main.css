@@ -300,6 +300,22 @@ html[data-theme="light"] .theme-icon-moon {
   }
 }
 
+@font-face {
+  font-family: "CMU Serif";
+  src: url("/assets/fonts/cmunrm.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  src: url("/assets/fonts/cmunbx.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 html, body {
   font-family: 'CMU Serif', serif;
   background-color: var(--bg);
@@ -438,7 +454,7 @@ a.pdf-icon-link svg {
 .publication-list strong,
 .links-below-publication ~ p strong,
 li strong {
-  font-weight: 800 !important;
+  font-weight: 700 !important;
 }
 
 p strong,

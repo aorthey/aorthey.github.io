@@ -53,6 +53,7 @@ include:
   - assets/pdf/
   - assets/bib/
   - assets/css/
+  - assets/fonts/
   - assets/js/
   - assets/generate/
   - assets/podcast/
