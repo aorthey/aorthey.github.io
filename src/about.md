@@ -24,7 +24,7 @@ He received his PhD in Computer Science and Robotics from the National Polytechn
 <h2>Professional Experience</h2>
 - **Assistant Professor**  
   *January 2027 - Present*  
-  HKUST (GZ), Guangzhou, China
+  Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China
 
 - **Principal Robotics Scientist**  
   *October 2024 - July 2026*  

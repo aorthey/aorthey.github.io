@@ -2,6 +2,88 @@
 
 html, body {
   font-family: 'CMU Serif', serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--link);
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+.site-header .wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-title,
+.site-title:visited {
+  float: none;
+  color: var(--heading);
+  margin-right: auto;
+}
+
+.site-nav {
+  float: none;
+}
+
+.site-nav .page-link,
+.site-nav .page-link:visited {
+  color: var(--text);
+}
+
+.site-footer {
+  border-top-color: var(--border);
+  color: var(--text-muted);
+}
+
+.site-footer a,
+.site-footer a:visited {
+  color: var(--link);
+}
+
+blockquote {
+  color: var(--text-muted);
+  border-left-color: var(--border);
+}
+
+pre,
+code {
+  background-color: var(--bg-code);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+table {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+table tr:nth-child(even) {
+  background-color: var(--bg-code);
+}
+
+table th {
+  background-color: var(--bg-heading);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+table td {
+  border-color: var(--border);
+}
+
+.highlight,
+.highlighter-rouge .highlight {
+  background: var(--bg-code);
 }
 
 * {
@@ -34,9 +116,9 @@ a.pdf-icon-link svg {
   padding-right: 12px;
   padding-bottom: 3px;
   padding-left: 12px;
-  color: #1a1a1a; /* Match summary text color */
+  color: var(--chip-text); /* Match summary text color */
   font-size: 14px; /* Match summary font size */
-  background-color: #eee; /* Match summary background */
+  background-color: var(--bg-button); /* Match summary background */
   text-decoration: none; /* Remove underline from link */
   vertical-align: middle; /* Aligns with details */
   line-height: 1.5; /* Consistent line height */
@@ -69,7 +151,7 @@ li strong {
 }
 
 .toggle-bibtex:hover { 
-  background: #e0e0e0;
+  background: var(--bg-button-hover);
 }
 
 .copy-bibtex-button {
@@ -78,11 +160,11 @@ li strong {
 }
 
 pre{
-  background-color: #f9f9f9;
+  background-color: var(--bg-code);
 }
 
 code{
-  background-color: #f9f9f9;
+  background-color: var(--bg-code);
   font-size: 14px;
   border-radius: 15px;
 }
@@ -91,6 +173,7 @@ code{
   width: 16px;
   height: 16px;
   opacity: 0.8;
+  filter: var(--icon-filter);
 }
 
 .bibtex-textfield {
@@ -105,7 +188,7 @@ code{
 }
 
 details summary:hover, .bibtex-link:hover, .general-link:hover {
-  background-color: #ddd;
+  background-color: var(--bg-chip-hover);
 }
 
 /********************************************************************************/
@@ -132,7 +215,7 @@ details summary:hover, .bibtex-link:hover, .general-link:hover {
 }
 
 .site-header {
-  background-color: #f5f5f5;
+  background-color: var(--bg-header);
 }
 
 main.page-content:not(:has(.home)) {
@@ -165,8 +248,8 @@ h1 {
   padding-right: 0px;
   padding-bottom: 5px;
   padding-left: 10px;
-  z-index: -1;
-  background-color: #f5f5f5;
+  z-index: auto;
+  background-color: var(--bg-heading);
   display: block; /* Makes the background only as wide as the text content */
 }
 
@@ -183,9 +266,9 @@ h2 {
   padding: 10px 15px; /* Padding inside the header */
   position: relative; /* Keeps it above the pseudo-element */
   font-size: 22px; /* Match summary font size */
-  background-color: #f5f5f5;
+  background-color: var(--bg-heading);
   display: block; /* Makes the background only as wide as the text content */
-  z-index: -1;
+  z-index: auto;
 }
 
 h2::before {
@@ -197,9 +280,9 @@ h3 {
   padding: 0px 10px;
   position: relative;
   font-size: 20px;
-  /* background-color: #f5f5f5; */
+  /* background-color: var(--bg-heading); */
   display: block;
-  z-index: -1;
+  z-index: auto;
 }
 
 h3::before {
@@ -207,13 +290,13 @@ h3::before {
 }
 
 .h-card {
-  background-color: #f5f5f5;
+  background-color: var(--bg-header);
 }
 
 hr {
     width: 100%;
     margin: 0 auto;
-    border: 1px solid #ccc; /* Optional styling */
+    border: 1px solid var(--hr); /* Optional styling */
 }
 
 .container {
@@ -254,11 +337,11 @@ hr {
     gap: 8px;
     flex: 0 0 auto;
     padding: 4px 14px;
-    color: #1a1a1a;
+    color: var(--chip-text);
     font-size: 14px;
     line-height: 1.4;
-    background-color: #e4e4e4;
-    border: 1px solid #c8c8c8;
+    background-color: var(--bg-chip);
+    border: 1px solid var(--chip-border);
     border-radius: 16px;
     text-decoration: none;
     box-sizing: border-box;
@@ -266,8 +349,8 @@ hr {
 
 .profile-icons a:hover,
 .profile-icons a:focus-visible {
-    background-color: #ddd !important;
-    color: #1a1a1a;
+    background-color: var(--bg-chip-hover) !important;
+    color: var(--chip-text);
     text-decoration: none;
 }
 
@@ -277,6 +360,7 @@ hr {
     max-width: 18px !important;
     max-height: 18px !important;
     display: block;
+    filter: var(--icon-filter);
 }
 
 .image-text-container-podcast{
@@ -352,24 +436,74 @@ hr {
 
 .talks-location {
   margin: 0.5em 0 0 0;
-  color: #555;
+  color: var(--text-muted);
 }
 
 .error {
-  color: #d32f2f;
+  color: var(--error);
   font-weight: bold;
 }
 
 .error code {
-  background-color: #f5f5f5;
+  background-color: var(--bg-heading);
   padding: 0.2em 0.4em;
   border-radius: 3px;
 }
 .pipe {
   padding: 0 0.5em;
-  color: #777;
+  color: var(--pipe);
 }
 
 .footer-heading {
   font-size: 0.85em;
+}
+
+@media screen and (max-width: 600px) {
+  .site-header {
+    position: relative;
+  }
+
+  .site-title {
+    max-width: calc(100% - 104px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 50%;
+    right: 56px;
+    transform: translateY(-50%);
+    z-index: 3;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 11px;
+    right: 8px;
+    transform: none;
+    background-color: var(--bg-header);
+    border-color: var(--border);
+  }
+
+  .site-nav label[for="nav-trigger"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-nav .menu-icon {
+    width: 44px;
+    height: 44px;
+    padding-top: 14px;
+    box-sizing: border-box;
+  }
+
+  .site-nav .menu-icon > svg {
+    fill: var(--heading);
+  }
+
+  .site-nav input:checked ~ .trigger {
+    background-color: var(--bg-header);
+  }
 }

@@ -583,6 +583,50 @@ def citeproc_bibliography(bib_file):
     return converted
 
 
+THEME_BOOT_SCRIPT = """<script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("theme"); } catch (e) {}
+      var theme = stored === "light" || stored === "dark"
+        ? stored
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>"""
+
+SITE_HEADER = """<header class="site-header" role="banner">
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="/">Andreas Orthey</a>
+    <nav class="site-nav">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+      <label for="nav-trigger">
+        <span class="menu-icon">
+          <svg viewBox="0 0 18 15" width="18px" height="15px">
+            <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+          </svg>
+        </span>
+      </label>
+      <div class="trigger">
+        <a class="page-link" href="/">Home</a>
+        <a class="page-link" href="/src/publications.html">Publications</a>
+        <a class="page-link" href="/src/talks.html">Talks</a>
+        <a class="page-link" href="/src/resources.html">Resources</a>
+        <a class="page-link" href="/src/podcast.html">Podcast</a>
+        <a class="page-link" href="/src/about.html">About</a>
+      </div>
+    </nav>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 8.4 8.4 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16h1.5v3H12V2zm0 17h1.5v3H12v-3zM2 11h3v1.5H2V11zm17 0h3v1.5h-3V11zM4.2 4.2l1.1-1.1 2.1 2.1-1.1 1.1-2.1-2.1zm12.4 12.4 1.1-1.1 2.1 2.1-1.1 1.1-2.1-2.1zM4.2 19.8l2.1-2.1 1.1 1.1-2.1 2.1-1.1-1.1zm12.4-12.4 2.1-2.1 1.1 1.1-2.1 2.1-1.1-1.1z"/>
+      </svg>
+    </button>
+  </div>
+</header>"""
+
+
 def document_toolbar(slug):
     href = f"../pdf/{slug}.pdf"
     pdf_icon = (
@@ -600,10 +644,12 @@ def document_toolbar(slug):
     return (
         '<nav class="doc-toolbar" aria-label="Document">'
         f'<a class="back-link" href="/src/resources.html">{back_icon}Back</a>'
+        '<div class="doc-toolbar-actions">'
         '<p class="pdf-download">'
         f'<a href="{href}" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF">{pdf_icon}</a>'
         f'<a href="{href}" target="_blank" rel="noopener noreferrer">Download as PDF</a>'
         "</p>"
+        "</div>"
         "</nav>"
     )
 
@@ -1488,9 +1534,20 @@ def compile_html(tex_path, slug, bib_file):
     html = repair_converted_html(html)
     html = add_reference_navigation(html)
     html = html.replace("CELLBREAK998", "<br />")
-    html = re.sub(r"<body[^>]*>", lambda match: match.group(0) + "\n" + banner, html, count=1)
-    stylesheet = '<link rel="stylesheet" href="notes.css" />'
-    html = html.replace("</head>", stylesheet + "\n</head>", 1)
+    html = re.sub(
+        r"<body[^>]*>",
+        lambda match: match.group(0) + "\n" + SITE_HEADER + '\n<div class="doc-page">\n' + banner,
+        html,
+        count=1,
+    )
+    html = html.replace("</body>", "</div>\n</body>", 1)
+    html = html.replace("<head>", "<head>\n  " + THEME_BOOT_SCRIPT, 1)
+    theme_assets = (
+        '<link rel="stylesheet" href="/assets/css/theme.css" />\n'
+        + '<link rel="stylesheet" href="notes.css" />\n'
+        + '<script src="/assets/js/theme.js" defer></script>'
+    )
+    html = html.replace("</head>", theme_assets + "\n</head>", 1)
     with open(html_path, "w", encoding="utf-8") as handle:
         handle.write(html)
     print(f"Wrote {html_path}")

@@ -54,42 +54,36 @@ Technology (GZ). Previously, I was Principal Robotics Scientist at
 </li>
 </ul>
 
-<style>
-  .profile-icons { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 0 0 22px; padding: 8px 15px 0; }
-  .profile-icons a { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; color: #1a1a1a; font-size: 14px; line-height: 1.4; background: #e4e4e4; border: 1px solid #c8c8c8; border-radius: 16px; text-decoration: none; }
-  .profile-icons a:hover, .profile-icons a:focus-visible { background: #ddd !important; color: #1a1a1a; text-decoration: none; }
-  .profile-icons img { width: 18px; height: 18px; display: block; }
-</style>
 <h2>Profile Links</h2>
 <nav class="profile-icons" aria-label="Profile links">
-  <a href="https://scholar.google.com/citations?user=bQKreEMAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+  <a href="https://scholar.google.com/citations?user=bQKreEMAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar">
     <img src="/assets/icons/google-scholar.svg" alt="" width="18" height="18">
     <span>Scholar</span>
   </a>
-  <a href="https://www.linkedin.com/in/aorthey/" target="_blank" rel="noopener noreferrer" title="LinkedIn" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+  <a href="https://www.linkedin.com/in/aorthey/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
     <img src="/assets/icons/linkedin.svg" alt="" width="18" height="18">
     <span>LinkedIn</span>
   </a>
-  <a href="https://github.com/aorthey" target="_blank" rel="noopener noreferrer" title="GitHub" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+  <a href="https://github.com/aorthey" target="_blank" rel="noopener noreferrer" title="GitHub">
     <img src="/assets/icons/github.svg" alt="" width="18" height="18">
     <span>GitHub</span>
   </a>
 </nav>
 <h2>Podcast Links</h2>
 <nav class="profile-icons" aria-label="Podcast links">
-  <a href="https://www.youtube.com/@andreasorthey" target="_blank" rel="noopener noreferrer" title="YouTube" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+  <a href="https://www.youtube.com/@andreasorthey" target="_blank" rel="noopener noreferrer" title="YouTube">
     <img src="/assets/icons/youtube.svg" alt="" width="18" height="18">
     <span>YouTube</span>
   </a>
-  <a href="https://x.com/andreas_orthey" target="_blank" rel="noopener noreferrer" title="X" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+  <a href="https://x.com/andreas_orthey" target="_blank" rel="noopener noreferrer" title="X">
     <img src="/assets/icons/x.svg" alt="" width="18" height="18">
     <span>X</span>
   </a>
-  <a href="https://podcasters.spotify.com/pod/show/andreasorthey" target="_blank" rel="noopener noreferrer" title="Spotify" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+  <a href="https://podcasters.spotify.com/pod/show/andreasorthey" target="_blank" rel="noopener noreferrer" title="Spotify">
     <img src="/assets/icons/spotify.svg" alt="" width="18" height="18">
     <span>Spotify</span>
   </a>
-  <a href="https://podcasts.apple.com/us/podcast/andreas-orthey-podcast/id1812910570" target="_blank" rel="noopener noreferrer" title="Apple Podcasts" style="display:inline-flex;align-items:center;gap:8px;padding:4px 14px;color:#1a1a1a;background:#e4e4e4;border:1px solid #c8c8c8;border-radius:16px;text-decoration:none;">
+  <a href="https://podcasts.apple.com/us/podcast/andreas-orthey-podcast/id1812910570" target="_blank" rel="noopener noreferrer" title="Apple Podcasts">
     <img src="/assets/icons/apple-podcasts.svg" alt="" width="18" height="18">
     <span>Apple</span>
   </a>

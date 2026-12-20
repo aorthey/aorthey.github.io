@@ -30,9 +30,10 @@
 
 \maketitle
 
+\cbox{
+  \textbf{Outline.}
 This document details how a proof of probabilistic completeness can be constructed for sampling-based motion planners~\cite{Orthey2023AnnualReview}. Probabilistic completeness means that a motion planner will find a solution if one exists when time goes to infinity~\cite{lavalle2006planning}. The proof covers tree-based planners like the rapidly-exploring random tree (RRT)~\cite{kuffner2000rrt} and relies on some mild assumptions, namely that the configuration space is well-behaved~\cite{Munkres2000}, that it has an attached metric, and that there exists a feasible path with $\epsilon$ clearance to any constraints. Given those assumptions and a motion planner, we can use the series-of-balls argument~\cite{vsvestka2005probabilistic, berenson2011task} to verify that the motion planner fulfills probabilistic completeness.
-
-\section{Motion Planning Problem}
+}
 
 Let $\X$ be a configuration space~\citep{lavalle2006planning} and $\Xfree$ the constraint-free region of the configuration space (i.e. avoiding obstacles, respecting joint limits, etc). A motion planning problem is defined as the tuple $(\X, \Xfree, x_I, X_G)$ with $x_I \in \Xfree$ being an initial configuration, $X_G \subseteq \Xfree$ a goal region, and the task being to find a path $p: [0,1] \rightarrow \Xfree$ (a continuous mapping) which connects the initial configuration ($p(0) = x_I$) with the goal region ($p(1) \in X_G$) while staying in the constraint-free region of the configuration space.
 

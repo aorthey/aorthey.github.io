@@ -5,14 +5,55 @@
   <title>Page not found – Andreas Orthey</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.png">
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("theme"); } catch (e) {}
+      var theme = stored === "light" || stored === "dark"
+        ? stored
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/theme.css">
   <style>
-    body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 680px; margin: 4rem auto; padding: 0 1rem; color: #333; }
-    a { color: #0066cc; }
-    .box { background: #f8f8f8; padding: 2rem; border-radius: 8px; text-align: center; }
-    h1 { margin: 0 0 1rem; }
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      max-width: 680px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      color: var(--text);
+      background: var(--bg);
+    }
+    a { color: var(--link); }
+    .box {
+      background: var(--bg-elevated);
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 1rem; color: var(--heading); }
+    .theme-toggle-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
   </style>
+  <script src="/assets/js/theme.js" defer></script>
 </head>
 <body>
+
+<div class="theme-toggle-wrap">
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 8.4 8.4 0 0 0 21 12.79z"/>
+    </svg>
+    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-16h1.5v3H12V2zm0 17h1.5v3H12v-3zM2 11h3v1.5H2V11zm17 0h3v1.5h-3V11zM4.2 4.2l1.1-1.1 2.1 2.1-1.1 1.1-2.1-2.1zm12.4 12.4 1.1-1.1 2.1 2.1-1.1 1.1-2.1-2.1zM4.2 19.8l2.1-2.1 1.1 1.1-2.1 2.1-1.1-1.1zm12.4-12.4 2.1-2.1 1.1 1.1-2.1 2.1-1.1-1.1z"/>
+    </svg>
+  </button>
+</div>
 
 <div class="box">
   <h1>404 – Page not found</h1>
@@ -22,4 +63,3 @@
 
 </body>
 </html>
-
