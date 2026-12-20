@@ -57,7 +57,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.1'  # Or match your .ruby-version file
+          ruby-version: '3.2'  # Patched nokogiri/sass-embedded require Ruby >= 3.2
           bundler-cache: true  # Runs 'bundle install' and caches gems
 
       - name: Setup Pages
@@ -90,7 +90,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1  # Consistent with build
         with:
-          ruby-version: '3.1'
+          ruby-version: '3.2'
           bundler-cache: true
 
       - name: Build site (for tests)
