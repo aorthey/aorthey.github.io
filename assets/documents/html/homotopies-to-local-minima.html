@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>From Homotopy to Local Minima: Efficient Path Space Partitioning</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/homotopies-to-local-minima.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/homotopies-to-local-minima.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">From Homotopy to Local Minima: Efficient Path Space
+Partitioning</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">November 2023</p>
+</header>
+<blockquote>
+<p><strong>Outline.</strong> This document explores the concepts of
+homotopies and local minima in robot motion planning. Homotopies
+describe continuous deformations between paths, partitioning the path
+space into homotopy classes. Local minimum classes, defined by path
+optimization methods, offer a finer, more practical partitioning. I
+compare those concepts and discuss why local minima classes can be more
+useful to partition the path space.</p>
+</blockquote>
+<p>Let <span class="math inline">\(X\)</span> be a configuration space
+of a robot for which we like to generate motions. In point-to-point
+motion planning <span class="citation"
+data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-1"
+role="doc-biblioref">LaValle, 2006</a>)</span>, an initial configuration
+<span class="math inline">\(a\)</span> and a goal configuration <span
+class="math inline">\(b\)</span> are given, and we are tasked to find a
+path between them. This defines a point-to-point motion planning
+problem, which can be written as a tuple <span class="math inline">\((X,
+a, b)\)</span>. To solve such a motion planning problem, we need a
+motion planning algorithm (also called a <em>motion planner</em>) which
+takes <span class="math inline">\((X, a, b)\)</span> as input and which
+produces a path. A path is defined as a continuous function on <span
+class="math inline">\(X\)</span> as <span class="math display">\[p:
+[0,1] \rightarrow X.\]</span> The space of paths on <span
+class="math inline">\(X\)</span> is then denoted as <span class="math display">\[\mathcal{F}= \{ p: [0,1] \rightarrow X\mid p
+\text{ is continuous} \}.\]</span> Using the path space, we can define a
+motion planner as a function which takes two configurations as input and
+produces a path <span class="citation"
+data-cites="farber2003topological">(<a href="#ref-farber2003topological" id="cite-farber2003topological-1"
+role="doc-biblioref">Farber, 2003</a>)</span>. This can be written as
+<span class="math display">\[s: X\times X\rightarrow
+\mathcal{F}.\]</span> Given initial and goal configurations <span
+class="math inline">\(a, b \in X\)</span> the solution space (codomain)
+of a motion planner will be the subspace <span class="math display" id="eq:pathspace">\[\begin{aligned}
+          \mathcal{F}_{ab}= \{ p \in \mathcal{F}\mid p(0) = a, p(1) = b
+\} .
+        \end{aligned}\]</span> We like to investigate this path space
+<span class="math inline">\(\mathcal{F}_{ab}\)</span> for a given motion
+planning problem and explore different concepts to partition this
+space.</p>
+<h2 id="homotopies">Homotopies</h2>
+<p>The first concept to partition a path space is homotopy. A homotopy
+is a continuous deformation of a path into another path. It can be shown
+that the concept of homotopy creates equivalence classes which in turn
+partition the path space. Let us see how this works.</p>
+<p>Let <span class="math inline">\(f,g \in \mathcal{F}_{ab}\)</span> be
+two paths in the subspace <span
+class="math inline">\(\mathcal{F}_{ab}\)</span>. We say that <span
+class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span> are deformable into each other if there
+exists a continuous function <span class="math inline">\(H(s,t): [0,1]
+\times [0,1] \rightarrow X\)</span> with <span
+class="math inline">\(H(0,t) = f(t)\)</span>, <span
+class="math inline">\(H(1,t) = g(t)\)</span>. This function <span
+class="math inline">\(H\)</span> is called a homotopy <span
+class="citation"
+data-cites="Munkres2000 farber2003topological farber2008invitation">(<a href="#ref-Munkres2000" id="cite-Munkres2000-1" role="doc-biblioref">Munkres, 2000</a>; <a href="#ref-farber2003topological" id="cite-farber2003topological-2" role="doc-biblioref">Farber, 2003</a>,
+<a href="#ref-farber2008invitation" id="cite-farber2008invitation-1"
+role="doc-biblioref">2008</a>)</span>.</p>
+<p>If there exists a homotopy between two functions <span
+class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span>, we write this as <span
+class="math inline">\(f \simeq g\)</span> and say that <span
+class="math inline">\(f\)</span> is homotopic to <span
+class="math inline">\(g\)</span>. It is important to note that the
+relation <span class="math inline">\(\simeq\)</span> is an equivalence
+relation on the space of paths, i.e. it is symmetric, reflexive, and
+transitive<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>. This is important, because an
+equivalence relation has the property that it will partition the
+underlying space into equivalence classes, thereby creating distinct
+regions <span class="citation" data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-2" role="doc-biblioref">Munkres, 2000</a>)</span>.</p>
+<p>The equivalence classes which are defined by the homotopic
+equivalence relation are called homotopy classes and we denote them as
+<span class="math inline">\(H_\alpha\)</span>. We can then write <span
+class="math inline">\(\mathcal{F}_{ab}\)</span> as <span class="math display">\[\begin{aligned}
+          \mathcal{F}_{ab}= \bigsqcup_{\alpha \in I} H_\alpha,
+        \end{aligned}\]</span> whereby we use the <span
+class="math inline">\(\bigsqcup\)</span> operator to emphasize that the
+<span class="math inline">\(H_{\alpha}\)</span> sets do not overlap,
+i.e. if <span class="math inline">\(\alpha, \beta \in I\)</span>, <span
+class="math inline">\(\alpha \neq \beta\)</span>, then <span
+class="math inline">\(H_\alpha \cap H_\beta = \emptyset\)</span>. The
+index <span class="math inline">\(I\)</span> denotes the set of all
+homotopies on <span class="math inline">\(\mathcal{F}_{ab}\)</span>.</p>
+<h2 id="linear-homotopies">Linear Homotopies</h2>
+<p>A homotopy is one way to deform a path into another path. However, it
+is not the only way. For example, we could define a weaker version of
+homotopy, where two paths are only deformable into each other when they
+can "see" each other, i.e. there is a straight line connection between
+them. We call this a <em>linear (or straight line) homotopy</em> <span
+class="citation" data-cites="Munkres2000 jaillet2008path">(<a href="#ref-Munkres2000" id="cite-Munkres2000-3" role="doc-biblioref">Munkres, 2000</a>; <a href="#ref-jaillet2008path" id="cite-jaillet2008path-1" role="doc-biblioref">Jaillet and Siméon, 2008</a>)</span>.</p>
+<p>Linear homotopies are defined as follows. We say that <span
+class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span> are linearly deformable into each other
+denoted as <span class="math inline">\(f \sim g\)</span> if there exists
+a linear homotopy <span class="math inline">\(H(s,t)=(1-s)f(t) +
+sg(t)\)</span>. In that case we say that <span
+class="math inline">\(f\)</span> is linearly homotopic to <span
+class="math inline">\(g\)</span>. Note that the relation <span
+class="math inline">\(\sim\)</span> is not an equivalence relation
+anymore. It is symmetric and reflexive but not transitive. To see this,
+imagine a path for a point in 3-dimensional space. Let us imagine that
+there is a tall mountain on a planar field and that we define three
+paths starting from the same start position in front of the mountain to
+the same goal position behind the mountain. Let us define the first path
+<span class="math inline">\(p_a\)</span> going left around the mountain,
+a second path <span class="math inline">\(p_b\)</span> going over the
+mountain, and a third path <span class="math inline">\(p_c\)</span>
+going right around the mountain. We can linearly deform <span
+class="math inline">\(p_a\)</span> to <span
+class="math inline">\(p_b\)</span> (because they can see each other),
+and <span class="math inline">\(p_b\)</span> to <span
+class="math inline">\(p_c\)</span>, but we cannot linearly deform <span
+class="math inline">\(p_a\)</span> to <span
+class="math inline">\(p_c\)</span>, because the mountain blocks the way.
+This violates the transitive property of equivalence relations. The
+linear homotopy thus does not create a partitioning anymore, but instead
+it creates something we call a covering, where sets can overlap. Such a
+covering is related to the homotopy classes as <span
+class="math inline">\(H_\alpha = \bigcup_{\beta \in J_\alpha}
+L_{\alpha\beta}\)</span> such that <span class="math display">\[\begin{aligned}
+          \mathcal{F}_{ab}= \bigsqcup_{\alpha \in I} \bigcup_{\beta \in
+J_\alpha} L_{\alpha\beta},
+        \end{aligned}\]</span> whereby the <span
+class="math inline">\(\bigcup\)</span> operator is used to denote
+possible overlapping sets and <span
+class="math inline">\(J_\alpha\)</span> is the set of linear homotopies
+in homotopy class <span class="math inline">\(\alpha\)</span>.</p>
+<p>It can be readily seen that the linear homotopy relation induces a
+finer decomposition of the path space. This intuition can be visualized
+by analyzing the path space of a simple spherical spacecraft in
+3-dimensional space, when it has to navigate through a small asteroid
+field. While each path of this spacecraft might go around different
+asteroids, make turns, and meander around, in the end we can always
+stretch each path until it can be moved outside the asteroid field <span
+class="citation" data-cites="Orthey2020RAL">(<a href="#ref-Orthey2020RAL" id="cite-Orthey2020RAL-1" role="doc-biblioref">Orthey, Frész, and
+Toussaint, 2020</a>)</span>. In this case, any path can be continuously
+deformed into any other, and we end up with a single homotopy class.
+However, the asteroids would split the paths into linear homotopy
+classes (because paths might fail to see each other) which together
+would cover the path space of our spacecraft. We can say that the linear
+homotopy induces a finer decomposition as the homotopy
+decomposition.</p>
+<p>While linear homotopies are more practical than homotopies <span
+class="citation" data-cites="jaillet2008path">(<a href="#ref-jaillet2008path" id="cite-jaillet2008path-2" role="doc-biblioref">Jaillet and Siméon, 2008</a>)</span>, they do not create equivalence classes, which makes
+them often difficult to deal with.</p>
+<h2 id="from-homotopies-to-local-minima">From Homotopies to Local
+Minima</h2>
+<p>While homotopy is an intuitive, rigorous concept, it is, however,
+difficult to compute efficiently. Finding a homotopy to deform one path
+into another can be almost as hard as solving a motion planning problem
+itself <span class="citation" data-cites="bhattacharya2018path">(<a href="#ref-bhattacharya2018path" id="cite-bhattacharya2018path-1" role="doc-biblioref">Bhattacharya,
+Ghrist, and Kumar, 2018</a>)</span>. It is therefore difficult to talk
+about homotopy classes, because computing them is computationally
+impracticable. Moreover, as some of the above examples have shown (point
+in asteroid belt), many realistic scenarios have a single homotopy
+class, thereby making it of limited value for motion planning,
+especially when we want to scale to higher-dimensional spaces.</p>
+<p>Instead of homotopies, I like to shift our focus to a similar, but
+more efficient operation. This operation is path optimization. Path
+optimization is already used by many motion planning algorithms, often
+as a post-processing step to deform a path into a more optimal
+path <span class="citation"
+data-cites="zucker_2013 14-toussaint-KOMO Kamat2022IROS">(<a href="#ref-zucker_2013" id="cite-zucker_2013-1" role="doc-biblioref">Zucker et al., 2013</a>; <a href="#ref-14-toussaint-KOMO" id="cite-14-toussaint-KOMO-1" role="doc-biblioref">Toussaint, 2014</a>;
+<a href="#ref-Kamat2022IROS" id="cite-Kamat2022IROS-1" role="doc-biblioref">Kamat et al., 2022</a>)</span>. It turns out that this is a computationally efficient
+way to achieve a practical partitioning of the path space.</p>
+<p>To understand this, let us look closer at path optimization. Let
+<span class="math inline">\(\phi: \mathcal{F}_{ab}\rightarrow
+\mathcal{F}_{ab}\)</span> be a path optimizer. This path optimizer takes
+as input a path in <span class="math inline">\(\mathcal{F}_{ab}\)</span>
+and returns another path in <span
+class="math inline">\(\mathcal{F}_{ab}\)</span> which is hopefully more
+optimal with respect to some internal optimization criterion. One can
+think about such a path optimizer <span
+class="math inline">\(\phi\)</span> as having multiple regions of
+attraction in <span class="math inline">\(\mathcal{F}_{ab}\)</span>,
+where every path is optimized to a common locally minimal (optimal) path
+<span class="math inline">\(p^*\)</span>. Note that those regions do not
+overlap.</p>
+<p>Given two paths <span class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span> in <span
+class="math inline">\(\mathcal{F}_{ab}\)</span>, we can thus define an
+equivalence relation <span class="math inline">\(f
+\overset{\phi}{\simeq} g\)</span>. This equivalence relation defines
+both paths to be equivalent, if, after application of <span
+class="math inline">\(\phi\)</span>, they converge to the same local
+minima path <span class="math inline">\(p^*\)</span>. Note that this is
+again symmetric, reflexive, and transitive. Thus we arrive at a
+decomposition of the path space as <span class="math display">\[\begin{aligned}
+          \mathcal{F}_{ab}= \bigsqcup_{\alpha \in I} \bigsqcup_{\beta
+\in J_\alpha} P_{\alpha,\beta},
+        \end{aligned}\]</span> whereby each equivalence class <span
+class="math inline">\(P_{\alpha,\beta}\)</span> is associated with a
+specific local minima path <span
+class="math inline">\(p^*_{\alpha,\beta}\)</span> to which any path in
+<span class="math inline">\(P_{\alpha,\beta}\)</span> converges to. This
+is a finer partitioning than homotopy classes, but more efficient. Given
+any two paths, one can readily check if the associated path optimizer
+converges to the same path <span class="citation"
+data-cites="Orthey2021RSSws">(<a href="#ref-Orthey2021RSSws" id="cite-Orthey2021RSSws-1"
+role="doc-biblioref">Orthey, Pokorny, and Toussaint, 2021</a>)</span>.</p>
+<h2 id="conclusion-and-summary">Conclusion and Summary</h2>
+<p>Homotopies have been well-studied in motion planning <span
+class="citation" data-cites="jaillet2008path bhattacharya2018path">(<a href="#ref-jaillet2008path" id="cite-jaillet2008path-3" role="doc-biblioref">Jaillet and Siméon, 2008</a>; <a href="#ref-bhattacharya2018path" id="cite-bhattacharya2018path-2"
+role="doc-biblioref">Bhattacharya, Ghrist, and Kumar, 2018</a>)</span>,
+but they have limited applicability to path planning because they are
+often impracticable to compute. Instead, the concept of local minima
+shows a better alternative. To this end, here is some actionable
+advice.</p>
+<ul>
+<li><p>Homotopies, especially in higher-dimensional spaces, are
+difficult to compute and often highly non-intuitive. Let us therefore
+replace homotopy with the concept of local minima classes.</p></li>
+<li><p>If we want to generate a minimal set of paths to cover the path
+space, it should be our goal to have paths in each local minimum class,
+not in each homotopy class <span class="citation"
+data-cites="Orthey2021RSSws">(<a href="#ref-Orthey2021RSSws" id="cite-Orthey2021RSSws-2"
+role="doc-biblioref">Orthey, Pokorny, and Toussaint, 2021</a>)</span>.</p></li>
+<li><p>If we want to learn a diverse set of paths, local minima classes
+are an efficient way to accomplish this.</p></li>
+</ul>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-bhattacharya2018path" class="csl-entry" role="listitem">
+Bhattacharya, Subhrajit, Robert Ghrist, and Vijay Kumar. 2018.
+<span>“Path Homotopy Invariants and Their Application to Optimal
+Trajectory Planning.”</span> <em>Annals of Mathematics and Artificial
+Intelligence</em> 84 (3-4): 139–60. <a
+href="https://doi.org/10.1007/s10472-018-9602-8">https://doi.org/10.1007/s10472-018-9602-8</a>. <span class="citation-backs"><a href="#cite-bhattacharya2018path-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-bhattacharya2018path-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+<div id="ref-farber2003topological" class="csl-entry" role="listitem">
+Farber, Michael. 2003. <span>“Topological Complexity of Motion
+Planning.”</span> <em>Discrete &amp; Computational Geometry</em> 29 (2):
+211–21. <span class="citation-backs"><a href="#cite-farber2003topological-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-farber2003topological-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+<div id="ref-farber2008invitation" class="csl-entry" role="listitem">
+———. 2008. <em>Invitation to Topological Robotics</em>. Zürich: EMS
+Press. <span class="citation-backs"><a href="#cite-farber2008invitation-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-jaillet2008path" class="csl-entry" role="listitem">
+Jaillet, Léonard, and Thierry Siméon. 2008. <span>“Path Deformation
+Roadmaps: Compact Graphs with Useful Cycles for Motion Planning.”</span>
+<em>The International Journal of Robotics Research</em> 27 (11-12):
+1175–88. <a
+href="https://doi.org/10.1177/0278364908097583">https://doi.org/10.1177/0278364908097583</a>. <span class="citation-backs"><a href="#cite-jaillet2008path-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-jaillet2008path-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-jaillet2008path-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a></span>
+</div>
+<div id="ref-Kamat2022IROS" class="csl-entry" role="listitem">
+Kamat, Jay, Joaquim Ortiz-Haro, Marc Toussaint, Florian T Pokorny, and
+Andreas Orthey. 2022. <span>“BITKOMO: Combining Sampling and
+Optimization for Fast Convergence in Optimal Motion Planning.”</span> In
+<em>IEEE International Conference on Intelligent Robots and
+Systems</em>, 4492–97. <span class="citation-backs"><a href="#cite-Kamat2022IROS-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-lavalle2006planning" class="csl-entry" role="listitem">
+LaValle, Steven M. 2006. <em>Planning Algorithms</em>. Cambridge
+university press. <span class="citation-backs"><a href="#cite-lavalle2006planning-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-Munkres2000" class="csl-entry" role="listitem">
+Munkres, James Raymond. 2000. <em>Topology</em>. 2nd ed. Upper Saddle
+River, NJ: Prentice Hall. <span class="citation-backs"><a href="#cite-Munkres2000-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-Munkres2000-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-Munkres2000-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a> <a href="#cite-Munkres2000-4" class="citation-back" role="doc-backlink" title="Back to citation">↩︎4</a></span>
+</div>
+<div id="ref-Orthey2020RAL" class="csl-entry" role="listitem">
+Orthey, Andreas, Benjamin Frész, and Marc Toussaint. 2020. <span>“Motion
+Planning Explorer: Visualizing Local Minima Using a Local-Minima
+Tree.”</span> <em>IEEE Robotics and Automation Letters</em> 5 (2):
+346–53. <span class="citation-backs"><a href="#cite-Orthey2020RAL-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-Orthey2021RSSws" class="csl-entry" role="listitem">
+Orthey, Andreas, Florian T. Pokorny, and Marc Toussaint. 2021.
+<span>“Approximate Topological Optimization Using Multi-Mode Estimation
+for Robot Motion Planning.”</span> RSS Workshop on Geometry and Topology
+in Robotics. <span class="citation-backs"><a href="#cite-Orthey2021RSSws-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-Orthey2021RSSws-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+<div id="ref-14-toussaint-KOMO" class="csl-entry" role="listitem">
+Toussaint, Marc. 2014. <span>“<span>KOMO</span>: <span>N</span>ewton
+Methods for k-Order <span>M</span>arkov Constrained Motion
+Problems.”</span> <span class="citation-backs"><a href="#cite-14-toussaint-KOMO-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-zucker_2013" class="csl-entry" role="listitem">
+Zucker, Matthew, Nathan Ratliff, Anca Dragan, Mihail Pivtoraiko, Matthew
+Klingensmith, Christopher Dellin, J. Andrew (Drew) Bagnell, and
+Siddhartha Srinivasa. 2013. <span>“<a
+href="http://www.ri.cmu.edu/pub_files/2013/5/CHOMP_IJRR.pdf">CHOMP:
+Covariant Hamiltonian Optimization for Motion Planning</a>.”</span>
+<em>International Journal of Robotics Research</em>. <span class="citation-backs"><a href="#cite-zucker_2013-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+</div>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>A relation <span class="math inline">\(\simeq\)</span>
+is an equivalence relation on a set <span
+class="math inline">\(X\)</span> <span class="citation"
+data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-4"
+role="doc-biblioref">Munkres, 2000</a>)</span>, if the following
+properties hold for any elements <span class="math inline">\(a, b, c \in
+X\)</span>.</p>
+<ul>
+<li><p>Reflexivity: <span class="math inline">\(a \simeq
+a\)</span>.</p></li>
+<li><p>Symmetry: If <span class="math inline">\(a \simeq b\)</span>,
+then <span class="math inline">\(b \simeq a\)</span>.</p></li>
+<li><p>Transitivity: If <span class="math inline">\(a \simeq b\)</span>
+and <span class="math inline">\(b \simeq c\)</span> then so is <span
+class="math inline">\(a \simeq c\)</span>.</p></li>
+</ul>
+<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>
+</ol>
+</aside>
+</body>
+</html>

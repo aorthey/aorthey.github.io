@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Policy Gradients</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/policy-gradients.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/policy-gradients.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Policy Gradients</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">January 2021</p>
+</header>
+<p>A policy <span class="math inline">\(\pi\)</span> is a mapping from
+states to actions, which tells an agent which action to take for any
+state in its state space. Policy gradients are a way to take a policy
+and improve it by moving the policy along a gradient into the direction
+of an optimal policy.</p>
+<p>Policy gradients rely on policy parameterization. A parameterization
+of a policy—which we denote as <span
+class="math inline">\(\pi_{\theta}\)</span>—–uses a parameter vector
+<span class="math inline">\(\theta\)</span> as a functional
+approximation to the policy. This is often advantageous for continuous
+state spaces and problems with large state and action spaces.</p>
+<p>An example of a parameterized policy is a linear weighting of basis
+functions like <span class="math inline">\(\pi_{\theta}= \theta^T
+F(s,a)\)</span> whereby <span class="math inline">\(F(s,a)\)</span> is a
+set of basis functions <span class="citation"
+data-cites="wiki:basis-function">(<a href="#ref-wiki:basis-function" id="cite-wiki:basis-function-1"
+role="doc-biblioref">Basis function, 2018</a>)</span>. Another option
+would be the weights of a neural network. In any case, our goal is to
+select the best policy by selecting the best parameter vector.</p>
+<p>To select the best parameter vector, we first need to define a cost
+function over policies. We call this cost function <span
+class="math inline">\(J({\pi_{\theta}})\)</span>. While many cost
+functions are possible, we like to select the cost function which
+maximizes our expected reward over policies. The concrete cost function
+we choose here is the cumulative reward over trajectories as <span class="math display">\[J({\pi_{\theta}})=
+\mathop{\mathrm{\mathbb{E}}}\limits_{\xi \sim P_{\pi_{\theta}}} \left[
+\sum\limits_{t=0}^{\infty} \gamma^t R(s_t,a_t) \right],\]</span> whereby
+<span class="math inline">\(\gamma\)</span> is the discount factor,
+<span class="math inline">\(R(s,a)\)</span> is the reward, <span
+class="math inline">\(\xi\)</span> is a trajectory <span
+class="math inline">\(\xi=(s_{0:T+1},a_{0:T})\)</span> (which is the set
+of states and actions we reach if we play a certain policy) and <span
+class="math inline">\(P_{\pi_{\theta}}\)</span> is the probability
+distribution over trajectories (think about it as a set from which we
+can sample). To evaluate a policy, we thereby evaluate trajectories.
+Each trajectory gives us a certain cumulative return. The trick with
+policy gradients is to differentiate our cost function with respect to
+<span class="math inline">\(\theta\)</span>. This differentiation gives
+us the steepest descent in parameter space (and thereby in policy
+space). What we can do now is to follow this steepest descent until we
+converge to a local minimal solution. Concrete, this means that we make
+small steps in the steepest descent direction as <span class="math display" id="eq:gradientdescent">\[\theta^{\prime} \leftarrow \theta - \alpha
+\nabla_\theta J({\pi_{\theta}}),\]</span> with
+<span class="math inline">\(\alpha\)</span> being the step size and
+<span class="math inline">\(\nabla_\theta J({\pi_{\theta}})\)</span>
+being the derivative of the cost function with respect to <span
+class="math inline">\(\theta\)</span>. We continue this procedure until
+we converge (measured by error between <span
+class="math inline">\(\theta^{\prime}\)</span> and <span
+class="math inline">\(\theta\)</span>) to a local minimum (or fixpoint)
+of the parameter landscape, which minimizes the cost function <span
+class="math inline">\(J({\pi_{\theta}})\)</span>. The major difficulty
+in this approach is to evaluate efficiently the derivative of the cost
+function.</p>
+<h2 id="derivation-of-policy-gradients">Derivation of Policy
+Gradients</h2>
+<p>Our goal is therefore to differentiate the cost function <span
+class="math inline">\(J({\pi_{\theta}})\)</span>. To do this, we need to
+find a numerical representation of the gradient <span
+class="math inline">\(\nabla_\theta J({\pi_{\theta}})\)</span> which we
+can compute. One possible way is to rewrite the gradient in the
+following way (each step is explained in detail below): <span class="math display">\[\begin{align}
+    \nabla_\theta J({\pi_{\theta}})&amp;=
+\nabla_\theta\mathop{\mathrm{\mathbb{E}}}\limits_{\xi \sim
+P_{\pi_{\theta}}} \left[ \sum\limits_{t=0}^{\infty} \gamma^t R(s_t,a_t)
+\right] \tag{Definition}\\
+    &amp;= \nabla_\theta\int\limits_{\xi} P_{\pi_{\theta}}(\xi) R(\xi)
+d\xi\tag{Expand the Expectation}\\
+    &amp;= \int\limits_{\xi} P_{\pi_{\theta}}(\xi) \nabla_\theta\log
+P_{\pi_{\theta}}(\xi) R(\xi) d\xi\tag{Log-Derivative Trick}\\
+    &amp;= \mathop{\mathrm{\mathbb{E}}}\limits_{\xi|\theta}
+\{\nabla_\theta\log P_{\pi_{\theta}}(\xi) R(\xi)\}\tag{Return to Expectation}\\
+    &amp;=
+\mathop{\mathrm{\mathbb{E}}}\limits_{\xi|\theta}\{\sum_{t=0}^{T_\xi}
+\nabla_\theta\log \pi(a_t|s_t)R(\xi)\}\tag{Grad-log-prob}
+\end{align}\]</span> Before continuing with detailed descriptions of
+each step, please note that the last expression of the gradient can be
+numerically calculated. To do that, you would take your start policy
+<span class="math inline">\(\pi\)</span> and follow it until
+termination. At each step, you compute the log and gradient of the
+policy and multiply by the reward you obtain. Doing this iteratively,
+gives you a way to (locally) minimize the cost over policies by applying
+gradient descent as in Eq. <a href="#eq:gradientdescent"
+data-reference-type="ref"
+data-reference="eq:gradientdescent">2</a>.</p>
+<p>We now will discuss each of the five steps in the derivation. The
+first step is the definition, which was already motivated in the last
+section. We thus need to detail the next four steps.</p>
+<h3 id="expand-the-expectation">Expand the Expectation</h3>
+<p>In the second step, we expand the expectation. To do this, we first
+make the probability distribution over trajectories explicit as <span class="math display">\[P_{\pi}(\xi) = P(s_0) \prod\limits_{t=0}^T
+\pi(a_t, s_t) P(s_{t+1}\mid s_t, a_t).\]</span> Note that in the
+non-stochastic case, every policy has a unique trajectory which provides
+a unique cumulative return (cost). However, in the stochastic case, we
+need to compute the probability distributions over trajectories and
+estimate the expected return.</p>
+<p>In the expansion of the expectation, we next take the sum (integral)
+over all possible trajectories and weigh their cumulative return by
+their probability of occurrence under the application of the policy. A
+trajectory which is likely to occur will count more than a trajectory
+which is less likely to occur.</p>
+<h3 id="log-derivative-trick">Log-Derivative Trick</h3>
+<p>Next, we bring the gradient inside the integral. Since <span
+class="math inline">\(R(\xi)\)</span> does not depend on <span
+class="math inline">\(\theta\)</span>, we can apply the gradient to the
+probability distribution. We then apply the log-derivative trick which
+uses the logarithm identity from calculus: <span
+class="math inline">\(\nabla_x \log(f(x)) = \frac{\nabla_x
+f(x)}{f(x)}\)</span> <span class="citation"
+data-cites="wiki:log-derivative">(<a href="#ref-wiki:log-derivative" id="cite-wiki:log-derivative-1"
+role="doc-biblioref">Logarithmic derivative, 2018</a>)</span>. If we put
+in <span class="math inline">\(P_{\pi_{\theta}}\)</span> and rearrange
+we get <span class="math display">\[\nabla_\theta P_{\pi}(\xi)
+=  P_{\pi}(\xi) \nabla_\theta\log P_{\pi}(\xi).\]</span> The reason for
+this rearrangement is that the gradient of the logarithm is often much
+easier to compute.</p>
+<h3 id="return-to-expectation">Return to Expectation</h3>
+<p>In the next step, we return again from the integral representation to
+the expectation.</p>
+<h3 id="grad-log-prob">Grad-log-prob</h3>
+<p>Finally, we rewrite the gradient logarithm as <span class="math display">\[\begin{aligned}
+    \nabla_\theta\log P_{\pi}(\xi) &amp;=  \nabla_\theta\log P(s_0) +
+\sum\limits_{t=0}^{T} \left( \nabla_\theta\log P(s_{t+1}|s_t, a_t) +
+\nabla_\theta\log \pi_{\theta}(a_t|s_t)\right)\\
+    &amp;=\sum\limits_{t=0}^T \nabla_\theta\log \pi_{\theta}(a_t|s_t),
+\end{aligned}\]</span> whereby we took advantage of the fact that both
+<span class="math inline">\(P_(s_0)\)</span> and <span
+class="math inline">\(P(s_{t+1}|s_t,a_t)\)</span> are independent of
+<span class="math inline">\(\theta\)</span> and therefore evaluate to
+zero under derivation with respect to <span
+class="math inline">\(\theta\)</span>.</p>
+<h2 id="additional-material">Additional Material</h2>
+<p>Here are some additional resources to learn about policy
+gradients.</p>
+<ul>
+<li><p>Good introduction by OpenAI <a
+href="https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html"
+class="uri">https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html</a></p></li>
+<li><p><a
+href="https://danieltakeshi.github.io/2017/03/28/going-deeper-into-reinforcement-learning-fundamentals-of-policy-gradients/"
+class="uri">https://danieltakeshi.github.io/2017/03/28/going-deeper-into-reinforcement-learning-fundamentals-of-policy-gradients/</a></p></li>
+<li><p>Helpful material <a
+href="https://jonathan-hui.medium.com/rl-policy-gradients-explained-9b13b688b146"
+class="uri">https://jonathan-hui.medium.com/rl-policy-gradients-explained-9b13b688b146</a></p></li>
+</ul>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-wiki:basis-function" class="csl-entry" role="listitem">
+Basis function. 2018. <span>“Basis Function —
+<span>W</span>ikipedia<span>,</span> the Free Encyclopedia.”</span> <a
+href="https://en.wikipedia.org/wiki/Basis_function">https://en.wikipedia.org/wiki/Basis_function</a>. <span class="citation-backs"><a href="#cite-wiki:basis-function-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-wiki:log-derivative" class="csl-entry" role="listitem">
+Logarithmic derivative. 2018. <span>“Logarithmic Derivative —
+<span>W</span>ikipedia<span>,</span> the Free Encyclopedia.”</span> <a
+href="https://en.wikipedia.org/wiki/Logarithmic_derivative">https://en.wikipedia.org/wiki/Logarithmic_derivative</a>. <span class="citation-backs"><a href="#cite-wiki:log-derivative-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+</div>
+</body>
+</html>

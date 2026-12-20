@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Introduction to Configuration Spaces and Homeomorphisms</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/configuration-space.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/configuration-space.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Introduction to Configuration Spaces and
+Homeomorphisms</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">April 2025</p>
+</header>
+<p>One of the fundamental concepts in robotics are configuration
+spaces <span class="citation" data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-1" role="doc-biblioref">LaValle, 2006</a>)</span>. This document gives a gentle introduction to them
+including a discussion about the topological equivalence of spaces. I
+assume a basic mathematics background on the level of a first-year
+university student.</p>
+<h2 id="configuration-spaces">Configuration Spaces</h2>
+<p>A configuration space represents the set of all possible
+configurations a robot can achieve. A configuration thereby defines the
+position and orientation of the robot’s entire mechanical structure by
+specifying the values of all its degrees of freedom (DoFs). A DoF is an
+independent parameter governing a robot’s movement or actuation, such as
+a drawer’s linear motion or a motor’s rotation. Collectively, these DoFs
+describe the robot’s geometry, enabling the configuration space to
+capture every possible way the robot can be positioned in its
+environment.</p>
+<p>Let us start with a simple example. Consider a lamp that is
+stationary, and which has a single switch which can be either
+<code>on</code> or <code>off</code>. The set of all configurations of
+this lamp is therefore the set <span
+class="math inline">\(\{\texttt{on}, \texttt{off}\}\)</span>. The
+configuration space of a lamp is therefore <span class="math display">\[X = \{\texttt{on}, \texttt{off}\}.\]</span> Let
+us increase the complexity of this example. Instead of a discrete
+switch, let us assume that the lamp has a continuous dimmer switch,
+which can be turned from <span class="math inline">\(0\)</span> to <span
+class="math inline">\(1\)</span>. The corresponding configuration space
+is then the interval <span class="math inline">\([0, 1]\)</span> as
+<span class="math display">\[X = [0, 1].\]</span> Often robots have more
+than one DoF, like a disk on a planar floor. Such a disk can move into
+two directions. If we denote each floor direction by one DoF in <span
+class="math inline">\([0, 1]\)</span>, we can describe the configuration
+space of this disk using the Cartesian product to get <span class="math display">\[X = [0, 1] \times [0, 1].\]</span> It is useful
+to think about the Cartesian product as a physical process whereby we go
+over each element in <span class="math inline">\([0, 1]\)</span> and
+attach to each of them a copy of the interval <span
+class="math inline">\([0, 1]\)</span>.</p>
+<p>Let us take the disk one step further by transforming it into a car
+on the floor. This car can be oriented into different directions using
+an orientation parameter <span class="math inline">\(\theta \in [0,
+2\pi)\)</span>, whereby <span class="math inline">\([0, 2\pi)\)</span>
+is the set of all orientations whereby <span
+class="math inline">\(0\)</span> and <span
+class="math inline">\(2\pi\)</span> yield the same value. The
+configuration space is the Cartesian product of all parameters as <span class="math display">\[X = [0, 1] \times [0, 1] \times [0,
+2\pi).\]</span> Let us make this example even more complex, such that we
+get closer to a realistic robot platform. Imagine that the car is
+instead a swivel chair. This chair can additionally rotate around its
+platform and might have an adjustable back, which can be moved forward
+and backward. Those add two additional DoF to the configuration space to
+give us <span class="math display">\[X = [0, 1] \times [0, 1] \times [0,
+2\pi) \times [0, 2\pi) \times [0, 1].\]</span> Note that this chair
+requires five parameters (DoF) to uniquely define all possible
+configurations. We say that the configuration space is of dimension
+five.</p>
+<div class="question">
+<p><strong>Question 1</strong>. <em>Can you define the configuration
+space of a car with two doors and a trunk lid? How many total DoF does
+this car have?</em></p>
+</div>
+<div class="question">
+<p><strong>Question 2</strong>. <em>Can you define the configuration
+space of a spherical balloon floating through 3-dimensional space? Can
+you do the same for a Zeppelin? Why do those two configuration spaces
+differ?</em></p>
+</div>
+<p>Given that we now have a basic intuition about configuration spaces,
+we can define them mathematically as</p>
+<div class="definition">
+<p><strong>Definition 1</strong> (Configuration Space). <em>A
+configuration space <span class="math inline">\(X\)</span> of dimension
+<span class="math inline">\(n\)</span> consists of variables <span
+class="math inline">\(x = (x_1,\ldots,x_n)\)</span> with domains <span
+class="math inline">\(x_i \in X_i\)</span>, whereby each <span
+class="math inline">\(X_i\)</span> represents a degree of
+freedom.</em></p>
+</div>
+<h2 id="topological-equivalence-of-configuration-spaces">Topological
+Equivalence of Configuration Spaces</h2>
+<p>It turns out that it is very useful to classify configuration spaces
+based on their structure. This can be important for different
+reasons:</p>
+<ul>
+<li><p>If two configuration spaces are equivalent, we might be able to
+transfer an algorithm from one space to the other—instead of creating a
+new algorithm.</p></li>
+<li><p>If the configuration spaces are equivalent, we can often show
+that the topological complexity of algorithms on those spaces is
+similar <span class="citation"
+data-cites="farber2003topological farber2008invitation">(<a href="#ref-farber2003topological" id="cite-farber2003topological-1" role="doc-biblioref">Farber, 2003</a>,
+<a href="#ref-farber2008invitation" id="cite-farber2008invitation-1"
+role="doc-biblioref">2008</a>)</span>.</p></li>
+<li><p>It allows us to quickly see the difference or commonality between
+two problems, while removing the unnecessary details of the concrete
+configuration space involved.</p></li>
+</ul>
+<p>What kind of classification do we want to have? Here are some
+requirements.</p>
+<ul>
+<li><p><strong>Scale-Invariant</strong> If we have two 1-DoF robots
+(think about a point on a line) with different intervals <span
+class="math inline">\([a, b]\)</span> and <span
+class="math inline">\([c, d]\)</span>, then those are very similar
+problems which only differ by a scaling from the real number line <span
+class="math inline">\(\mathbb{R}\)</span>. This suggests that spaces
+should be equivalent under scaling.</p></li>
+<li><p><strong>Bending</strong> Imagine two 1-Dof robots, one moving on
+a circle, one moving on an ellipse. Those problems look the same when
+bending the spaces into each other. We would want such spaces to also be
+equivalent.</p></li>
+<li><p><strong>Path-Connectivity</strong> If two configurations are
+connected by a path, then those configurations should remain path
+connected when transformed. Thus we want to prevent cutting or gluing of
+spaces, which would remove or add path-connectivity.</p></li>
+</ul>
+<p>To adhere to those requirements, we need an equivalence relation on
+configuration spaces, which retains path-connectivity while allowing for
+scaling and bending. This is where homeomorphisms come in. A
+homeomorphism is a bijective, continuous transformation with continuous
+inverse that preserves topological properties like
+path-connectivity <span class="citation" data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-1" role="doc-biblioref">Munkres, 2000</a>)</span>.
+It turns out that homeomorphisms not only adhere to the requirements
+listed above, but that homeomorphisms are also act as equivalence
+classes of spaces, meaning they create a partitioning of spaces.</p>
+<p>If a homeomorphism exists between two spaces, we call them
+homeomorphic. This is basically the topological way of saying that they
+are equivalent. Let <span class="math inline">\(X\)</span> and <span
+class="math inline">\(Y\)</span> be two configuration spaces. We say
+that they are homeomorphic, if there exists a mapping <span
+class="math inline">\(H\)</span> from <span
+class="math inline">\(X\)</span> to <span
+class="math inline">\(Y\)</span> with the following properties:</p>
+<ul>
+<li><p><strong>Bijective</strong> It is one-to-one (injective) and onto
+(surjective). To prove that it is injective, you can show that if <span
+class="math inline">\(f(x) = f(y)\)</span> then it must follow <span
+class="math inline">\(x = y\)</span>. For being surjective, show that if
+<span class="math inline">\(y \in Y\)</span> is an arbitrary element of
+<span class="math inline">\(Y\)</span>, then there exists an <span
+class="math inline">\(x \in X\)</span> such that <span
+class="math inline">\(f(x) = y\)</span>.</p></li>
+<li><p><strong>Continuous</strong>. Prove that <span
+class="math inline">\(f(x)\)</span> is continuous. There are many ways
+to do that, including topological arguments <span class="citation"
+data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-2"
+role="doc-biblioref">Munkres, 2000</a>)</span>, using the metric space
+definition, or showing that a function is entirely composed of
+continuous functions.</p></li>
+<li><p><strong>Continuous Inverse</strong>. Find the inverse <span
+class="math inline">\(f^{-1}(x)\)</span> and prove that this function is
+continuous, too.</p></li>
+</ul>
+<p>Using homeomorphisms, we can relate the configuration spaces we found
+earlier to a small set of prototype spaces.</p>
+<h2 id="prototype-spaces">Prototype Spaces</h2>
+<p>To classify spaces based upon homeomorphisms, it is useful to find
+transformations to some of the prototype spaces in mathematics. This
+includes spaces like the n-dimensional real number line <span
+class="math inline">\(\mathbb{R}^n\)</span>, the n-dimensional sphere
+<span class="math inline">\(\mathbb{S}^n\)</span>, the n-dimensional
+torus <span class="math inline">\(\mathbb{T}^n\)</span>, and the
+n-dimensional space of binary elements <span
+class="math inline">\(\mathbb{Z}_2^n\)</span>. Note that the definition
+of those spaces follows the same logic which is <span
+class="math inline">\(\{\text{Symbolic
+name}\}^{\{\text{dimensions}\}}\)</span>.</p>
+<p>Let us go over the spaces above and relate them to one of those
+prototype spaces. The single-switch lamp has two possible states,
+therefore two elements. It is thus equivalent to <span class="math display">\[X = \mathbb{Z}_2\]</span> This equivalence can be
+seen by creating a simple homeomorphism <span
+class="math inline">\(H(\texttt{off})=0\)</span> and <span
+class="math inline">\(H(\texttt{on})=1\)</span>. It turns out that this
+is continuous since the space itself only consists of those two
+elements.</p>
+<p>When using the continuous dimmer switch, we defined the configuration
+space as the interval <span class="math inline">\([0, 1]\)</span>. It
+can be shown that <span class="math inline">\([0, 1]\)</span> can
+continuously be transformed into the (extended) real number line <span
+class="math inline">\(\mathbb{R}^1\)</span><a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. To
+show this, we need to define an explicit mapping. One possible choice is
+<span class="math display">\[H(x) = \frac{1}{2}\left( \frac{x}{1+|x|} +
+1\right).\]</span></p>
+<div class="question">
+<p><strong>Question 3</strong>. <em>Show that <span
+class="math inline">\(H\)</span> is indeed a homeomorphism.</em></p>
+</div>
+<p>Thus we can write <span class="math inline">\(X =
+\mathbb{R}^1\)</span>. A similar argument can be used for the disk on
+the planar floor, where <span class="math inline">\(X=[0, 1] \times [0,
+1]\)</span> is equivalent to <span
+class="math inline">\(X=\mathbb{R}^2\)</span>.</p>
+<p>The next configuration space is the car <span class="math inline">\(X
+= [0, 1] \times [0, 1] \times [0, 2\pi)\)</span>. This involves <span
+class="math inline">\([0, 2\pi)\)</span>, the set of all orientations in
+2D. Since <span class="math inline">\(0\)</span> and <span
+class="math inline">\(2\pi\)</span> yield the same value, they can be
+identified <span class="citation" data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-2" role="doc-biblioref">LaValle, 2006</a>)</span>. It turns out that this is equivalent to the space
+<span class="math inline">\(\mathbb{S}^1\)</span>, the circle. Thus we
+can write <span class="math display">\[X = \mathbb{R}^2 \times
+\mathbb{S}^1.\]</span></p>
+<div class="question">
+<p><strong>Question 4</strong>. <em>Which prototype spaces is the
+configuration space of the swivel chair equivalent to?</em></p>
+</div>
+<div class="question">
+<p><strong>Question 5</strong>. <em>Is the circle <span
+class="math inline">\(\mathbb{S}^1\)</span> and the interval <span
+class="math inline">\([0, 1]\)</span> equivalent? Why?</em></p>
+</div>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-farber2003topological" class="csl-entry" role="listitem">
+Farber, Michael. 2003. <span>“Topological Complexity of Motion
+Planning.”</span> <em>Discrete &amp; Computational Geometry</em> 29 (2):
+211–21. <span class="citation-backs"><a href="#cite-farber2003topological-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-farber2008invitation" class="csl-entry" role="listitem">
+———. 2008. <em>Invitation to Topological Robotics</em>. Zürich: EMS
+Press. <span class="citation-backs"><a href="#cite-farber2008invitation-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-lavalle2006planning" class="csl-entry" role="listitem">
+LaValle, Steven M. 2006. <em>Planning Algorithms</em>. Cambridge
+university press. <span class="citation-backs"><a href="#cite-lavalle2006planning-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-lavalle2006planning-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+<div id="ref-Munkres2000" class="csl-entry" role="listitem">
+Munkres, James Raymond. 2000. <em>Topology</em>. 2nd ed. Upper Saddle
+River, NJ: Prentice Hall. <span class="citation-backs"><a href="#cite-Munkres2000-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-Munkres2000-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-Munkres2000-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a></span>
+</div>
+</div>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Note that we define the real number line here as the
+extended number line which is <span class="math inline">\(\mathbb{R}
+\cup \{-\infty, +\infty\}\)</span>. This ensures that the number line is
+compact and can be related to compact sets <span class="citation"
+data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-3"
+role="doc-biblioref">Munkres, 2000</a>)</span><a href="#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</body>
+</html>

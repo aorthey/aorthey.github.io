@@ -1,0 +1,75 @@
+\documentclass{article}
+\usepackage{url}
+
+\title{Video Editing Guide for Podcasting}
+\author{Andreas Orthey}
+
+\begin{document}
+\maketitle
+
+\section{Goals}
+
+\begin{itemize}
+    \item \textbf{Ease of Editing} 
+    \item \textbf{Biographical} I was always fascinated not only by what a
+      person accomplished, but also by how they came to the point where they
+      accomplished something. For me, this is really what makes it interesting
+      for me to do the podcast.
+    \item \textbf{Storytelling} Whole series of books have been written about
+      how storytelling and narrative structures are important for podcasting.
+\end{itemize}
+
+\section{Audio-Video Synchronization}
+
+Tapping three times on the mic to have both a visual and an auditorial signal
+which we can use to synchronize audio and video. In Blender you can enable the
+waveform representation which should tell you immediately where the three taps
+have happened. We can drag this to the video segment to match it up.
+
+\section{Video Structure}
+
+\subsection{Upcoming}
+
+15 frames black, swish sound between mini clips.
+
+\subsection{Title Slide}
+
+125 Frames (5s) plus swish sound.
+Name of guest (Location y=0.55, x=0.5, Font size 120)
+Name of episode (Location y=0.4, x=0.5, Font size 90)
+
+
+
+\section{Cutting Methods}
+
+\subsection{J-Cut}
+
+Play audio before cutting to the scene to highten anticipation.
+
+\subsection{L-Cut}
+\subsection{B-Roll}
+
+\section{Various Blender Tricks}
+
+\section{Batch-Edit Strips}
+
+1. Batch Adjusting Properties via "Copy to Selected"
+For some properties in the sidebar (N-panel), you can change the value for the active strip (white outline) and then copy that change to all other selected strips (orange outline). 
+Select multiple strips using Shift + Left-click, B for box select, or A to select all.
+Ensure one strip is the active one (white outline).
+Go to the Sidebar (N key) and navigate to the strip's properties (e.g., Strip tab for position/scale, Effect Strip tab for effects).
+Right-click on the property you want to batch edit (e.g., "Opacity" or "Scale X").
+Select "Copy to Selected" from the context menu. The value of the active strip will propagate to all other selected strips. 
+
+\section{Marker and Chapter Title}
+
+I am using markers in Blender to designate chapter titles.
+
+
+\subsection{Thumbnail}
+
+Thumbnails are generated using gimp and the pictures are upscaled using AI tools. Same background will be used for all to give the channel a unified look. Two version of the thumbnail are generated. One in the format 1280 x 720 pixels (youtube) and one in the format 2400 x 2400 (spotify). 
+
+The face should be shown between just below the chin up until just below the hairline. 
+
+\end{document}

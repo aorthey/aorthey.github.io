@@ -1,0 +1,113 @@
+\documentclass{article}
+\usepackage{url}
+\usepackage{filecontents}
+
+\begin{filecontents}{bibtex.bib}
+@book{author_book,
+title = {Book's title},
+author = {Author, Some},
+location = {The City},
+publisher = {Publisher},
+year = {2005},
+}
+\end{filecontents}
+
+
+\title{Audio Postprocessing for Podcasting}
+\author{Andreas Orthey}
+
+\begin{document}
+\maketitle
+
+Let us assume that we created a single audio file in which two humans talk and
+we want to optimize it further. This is the audio post-processing stage. While there
+are many things you might want to do, I concentrate here just on the bare essentials. Our goals are the following:
+
+\begin{itemize}
+    \item \textbf{Consistent Loudness} The volume of the speech should be
+      consistent over every segment of the audio file, even if a speaker shifted
+      to or from the microphone or if both speakers have significant different
+      distances from the microphone. There should be no need for listeners to change the volume over an episode.
+    \item \textbf{Remove Outlier} Outliers are anything non-vocal which is disturbing the hearing experience. This include table bumps, microphone bumps, door slams, phone vibrations, etcetera. Those should be removed.
+    \item \textbf{Remove Sibilances} Sibilances are sharp, high-frequency 'S' sounds (also called hissing) in speech. Those sounds can feel unpleasant in an audio recording and need to be toned down depending on the speaker.
+    \item \textbf{Professional Voice} The original voice recordings often miss warmth and do not sound professional. It is often beneficial to engineer the voice so that it sounds more pleasant and warm, while preserving its original sound.
+    \item \textbf{Overall Loudness} The volume of the file should be similar to
+      other files on the streaming platforms and to our own podcast episodes.
+      If someone starts an episode, they should not have to adjust the volume button.
+\end{itemize}
+
+Please note that those the goals which were the most important for me and which
+quickly led me to 80 percent of a perfect recording. If you need even better and
+more professional results, you might want to talk with a professional audio engineer. Let us next address each of those goals and let us investigate which methods can mitigate the listed unwanted sound artifacts.
+
+\section{Consistent Loudness through Compressor}
+
+Your input audio file will most certainly have quieter parts and louder parts. As a first step, you want to make the quieter parts louder and the louder parts quieter, in such a way that they are all roughly on one volume level. The tool which accomplishes this is a compressor (also called Dynamic range compression). There are several parameters which you can tune, here are the ones which are important, together with the values I have chosen for getting good results:
+
+\begin{itemize}
+    \item Threshold: -20dB (Start of the compression, anything below this value will be untouched. Note that this is measured dBFS)
+    \item Make-Up Gain: 0dB (After compression, the overall loudness is reduced. The make-up gain increase the overall loudness after compression. Values are anything $>0$dB)
+    \item Knee-Width: 5dB (How gradually the compression starts at the threshold. A value of 0dB is a hard knee which starts compression immediately)
+    \item Ratio: 4 (Strength of reduction, a value of $1$ is a mild compression, while higher levels are stronger )
+    \item Lookahead: 5ms (Start of compression before a peak arrives, important for sudden changes)
+    \item Attack: 10ms (How long it takes until compression starts once the values go above the treshold)
+    \item Release: 120ms (How long it takes until compression stops once the values go below the threshold)
+\end{itemize}
+
+\section{Removal of Outlier through High-Pass Filter}
+
+Once the volume is consistent over the whole range, you want to remove outlier (table bump, plosives, etc). Those are low frequency effects, which we can remove using a high-pass filter. A high-pass filter removes all frequency elements below a given input frequency. However, if we would just cut at a specific frequency, the result would be extremely sharp and unnatural. Instead, we want to cut smoothly by using a smooth cut-off function. The important parameter here is the slope. This is usually given in dB per octave, whereby one octave is whenever the frequency double. 
+
+\begin{itemize}
+    \item Frequency: 100 Hz (All frequencies above this threshold are let through) 
+    \item Slope: 24 dB / octave (How gradually lower frequencies are discarded. A slope of 10dB means that when the frequency is halfed, the loudness is reduced by 10dB)
+\end{itemize}
+
+\section{Removal Sibilances through De-Esser}
+
+Sibilances are hissing sounds like a high-pitched 'S' sound. When recording, those sounds can become overly pronounced and unpleasant, and it is often a good idea to remove them. Those sounds live in a specific frequency band, but other voice sounds have the same band, so we cannot just damp the band down. Instead, a specialized De-Esser tool can be used which watches the frequency band for high-energy sounds and reduces their gain. This allows other sounds in this frequency band to come through and does not reduce the overall quality of the recording.
+
+\section{Voice Engineering through Equalizer}
+
+Voice engineering refers to global changes in the frequency band amplitudes to make the voices on a podcast sound warmer and more professional. In my opinion, this step is optional and should be used with care, because voice engineering removes also a bit of the original tone of a voice, and make it sound less authentic. However, it can be a good tool to accentuate different frequency bands in order to lightly improve the  
+
+
+\section{Overall Loudness through Normalization}
+
+Once all the filters and modifications have been applied, the overall loudness will likely be quieter than before. In general, we want the overall loudness to be at a similar level to existing podcasts and other episodes. This is accomplished through a normalization step. 
+
+Normalization is measured in Loudness Units relative to Full Scale (LUFS). LUFS is a measure of perceived loudness, whereby 0 LUFS represents the maximum possible perceived loudness which is achievable in the digital domain. This one is relatively straightforward, since you just have to input a single number, the perceived loudness target. This is mostly a question of being similar to existing media (other podcasts on a platform). The value I use here is:
+
+\begin{itemize}
+    \item Perceived Loudness: -14 LUFS (Level of loudness, whereby -14 LUFS corresponds to most podcasts on YouTube)
+\end{itemize}
+
+I often faced the problem that the resulting volume has additional peaks which go outside of the normal band (volume band between -1.0 and 1.0). This is usually not a problem since those are the digital ceilings and exporting to mp3 would clip it. However, it is useful to apply a limiter beforehand.
+
+\subsection{Limiter}
+
+A limiter reduces the volume above a certain threshold. 
+\begin{itemize}
+    \item Threshold (dB): -5.0 dB (Volume over this threshold will be reduced)
+    \item Make-up target: -1.0 dB
+    \item Knee-width: 2.0 dB
+    \item Lookahead: 7ms
+    \item Release: 50ms
+\end{itemize}
+
+\appendix
+
+\section{Reading Material}
+
+\begin{itemize}
+    \item \url{https://www.reddit.com/r/audioengineering/wiki/fundamentals/}
+\end{itemize}
+
+\section{Loudness Measure\label{appendix:decibel}}
+
+\subsection{Decibels (dB)}
+
+\subsection{Decibels relative to full scale (dBFS)}
+
+In digital systems, there is an upper limit which can still be encoded. It is often advantageous to measure loudness relative to this upper limit. This measure is called decibels relative to full scale (dBFS). The scale assigns 0 dBFS to the upper limit, and then reports loudness on a negative log-scale. As a rule of thumb, for voice recording, representative values are –3 dBFS (very loud speech, almost screaming), –12 dBFS (normal speech), –25 dBFS (quiet), and –50 dBFS (background noise). 
+\end{document}

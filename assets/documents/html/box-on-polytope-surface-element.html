@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Geometry of Quaders on Top of Surface Elements of Polytopes</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/box-on-polytope-surface-element.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/box-on-polytope-surface-element.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Geometry of Quaders on Top of Surface Elements of
+Polytopes</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">November 2014</p>
+</header>
+<div class="center">
+<p><img src="box-on-polytope-surface-element-fig1.svg"
+alt="image" /></p>
+</div>
+<p>Let us give an explicit expression for a quader which is hovering on
+top of a surface element of a polytope. First we start with the
+definition of a polytope <span class="citation" data-cites="boyd">(<a href="#ref-boyd" id="cite-boyd-1" role="doc-biblioref">Boyd and Vandenberghe, 2004</a>)</span>:</p>
+<div class="definition">
+<p><strong>Definition 1</strong>. <em>Let an object <span
+class="math inline">\(O_i\)</span> be a convex bounded polytope <span class="math display">\[\begin{aligned}
+                        O_i=\{x\in \mathbb{R}^3| a_j^{(i)T}x\leq
+b_j^{(i)}, \|a_j^{(i)}\|_2=1,
+                        j\in[1,M_i]\}
+                \end{aligned}\]</span> with <span
+class="math inline">\(M_i\)</span> the number of halfspaces.</em></p>
+</div>
+<p>Let us take one surface element <span
+class="math inline">\(S_i^p\)</span> of <span
+class="math inline">\(O_i\)</span>. This is defined as:</p>
+<div class="definition">
+<p><strong>Definition 2</strong> (Surface Element). <em>Given an object
+<span class="math inline">\(O_i\)</span>, we call</em></p>
+<p><em><span class="math display">\[\begin{aligned}
+                        S_i^p = \{x \in \mathbb{R}^3|&amp;a_p^{(i)T}x =
+b_p^{(i)}, a_j^{(i)T}x \leq b_j^{(i)}, \\
+                                             &amp;j=1,\cdots,p-1,p+1,\cdots,M_i\}
+                \end{aligned}\]</span> the <span
+class="math inline">\(p\)</span>-th surface element of object <span
+class="math inline">\(O_i\)</span>, and <span
+class="math inline">\(a_p^{(i)}\)</span> is the surface normal with
+distance <span class="math inline">\(b_p^{(i)}\)</span> to the
+origin.</em></p>
+</div>
+<p>A quader on top of <span class="math inline">\(S_i^p\)</span> can now
+be defined as</p>
+<div class="definition">
+<p><strong>Definition 3</strong>. <em>The quader <span
+class="math inline">\(B_i^p(\Delta_L, \Delta_U)\)</span> of height <span
+class="math inline">\(\delta=\Delta_U-\Delta_L\)</span> located with
+distance <span class="math inline">\(\Delta_L\)</span> above <span
+class="math inline">\(S_i^p\)</span> is defined as the set of points
+in</em></p>
+<p><em><span class="math display">\[\begin{aligned}
+                        B_i^p(\Delta_L, \Delta_U) = \{ x\in
+\mathbb{R}^3| -&amp;a_p^{(i)T}x \leq -b_p^{(i)}-\Delta_L, \\
+                                       &amp;a_p^{(i)T}x \leq b_p^{(i)}+
+\Delta_U, \\
+                                        &amp;\hat{a}_j^{(i)T}x \leq
+\hat{b}_j^{(i)},\\
+                                        &amp;{\scriptstyle
+j=1,\cdots,p-1,p+1,\cdots,M_i}\}
+                \end{aligned}\]</span></em></p>
+<p><em>with <span
+class="math inline">\(\hat{a}_j^{(i)},\hat{b}_j^{(i)}\)</span> belonging
+to the projected hyperplane <span class="math inline">\(j\)</span>,
+with</em></p>
+<p><em><span class="math display">\[\begin{aligned}
+                        \hat{a}_j^{(i)}&amp;= a_j^{(i)}-
+(a_j^{(i)T}a_p^{(i)})a_p^{(i)}\\
+                        \hat{b}_j^{(i)}&amp;=
+\hat{a}_j^{(i)T}x_{j,0}^{(i)}
+                \end{aligned}\]</span> whereby <span
+class="math inline">\(x_{j,0}^{(i)}\)</span> is one point on the
+intersection between hyperplane <span class="math inline">\(H_j\)</span>
+and surface element <span class="math inline">\(S_i^p\)</span> <span class="math display">\[\begin{aligned}
+                        x_{j,0}^{(i)}\in \{x\in \mathbb{R}^3|
+&amp;a_j^{(i)T}x = b_j^{(i)}, \\
+                            &amp;a_k^{(i)T}y \leq b_k^{(i)}, \\
+                            &amp;{\scriptstyle
+k=1,\cdots,j-1,j+1,\cdots,p-1,p+1,\cdots,M_i}\}, \\
+                            &amp;a_p^{(i)T}y = b_p^{(i)},\\
+                            &amp;\| x-y \|^2 = 0\}
+                \end{aligned}\]</span> Note that <span
+class="math inline">\(x_0\)</span> does only exist, when there is a
+common border between <span class="math inline">\(S_i^p\)</span> and
+<span class="math inline">\(H_j\)</span>. If there is no border, then
+<span class="math inline">\(\hat{a}_j^{(i)}\)</span> and <span
+class="math inline">\(\hat{b}_j^{(i)}\)</span> do not exist, i.e. they
+are not halfspace intersections of the box.</em></p>
+</div>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-boyd" class="csl-entry" role="listitem">
+Boyd, Stephen, and Lieven Vandenberghe. 2004. <em><a
+href="http://stanford.edu/~boyd/cvxbook/">Convex Optimization</a></em>.
+Cambridge university press. <span class="citation-backs"><a href="#cite-boyd-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+</div>
+</body>
+</html>

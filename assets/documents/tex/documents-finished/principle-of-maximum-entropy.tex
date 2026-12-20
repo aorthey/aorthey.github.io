@@ -1,0 +1,234 @@
+\documentclass{article}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{physics}
+\input{util/metadata}
+
+\title{On the Principle of Maximum Entropy}
+\author{Andreas Orthey}
+\date{February 2024}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{Explanation of the principle of maximum entropy and its definition}
+
+\def\R{\ensuremath{\mathbb{R}}}
+
+\begin{document}
+
+\maketitle
+
+The principle of maximum entropy~\citep{jaynes2003probability} is a method to choose a probability distribution for a random variable amid partial information. The principle states that we should choose a distribution that maximizes the amount of uncertainty and gives us the least biased guess given all the information we have. In simple terms, we want a distribution that does not favor any event over another---unless we have concrete evidence to the contrary.
+
+Let a random variable $X$ be given with events $A=\{a_1,\ldots,a_N\}$ and corresponding, unknown probabilities $P=\{p_1,\ldots,p_N\}$. The entropy of this random variable is defined as
+\begin{equation}
+    H(p_1,\ldots, p_N) = - \sum p_i \ln(p_i),\label{eq:entropy}
+\end{equation}
+\noindent subject to $p_i \geq 0$ and $\sum p_i = 1$, where summation is implied over $i=1$ to $N$.
+
+If you encounter this equation for the first time, you may need some time to process it. It helps to ask and answer some elementary questions:
+\begin{itemize}
+    \item How can we optimize Eq.~\eqref{eq:entropy}, especially when other information, like the mean, is available? ($\Rightarrow$ Sec.~\ref{sec:lagrangian-multiplier})
+    \item What is a toy example to help us get a better feel for the problem? ($\Rightarrow$ Sec.~\ref{sec:toy-example})
+    \item Why is entropy defined as it is, and how does it reflect our ignorance? Couldn't we just assign $\frac{1}{N}$ or something else to every event? ($\Rightarrow$ Sec.~\ref{sec:why-defined})
+\end{itemize}
+
+I will try to answer these questions as best I can in the following sections. Please feel free to skip to whichever question you find most interesting.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Solution to the Maximum Entropy Problem\label{sec:lagrangian-multiplier}}
+
+To solve Eq.~\eqref{eq:entropy}, we need to optimize under the constraint that $\sum p_i = 1$. One compelling approach is the Lagrange multiplier method~\citep{bertsekas2014constrained}, which takes constraints directly into account using the Lagrangian function. For our case, we define the Lagrangian as
+%
+\begin{equation}
+    L(p_1,\ldots, p_N) = - \sum p_i \ln(p_i) - \lambda \left(\sum p_i - 1\right),\label{eq:lagrangian}
+\end{equation}
+%
+where $\lambda$ is the Lagrange multiplier. Eq.~\eqref{eq:lagrangian} can be solved by taking the derivatives with respect to the probabilities and the Lagrange multiplier and setting them to zero, since the derivatives must vanish at the maximum point. This gives
+%
+\begin{align}
+\dfrac{dL}{dp_i} = 0, \quad \dfrac{dL}{d\lambda} = 0.
+\end{align}
+%
+Suppose we want to add additional information to this function, for example, a known mean $\mathbb{E}[X]=m$ of the distribution. We can do this by adding another term as
+%
+\begin{equation}
+    L(p_1,\ldots, p_N) = - \sum_{i=1}^{N} p_i \ln(p_i) - \lambda \left(\sum p_i - 1\right) - \mu \left(\mathbb{E}[X] - m\right).\label{eq:constrained-lagrangian}
+\end{equation}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Example with a (Loaded) Die\label{sec:toy-example}}
+
+Let us consider an example where our random variable is a six-sided die. First, we consider the case where no other information is available. To find the solution to Eq.~\eqref{eq:lagrangian}, we first compute the derivative with respect to $p_i$ as
+\begin{align*}
+\dfrac{dL}{dp_i} &= -(\ln(p_i) + 1) - \lambda\tag{By the product rule}.
+\end{align*}
+This derivative must evaluate to zero at the maximum point. This gives us $\ln(p_i) = -(\lambda + 1)$, for which the solution is $p_i = e^{-(\lambda+1)}$. Putting this into the derivative for $\lambda$, we get
+
+\begin{align}
+\dfrac{dL}{d\lambda} = \sum p_i - 1 = N e^{-(\lambda+1)} - 1.
+\end{align}
+Setting this to zero, we obtain a solution for $p_i$ as $e^{-(\lambda+1)} = \frac{1}{N} = p_i$. We stop at this point, since we have found our distribution. Earlier works have denoted this result as the principle of indifference~\citep{keynes1921treatise, jaynes2003probability}, since no event is favored. The histogram below shows the values of this distribution.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={$i$},
+    ylabel={$p_i$},
+    axis lines=left,
+    grid=major,
+    xtick={1,2,3,4,5,6},
+    ytick={0,0.1,0.2,0.3},
+    ymin=0, ymax=0.35,
+    xmin=0.5, xmax=6.5,
+    width=10cm,
+    height=6cm,
+    ybar,
+    bar width=0.8,
+    enlarge x limits=0.1
+]
+\addplot [fill=blue!50, draw=blue] table [x=x, y expr={1/6}] {
+    x
+    1
+    2
+    3
+    4
+    5
+    6
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{An Unexpected Mean}
+
+With no constraints, we assign $p_i = \frac{1}{N}$ to the probabilities of a die. However, once constraints are added, things become more interesting.
+
+Suppose we know from experiments that our die has an unexpected mean value of $\mathbb{E}[X] = \sum i \cdot p_i = 4$ (note that a fair six-sided die would have a mean value of $3.5$). Let us add this as an additional constraint. Our Lagrangian in this case is
+
+\begin{equation*}
+    L(p_1,\ldots, p_N) = - \sum_{i=1}^{N} p_i \ln(p_i) - \lambda \left(\sum p_i - 1\right) - \mu \left(\sum i \cdot p_i - 4\right).\label{eq:constrained-lagrangian2}
+\end{equation*}
+To find our solution, we first evaluate the derivatives as
+\begin{align*}
+\dfrac{dL}{dp_i} &= -(\ln(p_i) + 1) - \lambda - i\mu,\\
+\dfrac{dL}{d\lambda} &= \sum p_i - 1,\\
+\dfrac{dL}{d\mu} &= \sum i \cdot p_i - 4.
+\end{align*}
+We can then evaluate $p_i$ as a function of $\lambda$ and $\mu$ as
+\begin{align*}
+p_i = e^{-(1+\lambda+i\mu)} = \dfrac{e^{-i\mu}}{e^{1+\lambda}}.
+\end{align*}
+Using this, we substitute $p_i$ into the two constraints to yield
+\begin{align}
+\dfrac{1}{e^{1+\lambda}}\left(e^{-\mu} + e^{-2\mu} + e^{-3\mu} + e^{-4\mu} + e^{-5\mu} + e^{-6\mu}\right) &= 1,\label{eq:mean}\\
+\dfrac{1}{e^{1+\lambda}}\left(e^{-\mu} + 2e^{-2\mu} + 3e^{-3\mu} + 4e^{-4\mu} + 5e^{-5\mu} + 6e^{-6\mu}\right) &= 4.
+\end{align}
+These are two equations with two unknowns.
+Let us simplify by setting $x = e^{-\mu}$ to get
+\begin{align*}
+\dfrac{1}{e^{1+\lambda}}\left(x + x^2 + x^3 + x^4 + x^5 + x^6\right) &= 1,\\
+\dfrac{1}{e^{1+\lambda}}\left(x + 2x^2 + 3x^3 + 4x^4 + 5x^5 + 6x^6\right) &= 4.
+\end{align*}
+
+We can equate and rearrange these equations to yield
+\begin{align*}
+(x + 2x^2 + 3x^3 + 4x^4 + 5x^5 + 6x^6) - 4(x + x^2 + x^3 + x^4 + x^5 + x^6) &= 0.
+\end{align*}
+After further simplification, this yields
+\begin{align*}
+-3x - 2x^2 - x^3 + x^5 + 2x^6 &= 0.
+\end{align*}
+Since $x > 0$, numerical evaluation yields one real root at $x \simeq 1.19$\footnote{Finding roots of a polynomial is a subject in itself, and many algorithms exist to find all roots, such as the Durand-Kerner method~\cite{Durand1960, Kerner1966}. To obtain this result, we queried Wolfram Alpha~\url{https://www.wolframalpha.com/}.}. This directly yields $\mu = -\ln(1.19) \simeq -0.174625$. Substituting into Eq.~\eqref{eq:mean}, we get
+\begin{align*}
+\lambda = \ln(x + x^2 + x^3 + x^4 + x^5 + x^6) - 1,
+\end{align*}
+which gives $\lambda \simeq 1.44701$. This yields the desired values $p_i$, which we can plot to obtain the following distribution:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={$i$},
+    ylabel={$p_i$},
+    axis lines=left,
+    grid=major,
+    xtick={1,2,3,4,5,6},
+    ytick={0,0.1,0.2,0.3},
+    ymin=0, ymax=0.35,
+    xmin=0.5, xmax=6.5,
+    width=10cm,
+    height=6cm,
+    ybar,
+    bar width=0.8,
+    enlarge x limits=0.1
+]
+\addplot [fill=blue!50, draw=blue] table [x=x, y expr={exp(-1 - 1.44701 - \thisrow{x} * (-0.174625))}] {
+    x
+    1
+    2
+    3
+    4
+    5
+    6
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+We see that this distribution is skewed toward higher values, which reflects the higher mean value. Note that we obtained this distribution solely from the given mean value together with the principle of maximum entropy.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Why is Entropy Defined as It Is?\label{sec:why-defined}}
+
+If you encounter Eq.~\eqref{eq:entropy} for the first time, it might look strange, and you might wonder why entropy is not defined differently. To be fair, there are many possibilities. For example, we could minimize the distance between probabilities as $\|p_i - p_j\|$ or maximize the squared values $p_i^2$, or do something else. Why do we insist on the structure of Eq.~\eqref{eq:entropy}, and where does it come from?
+
+It turns out that Eq.~\eqref{eq:entropy} is forced upon us once we clearly define the conditions we want our function to have.
+Let us assume that we want to find a function $H(p_1,\ldots,p_N)$ that is maximal for a distribution that is maximally non-committal and favors no event over another~\citep{jaynes2003probability}. What mathematical properties should such a function possess?
+
+\begin{itemize}
+    \item \textbf{Additivity Property}. If two events $p$ and $q$ are independent, then $H$ should be an additive function of them, i.e., $H(p,q) = H(p) + H(q)$.
+    \item \textbf{Continuity Property}. $H$ should be a continuous function of probabilities $p_i$, since small changes in $p_i$ should correspond to small changes in $H$; otherwise, we could get large jumps in $H$.
+    \item \textbf{Maximum on Uniformity}. Entropy should reach its maximum when all probabilities are equally likely.
+    \item \textbf{Symmetry Property}. If the probabilities are permuted in any way, the result should remain the same; i.e., if we relabel but retain the same values, we should expect the same output.
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+These are relatively mild, sensible properties on which we can all agree. However, Eq.~\eqref{eq:entropy} then appears as a logical consequence~\citep{jaynes2003probability}.
+
+\subsection{Derivation of the Entropy}
+
+We are thus searching for a function $H(p_1,\ldots,p_N)$ that fulfills the above-mentioned properties. First, let us clarify what $H$ should represent. Given a set of events, $H$ should measure the uncertainty of the events. Consider the six-sided die. If all outcomes are equally likely, $H$ should attain its maximum. If the die always shows $6$ on every throw, the uncertainty is zero. However, every event has its own uncertainty. To bring them together, the only reasonable way to formulate $H$ is as an average uncertainty over all events, where each event contributes uncertainty based on the probability of the event occurring. Since $H$ is supposed to be continuous and additive, we arrive at the form
+\begin{equation}
+    H(p_1,\ldots,p_N) = \sum_{i=1}^{N} p_i h(p_i),
+\end{equation}
+where $h$ is a continuous function of $p_i$, representing the uncertainty of a specific event. Let us investigate the structure of this $h$ function.
+
+For that, assume we have two independent events with probabilities $p$ and $q$. When we compute the uncertainty $h(pq)$, it should be additive, i.e., $h(pq) = h(p) + h(q)$, since the events are independent. What form could $h$ have to fulfill this?
+
+To see this, let us substitute $p = e^x$ and $q = e^y$ to yield $h(e^{x+y}) = h(e^x) + h(e^y)$. Define a new function $f(x) = h(e^x)$, which gives
+\begin{equation}
+    f(x+y) = f(x) + f(y).
+\end{equation}
+
+This is Cauchy's functional equation~\citep{jurkat1965cauchy}, which has a unique solution $f(x) = kx$ with $k$ being a constant (for $f$ continuous). Thus, we have $h(p) = h(e^x) = f(x) = kx$. Since $h(e^x) = kx$, $h$ must be the inverse of the exponential function, which is the logarithm. Thus, we arrive at $h(p) = k \ln(p)$.
+
+Note that both $h(p) = k \ln(p)$ and $h(p) = - k \ln(p)$ are valid solutions. To resolve this, consider the Maximum on Uniformity property. If we use the positive term, we would reach a minimum of the function when all probabilities are equivalent. The negative term gives the maximum, as desired. Thus, $h(p) = - k \ln(p)$ fulfills this property. Any logarithm will suffice, so we choose the natural logarithm and set $k=1$. We then arrive at the full equation for the entropy as
+\begin{equation}
+    H(p_1,\ldots,p_N) = - \sum_{i=1}^{N} p_i \ln(p_i).
+\end{equation}
+
+Consider the six-sided die again. If all events are equally likely, we get $H = - \sum_{i=1}^{N} \frac{1}{6} \ln(\frac{1}{6}) \simeq 1.79$. However, if one event is certain (e.g., we always throw a six, i.e., $p_6=1$), we get $H = - 1 \cdot \ln(1) = 0$, as desired.
+
+\bibliographystyle{plainnat}
+\bibliography{bib/general}
+\end{document}

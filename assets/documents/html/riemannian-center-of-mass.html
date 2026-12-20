@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Riemannian Center of Mass</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/riemannian-center-of-mass.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/riemannian-center-of-mass.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Riemannian Center of Mass</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">April 2018</p>
+</header>
+<p>The Riemannian center of mass (RCM) <span class="citation"
+data-cites="karcher_2014">(<a href="#ref-karcher_2014" id="cite-karcher_2014-1"
+role="doc-biblioref">Karcher, 2014</a>)</span> is a generalization of the
+center of mass to manifolds. In Euclidean space, the center of mass is
+the unique point of a kinematic system where, if we would support the
+system at this point, the system would be perfectly balanced. In
+Euclidean space with <span class="math inline">\(N\)</span> points, this
+can be formulated using the weighted arithmetic mean as <span class="math display" id="eq:centerofmass">\[x_{\text{CM}} = \sum\limits_{i=1}^N w_i \cdot
+x_i\]</span> whereby <span
+class="math inline">\(x_{\text{CM}}\)</span> is the center of mass (CM)
+for points <span class="math inline">\(\{x_1,\cdots,x_N\} \in
+\mathbb{R}^m\)</span> and <span class="math inline">\(w_i\)</span> are
+non-negative weights such that <span
+class="math inline">\(\sum\limits_{i=1}^N w_i = 1\)</span>. Note that
+any weights are possible, and can be represented as Eq. <a href="#eq:centerofmass" data-reference-type="ref"
+data-reference="eq:centerofmass">1</a> by a rescaling of
+the weights.</p>
+<h2 id="vector-field-formulation">Vector Field Formulation</h2>
+<p>When the points do not lie in Euclidean space, but on a manifold
+<span class="math inline">\(M\)</span>, the case becomes more
+complicated. Computing the CM on a manifold <span
+class="math inline">\(M\)</span> would almost always result in a CM
+outside the manifold <span class="math inline">\(M\)</span>, which does
+not represent a valid point. Imagine computing the center of mass for
+points on a circle—the resulting CM would almost always lie away from
+the circle, not on the circle. A way to deal with such cases was
+presented by german mathematician Hermann Karcher <span class="citation"
+data-cites="karcher1977riemannian karcher_2014">(<a href="#ref-karcher1977riemannian" id="cite-karcher1977riemannian-1" role="doc-biblioref">Karcher, 1977</a>,
+<a href="#ref-karcher_2014" id="cite-karcher_2014-2" role="doc-biblioref">2014</a>)</span>. His
+idea was to reformulate the Euclidean center of mass as a vector field
+on Euclidean space, which he defined as <span class="math display" id="eq:vector-field">\[V(x) = \sum\limits_{i=1}^N w_i \cdot (x_i -
+x).\]</span> This represents for any point <span
+class="math inline">\(x \in \mathbb{R}^m\)</span> a direction which
+points towards the center of mass. This can be seen by realizing that
+(a) the vector field vanishes at <span
+class="math inline">\(x_{\text{CM}}\)</span>, and that (b) if <span
+class="math inline">\(x\)</span> is a random point, then the direction
+vector from <span class="math inline">\(V\)</span> at <span
+class="math inline">\(x\)</span> equals <span
+class="math inline">\(x_{\text{CM}} - x\)</span>, i.e. it points towards
+<span class="math inline">\(x_{\text{CM}}\)</span>. Both of those claims
+are proven in Sec. <a href="#sec:proofs" data-reference-type="ref"
+data-reference="sec:proofs">2.1</a>. Given this vector field,
+the mean can be found by following the gradient until the vector field
+vanishes.</p>
+<h2 id="vector-field-on-manifolds">Vector Field on Manifolds</h2>
+<p>It turns out that such a vector field formulation can be transferred
+to an arbitrary manifold <span class="math inline">\(M\)</span>. <span
+class="citation" data-cites="karcher_2014">(<a href="#ref-karcher_2014" id="cite-karcher_2014-3"
+role="doc-biblioref">Karcher, 2014</a>)</span> does it in the following
+way: He notes that <span class="math inline">\(V(x)\)</span> represents
+a tangent vector on the Euclidean space along a straight line towards
+the center of mass. Since <span class="math inline">\(M\)</span> is
+probably curved, we would <span class="math inline">\(V(x)\)</span> like
+to represent a tangent vector <em>along the geodesic</em> from <span
+class="math inline">\(x\)</span> to <span
+class="math inline">\(x_{\text{CM}}\)</span>. Note that this center of
+mass lies exclusively inside the manifold. It is therefore called the
+Riemannian center of mass (RCM).</p>
+<p>Finding the RCM then amounts to following the gradient of this vector
+field on the manifold. A computationally efficient way is to compute the
+RCM incrementally <span class="citation" data-cites="salehian_2014">(<a href="#ref-salehian_2014" id="cite-salehian_2014-1" role="doc-biblioref">Salehian, 2014</a>)</span>[Ch. 3]. The idea is simple and analogues to the
+euclidean case. Let us assume that we start with two points and all
+points are equally weighted. The center of mass lies in the middle of
+the geodesic (shortest path) between those two points. Once we add a
+third point, we need to move the center of mass towards the third point.
+This can be accomplished by imagining that the center of mass has the
+weight of the first two points. To find the new center of mass, we move
+one third in the direction of the third point.</p>
+<p>In general, if a point <span class="math inline">\(x_N \in M\)</span>
+is added to an existing RCM <span
+class="math inline">\(m_{N-1}\)</span>, we need to move a distance of
+<span class="math inline">\(\frac{1}{N}\)</span> along the geodesic from
+the previous mean <span class="math inline">\(m_{N-1}\)</span> to the
+new <span class="math inline">\(x_N\)</span> point to reach the new RCM
+<span class="math inline">\(m_N\)</span>. The incremental update rule
+for the mean is then <span class="math display">\[m_N = m_{N-1} +
+\gamma\left(\frac{1}{N}\right)\]</span> whereby <span
+class="math inline">\(\gamma: [0,1] \rightarrow M\)</span> is the
+geodesic on <span class="math inline">\(M\)</span> from <span
+class="math inline">\(\gamma(0)=m_{N-1}\)</span> to <span
+class="math inline">\(\gamma(1)=x_N\)</span> and <span
+class="math inline">\(m_1=x_1\)</span>. Note that the RCM is a local
+property, i.e. it might not be unique. Think about two points directly
+opposite on a circle—two possible solutions are valid center of
+masses.</p>
+<h3 id="proofs">Proofs<span id="sec:proofs"
+label="sec:proofs"></span></h3>
+<p>Here we provide the two proofs that the vector field <span
+class="math inline">\(V(x)\)</span> vanishes at the center of mass, and
+that the vector field always points towards the center of mass.</p>
+<h4 id="vector-field-vanishes-at-center-of-mass">Vector Field Vanishes
+at Center of Mass</h4>
+<p>To see that the vector field vanishes at <span
+class="math inline">\(x_{\text{CM}}\)</span>, we can insert the
+definition of <span class="math inline">\(x_{\text{CM}}\)</span> from
+Eq. <a href="#eq:centerofmass" data-reference-type="ref"
+data-reference="eq:centerofmass">1</a> into Eq. <a href="#eq:vector-field" data-reference-type="eqref"
+data-reference="eq:vector-field">2</a> and compute the
+result. For convenience and without loss of generality, we assume that
+<span class="math inline">\(\sum\limits_{i=1}^N w_i = 1\)</span>. This
+results in <span class="math display">\[\begin{aligned}
+    V( x_{\text{CM}}) &amp;= \sum\limits_{i=1}^N w_i \cdot (x_i -
+x_{\text{CM}})\\
+    &amp;=\sum\limits_{i=1}^N w_i \cdot (x_i - \sum\limits_{k=1}^N w_k
+\cdot x_k)\\
+    &amp;=\sum\limits_{i=1}^N w_i x_i - \sum\limits_{i=1}^N w_i
+\sum\limits_{k=1}^N w_k x_k\\
+    &amp;=\sum\limits_{i=1}^N w_i x_i (1 - \sum\limits_{i=1}^N w_i)\\
+    &amp;=\sum\limits_{i=1}^N w_i x_i (1 - 1)\\
+    &amp;=0,
+\end{aligned}\]</span> which shows that the vector field vanishes at
+<span class="math inline">\(x_{\text{CM}}\)</span>.</p>
+<h4 id="vector-field-points-towards-center-of-mass">Vector Field Points
+Towards Center of Mass</h4>
+<p>To see that this vector field points towards <span
+class="math inline">\(x_{\text{CM}}\)</span> at any point <span
+class="math inline">\(x\)</span>, we can rearrange Eq. <a href="#eq:vector-field" data-reference-type="eqref"
+data-reference="eq:vector-field">2</a> to give an
+expression for <span class="math inline">\(x_{\text{CM}}\)</span> as
+<span class="math display">\[\begin{aligned}
+    V(x) &amp;= \sum\limits_{i=1}^N w_i \cdot (x_i - x)\\
+     &amp;= \sum\limits_{i=1}^N w_i x_i - \sum\limits_{i=1}^N w_i x\\
+     &amp;= x_{\text{CM}} - \sum\limits_{i=1}^N w_i x \\
+    &amp;=  x_{\text{CM}} - x.
+\end{aligned}\]</span></p>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-karcher1977riemannian" class="csl-entry" role="listitem">
+Karcher, Hermann. 1977. <span>“Riemannian Center of Mass and Mollifier
+Smoothing.”</span> <em>Communications on Pure and Applied
+Mathematics</em> 30 (5): 509–41. <span class="citation-backs"><a href="#cite-karcher1977riemannian-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-karcher_2014" class="csl-entry" role="listitem">
+———. 2014. <span>“Riemannian Center of Mass and so Called Karcher
+Mean.”</span> <em>arXiv Preprint arXiv:1407.2087</em>. <span class="citation-backs"><a href="#cite-karcher_2014-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-karcher_2014-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-karcher_2014-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a></span>
+</div>
+<div id="ref-salehian_2014" class="csl-entry" role="listitem">
+Salehian, Hesamoddin. 2014. <em>Incremental Algorithms for Statistical
+Analysis of Manifold Valued Data</em>. University of Florida. <span class="citation-backs"><a href="#cite-salehian_2014-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+</div>
+</body>
+</html>

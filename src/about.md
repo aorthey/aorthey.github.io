@@ -16,12 +16,18 @@ nav_order: 2
 
 <h2>Short Bio (120 words)</h2>
 
-Dr. Andreas Orthey is a Principal Robotics Scientist at Realtime Robotics, where he pioneers real-time motion planning solutions for industrial automation. His research career includes over 20 published papers in top-tier academic venues such as IJRR, TRO, or RAL and he teaches the course "Motion Planning" as Guest Lecturer at Technical University of Berlin. He earned his PhD in Computer Science and Robotics from the National Polytechnic Institute of Toulouse, France, in 2015. His career includes a postdoc at the Max-Planck Institute for Intelligent Systems, a two-year JSPS-funded fellowship at the National Institute of Advanced Industrial Science and Technology (AIST) in Japan, and a Feodor Lynen Return Fellowship from the Alexander von Humboldt foundation at the University of Stuttgart.
+Andreas Orthey is an Assistant Professor in robotics and autonomous systems at HKUST (Guangzhou). 
+Previously, he was Principal Robotics Scientist at Realtime Robotics, where he pioneered real-time motion planning for industrial automation. 
+His academic career includes a postdoc at the Max Planck Institute for Intelligent Systems, a Feodor Lynen Return Fellowship from the Alexander von Humboldt Foundation at the University of Stuttgart, a two-year JSPS fellowship at the National Institute of Advanced Industrial Science and Technology in Japan, and guest lectures on motion planning at the Technical University of Berlin. 
+He received his PhD in Computer Science and Robotics from the National Polytechnic Institute of Toulouse, France, with a thesis on motion planning for humanoid robots.
 
 <h2>Professional Experience</h2>
+- **Assistant Professor**  
+  *January 2027 - Present*  
+  Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China
 
 - **Principal Robotics Scientist**  
-  *Oct 2024 - Present*  
+  *October 2024 - July 2026*  
   Realtime Robotics, Boston, MA, USA / Berlin, Germany  
 
 - **Staff Robotics Scientist**  
@@ -29,7 +35,7 @@ Dr. Andreas Orthey is a Principal Robotics Scientist at Realtime Robotics, where
   Realtime Robotics, Boston, MA, USA / Berlin, Germany  
 
 - **Guest Lecturer "Motion Planning"**  
-  *April 2022 - Present*  
+  *April 2022 - July 2025*  
   Technical University of Berlin, Berlin, Germany  
 
 - **Postdoctoral Researcher**  
@@ -71,8 +77,8 @@ Dr. Andreas Orthey is a Principal Robotics Scientist at Realtime Robotics, where
 <h3>Associate Editor</h3>
 
 - IEEE International Conference on Intelligent Robots and Systems (IROS) (Since 2022)
-- IEEE International Conference on Robotics and Automation (ICRA) (Since 2025)
 - Transactions on Automation Science and Engineering (T-ASE) (Since 2025)
+- IEEE International Conference on Robotics and Automation (ICRA) (2025)
 
 <h3>Reviewer</h3>
 

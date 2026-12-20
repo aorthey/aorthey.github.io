@@ -1,0 +1,161 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[square,numbers]{natbib}
+\usepackage{hyperref}
+\usepackage{tikz}
+
+\input{util/metadata}
+
+\title{Probabilistic Completeness Proofs for Sampling-Based Motion Planning}
+
+\author{Andreas Orthey}
+\date{August 2024}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{A guide on constructing probabilistic completeness proofs for sampling-based motion planners}
+
+\begin{document}
+
+\newcommand\Xfree{X_{\text{free}}}
+\newcommand\X{X}
+
+\maketitle
+
+This document details how a proof of probabilistic completeness can be constructed for sampling-based motion planners~\cite{Orthey2023AnnualReview}. Probabilistic completeness means that a motion planner will find a solution if one exists if time goes to infinity~\cite{lavalle2006planning}. The proof covers tree-based planners like the rapidly-exploring random tree (RRT)~\cite{kuffner2000rrt} and relies on some mild assumptions, namely that the configuration space is well behaved~\cite{Munkres2000}, that it has an attached metric, and that there exists a feasible path with $\epsilon$ clearance to any constraints. Given those assumptions and a motion planner, we can use the series-of-balls argument~\cite{vsvestka2005probabilistic, berenson2011task} to verify that the motion planner fulfills probabilistic completeness.
+
+\section{Motion Planning Problem}
+
+Let $\X$ a configuration space~\citep{lavalle2006planning} and $\Xfree$ the constraint-free region of the configuration space (i.e. avoiding obstacles, respecting joint limits, etc). A motion planning problem is defined as the tuple $(\X, \Xfree, x_I, X_G)$ with $x_I \in \Xfree$ being an initial configuration, $X_G \subseteq \Xfree$ a goal region, and the task being to find a path $p: [0,1] \rightarrow \Xfree$ (a continuous mapping) which connects the initial configuration ($p(0) = x_I$) with the goal region ($p(1) \in X_G$) while staying in the constraint-free region of the configuration space.
+
+\subsection{Probabilistic Completeness}
+
+Let $A$ be a motion planner, i.e. an algorithm which solves motion planning problems $(\X, \Xfree, x_I, X_G)$ by computing paths connection initial configuration to goal region.
+
+We say that $A$ is complete, if it finds a solution if one exists or to correctly report that no solution exists. This is a desirable property of any planning algorithm, because it gives us a guarantee that eventually we will find a valid solution if there is one.
+
+Probabilistic completeness is a weaker notion as completeness and is defined as: $A$ will find a feasible path if one exists when time goes to infinity. Note the difference to completeness in that it will not report that no solution exists, i.e. if there is no solution, a probabilistically complete planner would not terminate. 
+
+\section{Proof of Probabilistic Completeness}
+
+The proof idea is relatively straightforward and done by construction through induction. While this works for many different motion planners, we concentrate here on tree-based planners which are relatively easy to define~\cite{lavalle2006planning}. 
+
+Here is the high-level proof idea. First, we assume that there exists a feasible path in our configuration space for a given motion planning problem. Second, we then cover this path by a set of overlapping $n$-balls of a certain size $\delta$ in the dimension $n$ of the given configuration space. Given this representation, we then reason by induction, whereby we first prove the base case, i.e. that we can reach the first ball, and then we prove the induction step, namely that the algorithm will reach a ball $k+1$ if it has already reached ball $k$. Let us look at this proof in detail.
+
+\subsection{Step 0: Algorithm Structure}
+
+While the proof can be adapted to almost any planner to show probabilistic completeness, we focus in this document on tree-based sampling-based planners~\cite{kuffner2000rrt}, who's structure is detailed in Alg.~\ref{alg:treebased}. This tree-based planner takes a motion planning problem as input (Line 1) and returns a path from the initial configuration to the goal region (Line 2). The planner first initializes a tree (Line 3), with the initial configuration as root node, and then enters a while loop (Line 4). In each iteration of this loop, the planner samples a random configuration (Line 5), computes the nearest configuration in the tree (Line 6), and connects both (Line 7) if possible. Finally, the planner checks if a solution exists in the tree (Line 8), and returns a feasible solution path on success (Line 9). This is the basic structure which underlines several tree-based planners like RRT~\cite{kuffner2000rrt} or the expansive space-trees (EST) planner~\cite{hsu1997path}. Those planners, however, differ significantly in how the sampling and nearest functions are implemented. 
+
+\begin{algorithm}
+\caption{Tree-Based Sampling-Based Motion Planning}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Start configuration $x_{\text{init}}$, Goal region $X_G$, Configuration space $\X$
+\State \textbf{Output:} Path $\tau$ from $x_{\text{init}}$ to $X_G$
+\State Initialize tree $T \gets \{x_{\text{init}}\}$
+\While{True}
+    \State $x_{\text{rand}} \gets \text{Sample}(\X)$
+    \State $x_{\text{near}} \gets \text{Nearest}(T, x_{\text{rand}})$
+    \State $x_{\text{new}} \gets \text{Connect}(x_{\text{near}}, x_{\text{rand}})$
+    \If{SolutionExists($T$)}
+        \State \Return Path($T$)
+    \EndIf
+\EndWhile
+\end{algorithmic}
+\label{alg:treebased}
+\end{algorithm} 
+
+\begin{figure}[t]
+    \centering
+
+    \begin{tikzpicture}
+        \def\radius{1cm} % Circle radius
+        \def\clearance{2} % Distance between middle and upper/lower lines
+        \fill[gray!5] (-1.5,-\clearance) rectangle (3.5,\clearance);
+        \draw[dashed] (-1,\clearance) -- (3,\clearance); % Upper line
+        \draw[dashed] (-1,-\clearance) -- (3,-\clearance); % Lower line
+        \draw[] (-1.5,0) -- (3.5,0); % Middle line
+    
+        \foreach \x in {0, 1, 2} {
+            \draw[fill=none] (\x,0) circle (\radius);
+            \fill (\x,0) circle (2pt);
+        }
+        \fill (-1,0) circle (2pt);
+        \fill (3,0) circle (2pt);
+    
+        \draw[->] (0,0) -- (-0.7\radius,0.7\radius) node[midway, right] {$\delta$};
+    
+        \draw[->] (2.5,0) -- (2.5,\clearance) node[midway, right] {$\epsilon$};
+    \end{tikzpicture}
+    \caption{Covering a path of $\epsilon$ clearance with $\delta$-spaced balls of radius $\delta$.}
+    \label{fig:clearance}
+\end{figure}
+\subsection{Step 1: Assumptions}
+
+Let us first state all the required assumptions. Note that they all are relatively mild, i.e. this is actually fulfilled by most motion planning problems in real scenarios.
+
+\begin{enumerate}
+    \item There exists a feasible path connecting start to goal. If such a path does not exist, the behavior of Alg.~\ref{alg:treebased} is undefined.
+    \item The feasible solution path has $\epsilon > 0$ clearance, meaning the distance between the path image and the constraints on the configuration space is at least $\epsilon$. If this is not the case, sampling-based planner will not be able to find solutions.
+    \item There exists a sampling function $f$ on $\X$ which returns a dense set of samples on the configuration space\footnote{Recall that a sequence is said to be dense on a configuration space $X$ if every point of $X$ is arbitrarily close to a member of the sequence~\cite{Munkres2000}.}.
+    \item If two points $x,y \in X$ have a distance of $d$ between them, then we can always construct a path segment (an edge) between $x$ and $y$ of length smaller or equal to $d$.  
+\end{enumerate}
+
+What do those assumptions mean in practice? Assumptions 1 and 2 mean a restriction of the proof to a certain subclass of problems. Namely problems which have a solution (Assumption 1), and problems in which the robot is not touching the environment (Assumption 2). Assumptions 3 and 4 are additional properties of the algorithm itself, namely that the sampling function is uniform (Assumption 3) and that the connection between two configurations is consistent with the metric used (Assumption 4).
+
+\subsection{Step 2: Cover feasible path with balls}
+
+Let us conduct the first construction step in our proof, namely to cover a feasible path with a sequence of balls. For that, we use the assumption that there exists some feasible path (Assumption 1) and that this path has at least $\epsilon > 0$ clearance to the environment (Assumption 2). To compute balls, we have to chose their radius and their spacing along the path. One option is to choose a $\delta$ radius given by $\delta=\frac{\epsilon}{3}$ and to create $\delta$-spaced balls along the path which have $\delta$ radius. Fig.~\ref{fig:clearance} shows schematically how this would look like. Note that since $\epsilon$ is a positive number, there always exists some $\delta$ for which we can construct the balls. 
+
+
+\subsection{Step 3: Induction Base Case and Induction Step}
+
+Once we have constructed a series of balls along the path, we can conduct the main proof step, namely to show that this path is eventually found by using Alg.~\ref{alg:treebased}. To do this, we use the method of mathematical induction, which requires two steps: We need to show that the first ball is reached (induction base case), and we need to show that ball $k+1$ is reached once we reach $k$ (induction step). With this, we would have proven that the path is found. 
+
+Let us prove those two steps. First, let us verify the base case, which is that our algorithm will reach the first ball in the sequence. Since the first ball contains the start configuration, we only need to ensure that the start configuration is added. This is fulfilled for example by RRT, since it creates a search tree with the start configuration as its root.
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+        \tikzset{rrtnode/.style={green, circle, draw, fill, minimum size=4pt, inner sep=0pt}}
+        \draw (0,0) circle (1.5cm);
+        \draw (2,0) circle (1.5cm);
+        
+        \draw[thick] (-2,-0.2) .. controls (0,+0.1) and (2,+0.1) .. (4,-0.2);
+        \fill (0,0) circle (2pt) node[below] {$k$};
+        \fill (2,0) circle (2pt) node[below] {$k+1$};
+    
+        \node[rrtnode] (A) at (-2,2) {};
+        \node[rrtnode] (B) at (-1,1.5) {};
+        \node[rrtnode] (C) at (0.5,2) {};
+        \node[rrtnode] (D) at (0,1) {};
+        \draw[green, thick] (A) -- (B) -- (C);
+        \draw[green, thick] (B) -- (D);
+    \end{tikzpicture}
+    \caption{The tree of Alg.~\ref{alg:treebased} (green) has reached ball $k$. To prove the induction step, we need to show that once we reach ball $k$, we will eventually reach ball $k+1$ in some future iteration of the algorithm.}
+    \label{fig:rrt}
+\end{figure}
+%
+Second, we need to verify the induction step. Let us assume that there are $K$ balls in the sequence and that we reached ball $k$ along the way. We want to show that given that we reached ball $k$, we will eventually reach ball $k+1$. See Fig.~\ref{fig:rrt} for clarification. To accomplish this, we first use the fact that the overlap of the balls has non-zero volume. Since our sampling sequence is dense (Assumption 3) we will eventually draw a sample inside of the overlap region. This new sample will have a distance upper-bounded by $2\delta$ (the diameter) to the sample in ball $k$. That means that this sample is either the nearest or there exists a nearer one.
+However, if another sample exists, which is nearer, than this has to be distance bounded by $2\delta < \epsilon$ (Assumption 4), and thereby lie inside the $\epsilon$-neighborhood of the path. This shows that the new sample will be connected to the tree, which concludes our proof.
+
+\section{Conclusion and Limitations}
+
+We presented a proof of probabilistic completeness for sampling-based motion planners. While this proof is general and could be applied to any sampling-based motion planners, we have focused here on tree-based planners. 
+
+There are two limitations of this proof concerning optimality and dynamics. 
+While this proof works for probabilistic completeness, you cannot exchange feasible paths in the proof with optimal paths and thereby extend the proof to prove optimality or asymptotic optimality. This requires a slightly different approach, whereby we need to ensure that all past balls have also been reached (and not only the $k$-th ball)~\cite{solovey2020revisiting}.
+
+Another limitation are kinodynamic systems like a kinematic car. It turns out that this proof can only be extended for such systems if a steering function exists~\cite{lavalle2006planning}, and if we know that this steering function is bounded in length~\cite{vsvestka2005probabilistic}. This means that if two configurations are a distance $d$ apart, the steering function should produce a path with length bounded by some function of $d$. If this is the case, we can always make small balls which keep the steering bounded, and thereby extend the proof to kinodynamic systems.
+
+\bibliographystyle{unsrtnat}
+\bibliography{bib/general}
+
+\end{document}

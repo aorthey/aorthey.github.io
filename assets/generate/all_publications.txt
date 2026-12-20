@@ -251,7 +251,7 @@
 @article{Orthey2018RAS,
 	author = {Orthey, Andreas and Roussel, Olivier and Stasse, Olivier and Ta{\"i}x, Michel},
 	title = {Motion Planning in Irreducible Path Spaces},
-	journal = {IEEE Robotics and Autonomous Systems},
+	journal = {Robotics and Autonomous Systems},
 	volume = {109},
 	pages = {97--108},
 	year = {2018},
@@ -277,7 +277,7 @@
 
 @inproceedings{Orthey2015,
 	title = {Motion Planning and Irreducible Trajectories},
-	author = {Orthey, Andreas and Lamiraux, Florent and Stasse, Olivier},
+	author = {Orthey, Andreas and Stasse, Olivier and Lamiraux, Florent},
 	booktitle = {IEEE International Conference on Robotics and Automation},
 	pages = {3576--3581},
 	year = {2015},
@@ -287,7 +287,7 @@
 
 @inproceedings{Stasse2014,
 	title = {Airbus/future of aircraft factory HRP-2 as universal worker proof of concept},
-	author = {Stasse, Olivier and Morsillo, F and Geisert, Mathieu and Mansard, Nicolas and Naveau, Maximilien and Vassallo, Christian},
+	author = {Stasse, Olivier and Orthey, Andreas and Morsillo, F and Geisert, Mathieu and Mansard, Nicolas and Naveau, Maximilien and Vassallo, Christian},
 	booktitle = {IEEE International Conference on Humanoid Robots},
 	pages = {1014--1015},
 	year = {2014},

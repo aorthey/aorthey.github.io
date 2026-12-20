@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{xspace}
+
+\input{util/metadata}
+
+\title{Biased Sampling of Configuration Spaces}
+\author{Andreas Orthey}
+\date{September 2023}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{Overview about different ways to bias sampling}
+
+\begin{document}
+
+\maketitle
+
+Sampling is one of the most important operations underlying sampling-based motion planning~\cite{Orthey2023AnnualReview}. In this document, we will look at different ways to bias sampling in order to generate more efficient sampling sequences.
+
+\section{Biased versus Unbiased}
+
+
+\section{Obstacles-Based Sampling}
+
+\subsection{ObstacleBasedValidStateSampler}
+\subsection{GaussianValidStateSampler}
+\subsection{BridgeTestValidStateSampler}
+
+Advantage: Implicit bias towards shorter paths. Why? Narrow passages are bottlenecks.
+
+Disadvantages: Might come too close to an obstacle. Might run contrary to other cost function you want to optiize like clearance.
+
+\section{Clearance Sampling}
+
+\subsection{Minimum Clearance}
+\subsection{Maximize Clearance}
+
+\section{Deterministic Sampling}
+
+\section{Halton}
+\section{Learned}
+
+
+\section{The Best Sampling Sequence}
+
+Unfortunately, there is no best sampling sequence for all problems out there. Instead, choosing a sampling sequence is depends on multiple factors, including the cost you optimize, the overhead of computing the sequence, 
+
+\end{document}

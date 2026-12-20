@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{xspace}
+
+\input{util/metadata}
+
+\title{Non-additive Cost Functions}
+\author{Andreas Orthey}
+\date{November 2024}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{A brief introduction to non-additive costs}
+
+\def\cadd{c_{\text{additive}}}
+\begin{document}
+
+\maketitle
+%https://www.aorthey.com/assets/lectures/motion-planning/07_lecture.pdf
+Cost functions 
+
+\section{Definition}
+Let $p: [0,1] \rightarrow X$ be a path on a state space $X$ which is decomposed into connected segments $p_1,\ldots,p_M$, such that the following conditions hold:
+%
+\begin{itemize}
+    \item \textbf{Consistent Endpoints} For all $i \in [2,M]$ we have $p_i(0) = p_{i-1}(1)$ together with $p_1(0)=p(0)$, $p_m(1)=p(1)$. This means that the segments are chained together to form $p$.
+    \item \textbf{Equivalence} For any $t \in [0,1]$, there exists an $i \in [1,M]$ and an $s \in [0,1]$, such that $p(t)=p_i(s)$.
+\end{itemize}
+%
+An example would be a piecewise linear path on a graph consisting of edges $e_1,\ldots,e_M$.
+
+Let us assume that we define a cost function $c$ on the path and on the path segments. We say that such a cost function is \emph{additive} if
+%
+\begin{equation}
+    c(p) = \sum\limits_{i=1}^M p_i
+\end{equation}
+%
+for a given path $p$ with segments $p_1,\ldots,p_M$. Examples of such additive cost function are the total path length, maximum clearance, or total energy. 
+
+However, some applications require non-additive cost functions.  Let us look at some examples and a bit of intuition behind them.
+
+\textbf{Average clearance}
+
+Average clearance is a measure of how far the robot is away from the
+environment---on average. As a simple example, if a robot moves between states A
+and B with clearances 3m and 5m, then the average will be 4m. If it then moves
+to a state C with clearance 7m, then the whole path would have an average clearance of
+((3+5+7)/3=5), but individual averages would amount to....
+
+\textbf{Number of Objects Moved}
+
+We could define the cost as the action of moving a single object with a robot manipulator~\cite{Bayraktar2023RAL}.
+Let us say that there is a path consisting of segments $p_1,p_2,p_3$, such that an object $A$ is moved during $p_1$ and $p_2$, and an object $B$ is moved during $p_3$. The cost of each segment is $c(p_i)=1$, since each involves one object moved. The sum of all segments is $c(p_1)+c(p_2)+c(p_3)=3$. However, the cost of the path is $c(p)=2$, since only two objects were moved. Such a cost is therefore non-additive.
+
+\textbf{Average clearance}
+
+Another non-additive cost is average clearance. This is an average value of how close a path comes to the environment. 
+Let us say that there is a path consisting of segments $p_1$ and $p_2$, whereby we compute the clearance at two position on $p_1$ to get $1$ and $2$ meters of distance. 
+
+
+\textbf{Max speed}
+
+Imagine that a robot will increase its speed slowly over time. If we only measure the time it takes for one segment, we do not know the speed 
+
+In conclusion, we can say that non-additive costs involve any cost, where we need to look at past movements to compute the cost of a segment.
+
+\section{Why Non-Additive Costs are Problematic}
+
+Non-additive costs cannot be directly handled by optimal motion planners, since they usually assume additive costs~\cite{Karaman2011,Gammell2020,Gammell2020Survey}. The reason for that lies in the rewiring function underlying asymptotically-optimal planners, where costs are optimized locally by checking cost to neighboring nodes. However, when non-additive costs are used, one cannot do simple local cost checking anymore.
+
+
+
+\bibliographystyle{plainnat}
+\bibliography{bib/general} 
+\end{document}

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Probabilistic Completeness Proofs for Sampling-Based Motion Planning</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/probabilistic-completeness.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/probabilistic-completeness.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Probabilistic Completeness Proofs for Sampling-Based
+Motion Planning</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">August 2024</p>
+</header>
+<p>This document details how a proof of probabilistic completeness can
+be constructed for sampling-based motion planners <span class="citation"
+data-cites="Orthey2023AnnualReview">(<a href="#ref-Orthey2023AnnualReview" id="cite-Orthey2023AnnualReview-1" role="doc-biblioref">Orthey, Chamzas,
+and Kavraki, 2024</a>)</span>. Probabilistic completeness means that a
+motion planner will find a solution if one exists if time goes to
+infinity <span class="citation" data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-1" role="doc-biblioref">LaValle, 2006</a>)</span>. The proof covers tree-based planners like the
+rapidly-exploring random tree (RRT) <span class="citation"
+data-cites="kuffner2000rrt">(<a href="#ref-kuffner2000rrt" id="cite-kuffner2000rrt-1"
+role="doc-biblioref">Kuffner and LaValle, 2000</a>)</span> and relies on
+some mild assumptions, namely that the configuration space is well
+behaved <span class="citation" data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-1" role="doc-biblioref">Munkres, 2000</a>)</span>,
+that it has an attached metric, and that there exists a feasible path
+with <span class="math inline">\(\epsilon\)</span> clearance to any
+constraints. Given those assumptions and a motion planner, we can use
+the series-of-balls argument <span class="citation"
+data-cites="vsvestka2005probabilistic berenson2011task">(<a href="#ref-vsvestka2005probabilistic" id="cite-vsvestka2005probabilistic-1" role="doc-biblioref">Švestka and
+Overmars, 2005</a>; <a href="#ref-berenson2011task" id="cite-berenson2011task-1"
+role="doc-biblioref">Berenson, Srinivasa, and Kuffner, 2011</a>)</span>
+to verify that the motion planner fulfills probabilistic
+completeness.</p>
+<h2 id="motion-planning-problem">Motion Planning Problem</h2>
+<p>Let <span class="math inline">\(X\)</span> a configuration
+space <span class="citation" data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-2" role="doc-biblioref">LaValle, 2006</a>)</span> and <span
+class="math inline">\(X_{\text{free}}\)</span> the constraint-free
+region of the configuration space (i.e. avoiding obstacles, respecting
+joint limits, etc). A motion planning problem is defined as the tuple
+<span class="math inline">\((X, X_{\text{free}}, x_I, X_G)\)</span> with
+<span class="math inline">\(x_I \in X_{\text{free}}\)</span> being an
+initial configuration, <span class="math inline">\(X_G \subseteq
+X_{\text{free}}\)</span> a goal region, and the task being to find a
+path <span class="math inline">\(p: [0,1] \rightarrow
+X_{\text{free}}\)</span> (a continuous mapping) which connects the
+initial configuration (<span class="math inline">\(p(0) = x_I\)</span>)
+with the goal region (<span class="math inline">\(p(1) \in X_G\)</span>)
+while staying in the constraint-free region of the configuration
+space.</p>
+<h3 id="probabilistic-completeness">Probabilistic Completeness</h3>
+<p>Let <span class="math inline">\(A\)</span> be a motion planner, i.e.
+an algorithm which solves motion planning problems <span
+class="math inline">\((X, X_{\text{free}}, x_I, X_G)\)</span> by
+computing paths connection initial configuration to goal region.</p>
+<p>We say that <span class="math inline">\(A\)</span> is complete, if it
+finds a solution if one exists or to correctly report that no solution
+exists. This is a desirable property of any planning algorithm, because
+it gives us a guarantee that eventually we will find a valid solution if
+there is one.</p>
+<p>Probabilistic completeness is a weaker notion as completeness and is
+defined as: <span class="math inline">\(A\)</span> will find a feasible
+path if one exists when time goes to infinity. Note the difference to
+completeness in that it will not report that no solution exists, i.e. if
+there is no solution, a probabilistically complete planner would not
+terminate.</p>
+<h2 id="proof-of-probabilistic-completeness">Proof of Probabilistic
+Completeness</h2>
+<p>The proof idea is relatively straightforward and done by construction
+through induction. While this works for many different motion planners,
+we concentrate here on tree-based planners which are relatively easy to
+define <span class="citation" data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-3" role="doc-biblioref">LaValle, 2006</a>)</span>.</p>
+<p>Here is the high-level proof idea. First, we assume that there exists
+a feasible path in our configuration space for a given motion planning
+problem. Second, we then cover this path by a set of overlapping <span
+class="math inline">\(n\)</span>-balls of a certain size <span
+class="math inline">\(\delta\)</span> in the dimension <span
+class="math inline">\(n\)</span> of the given configuration space. Given
+this representation, we then reason by induction, whereby we first prove
+the base case, i.e. that we can reach the first ball, and then we prove
+the induction step, namely that the algorithm will reach a ball <span
+class="math inline">\(k+1\)</span> if it has already reached ball <span
+class="math inline">\(k\)</span>. Let us look at this proof in
+detail.</p>
+<h3 id="step-0-algorithm-structure">Step 0: Algorithm Structure</h3>
+<p>While the proof can be adapted to almost any planner to show
+probabilistic completeness, we focus in this document on tree-based
+sampling-based planners <span class="citation"
+data-cites="kuffner2000rrt">(<a href="#ref-kuffner2000rrt" id="cite-kuffner2000rrt-2"
+role="doc-biblioref">Kuffner and LaValle, 2000</a>)</span>, who’s
+structure is detailed in Alg. <a href="#alg:treebased"
+data-reference-type="ref"
+data-reference="alg:treebased">1</a>. This tree-based
+planner takes a motion planning problem as input (Line 1) and returns a
+path from the initial configuration to the goal region (Line 2). The
+planner first initializes a tree (Line 3), with the initial
+configuration as root node, and then enters a while loop (Line 4). In
+each iteration of this loop, the planner samples a random configuration
+(Line 5), computes the nearest configuration in the tree (Line 6), and
+connects both (Line 7) if possible. Finally, the planner checks if a
+solution exists in the tree (Line 8), and returns a feasible solution
+path on success (Line 9). This is the basic structure which underlines
+several tree-based planners like RRT <span class="citation"
+data-cites="kuffner2000rrt">(<a href="#ref-kuffner2000rrt" id="cite-kuffner2000rrt-3"
+role="doc-biblioref">Kuffner and LaValle, 2000</a>)</span> or the
+expansive space-trees (EST) planner <span class="citation"
+data-cites="hsu1997path">(<a href="#ref-hsu1997path" id="cite-hsu1997path-1"
+role="doc-biblioref">Hsu, Latombe, and Motwani, 1997</a>)</span>. Those
+planners, however, differ significantly in how the sampling and nearest
+functions are implemented.</p>
+<div class="algorithm" id="alg:treebased"><p class="algorithm-caption"><strong>Algorithm 1</strong> Tree-Based Sampling-Based Motion
+Planning</p><div class="algorithmic"><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>Input:</strong> Start configuration <span
+class="math inline">\(x_{\text{init}}\)</span>, Goal region <span
+class="math inline">\(X_G\)</span>, Configuration space <span
+class="math inline">\(X\)</span></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>Output:</strong> Path <span
+class="math inline">\(\tau\)</span> from <span
+class="math inline">\(x_{\text{init}}\)</span> to <span
+class="math inline">\(X_G\)</span></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text">Initialize tree <span class="math inline">\(T \gets
+\{x_{\text{init}}\}\)</span></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>while</strong> True <strong>do</strong></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(x_{\text{rand}} \gets
+\text{Sample}(X)\)</span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(x_{\text{near}} \gets \text{Nearest}(T,
+x_{\text{rand}})\)</span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(x_{\text{new}} \gets
+\text{Connect}(x_{\text{near}}, x_{\text{rand}})\)</span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><strong>if</strong> SolutionExists(<span
+class="math inline">\(T\)</span>) <strong>then</strong></span></div><div class="alg-line numbered" style="--indent:2"><span class="alg-text"><strong>return</strong> Path(<span
+class="math inline">\(T\)</span>)</span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><strong>end if</strong></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>end while</strong></span></div></div></div>
+<figure id="fig:clearance">
+<img src="probabilistic-completeness-fig1.svg" />
+<figcaption>Covering a path of <span
+class="math inline">\(\epsilon\)</span> clearance with <span
+class="math inline">\(\delta\)</span>-spaced balls of radius <span
+class="math inline">\(\delta\)</span>.</figcaption>
+</figure>
+<h3 id="step-1-assumptions">Step 1: Assumptions</h3>
+<p>Let us first state all the required assumptions. Note that they all
+are relatively mild, i.e. this is actually fulfilled by most motion
+planning problems in real scenarios.</p>
+<ol>
+<li><p>There exists a feasible path connecting start to goal. If such a
+path does not exist, the behavior of Alg. <a href="#alg:treebased"
+data-reference-type="ref"
+data-reference="alg:treebased">1</a> is
+undefined.</p></li>
+<li><p>The feasible solution path has <span
+class="math inline">\(\epsilon &gt; 0\)</span> clearance, meaning the
+distance between the path image and the constraints on the configuration
+space is at least <span class="math inline">\(\epsilon\)</span>. If this
+is not the case, sampling-based planner will not be able to find
+solutions.</p></li>
+<li><p>There exists a sampling function <span
+class="math inline">\(f\)</span> on <span
+class="math inline">\(X\)</span> which returns a dense set of samples on
+the configuration space<a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>.</p></li>
+<li><p>If two points <span class="math inline">\(x,y \in X\)</span> have
+a distance of <span class="math inline">\(d\)</span> between them, then
+we can always construct a path segment (an edge) between <span
+class="math inline">\(x\)</span> and <span
+class="math inline">\(y\)</span> of length smaller or equal to <span
+class="math inline">\(d\)</span>.</p></li>
+</ol>
+<p>What do those assumptions mean in practice? Assumptions 1 and 2 mean
+a restriction of the proof to a certain subclass of problems. Namely
+problems which have a solution (Assumption 1), and problems in which the
+robot is not touching the environment (Assumption 2). Assumptions 3 and
+4 are additional properties of the algorithm itself, namely that the
+sampling function is uniform (Assumption 3) and that the connection
+between two configurations is consistent with the metric used
+(Assumption 4).</p>
+<h3 id="step-2-cover-feasible-path-with-balls">Step 2: Cover feasible
+path with balls</h3>
+<p>Let us conduct the first construction step in our proof, namely to
+cover a feasible path with a sequence of balls. For that, we use the
+assumption that there exists some feasible path (Assumption 1) and that
+this path has at least <span class="math inline">\(\epsilon &gt;
+0\)</span> clearance to the environment (Assumption 2). To compute
+balls, we have to chose their radius and their spacing along the path.
+One option is to choose a <span class="math inline">\(\delta\)</span>
+radius given by <span
+class="math inline">\(\delta=\frac{\epsilon}{3}\)</span> and to create
+<span class="math inline">\(\delta\)</span>-spaced balls along the path
+which have <span class="math inline">\(\delta\)</span> radius. Fig. <a
+href="#fig:clearance" data-reference-type="ref"
+data-reference="fig:clearance">1</a> shows schematically how this would
+look like. Note that since <span class="math inline">\(\epsilon\)</span>
+is a positive number, there always exists some <span
+class="math inline">\(\delta\)</span> for which we can construct the
+balls.</p>
+<h3 id="step-3-induction-base-case-and-induction-step">Step 3: Induction
+Base Case and Induction Step</h3>
+<p>Once we have constructed a series of balls along the path, we can
+conduct the main proof step, namely to show that this path is eventually
+found by using Alg. <a href="#alg:treebased" data-reference-type="ref"
+data-reference="alg:treebased">1</a>. To do this, we use
+the method of mathematical induction, which requires two steps: We need
+to show that the first ball is reached (induction base case), and we
+need to show that ball <span class="math inline">\(k+1\)</span> is
+reached once we reach <span class="math inline">\(k\)</span> (induction
+step). With this, we would have proven that the path is found.</p>
+<p>Let us prove those two steps. First, let us verify the base case,
+which is that our algorithm will reach the first ball in the sequence.
+Since the first ball contains the start configuration, we only need to
+ensure that the start configuration is added. This is fulfilled for
+example by RRT, since it creates a search tree with the start
+configuration as its root.</p>
+<figure id="fig:rrt">
+<img src="probabilistic-completeness-fig2.svg" />
+<figcaption>The tree of Alg. <a href="#alg:treebased"
+data-reference-type="ref"
+data-reference="alg:treebased">1</a> (green) has reached
+ball <span class="math inline">\(k\)</span>. To prove the induction
+step, we need to show that once we reach ball <span
+class="math inline">\(k\)</span>, we will eventually reach ball <span
+class="math inline">\(k+1\)</span> in some future iteration of the
+algorithm.</figcaption>
+</figure>
+<p>Second, we need to verify the induction step. Let us assume that
+there are <span class="math inline">\(K\)</span> balls in the sequence
+and that we reached ball <span class="math inline">\(k\)</span> along
+the way. We want to show that given that we reached ball <span
+class="math inline">\(k\)</span>, we will eventually reach ball <span
+class="math inline">\(k+1\)</span>. See Fig. <a href="#fig:rrt"
+data-reference-type="ref" data-reference="fig:rrt">2</a> for
+clarification. To accomplish this, we first use the fact that the
+overlap of the balls has non-zero volume. Since our sampling sequence is
+dense (Assumption 3) we will eventually draw a sample inside of the
+overlap region. This new sample will have a distance upper-bounded by
+<span class="math inline">\(2\delta\)</span> (the diameter) to the
+sample in ball <span class="math inline">\(k\)</span>. That means that
+this sample is either the nearest or there exists a nearer one. However,
+if another sample exists, which is nearer, than this has to be distance
+bounded by <span class="math inline">\(2\delta &lt; \epsilon\)</span>
+(Assumption 4), and thereby lie inside the <span
+class="math inline">\(\epsilon\)</span>-neighborhood of the path. This
+shows that the new sample will be connected to the tree, which concludes
+our proof.</p>
+<h2 id="conclusion-and-limitations">Conclusion and Limitations</h2>
+<p>We presented a proof of probabilistic completeness for sampling-based
+motion planners. While this proof is general and could be applied to any
+sampling-based motion planners, we have focused here on tree-based
+planners.</p>
+<p>There are two limitations of this proof concerning optimality and
+dynamics. While this proof works for probabilistic completeness, you
+cannot exchange feasible paths in the proof with optimal paths and
+thereby extend the proof to prove optimality or asymptotic optimality.
+This requires a slightly different approach, whereby we need to ensure
+that all past balls have also been reached (and not only the <span
+class="math inline">\(k\)</span>-th ball) <span class="citation"
+data-cites="solovey2020revisiting">(<a href="#ref-solovey2020revisiting" id="cite-solovey2020revisiting-1"
+role="doc-biblioref">Solovey et al., 2020</a>)</span>.</p>
+<p>Another limitation are kinodynamic systems like a kinematic car. It
+turns out that this proof can only be extended for such systems if a
+steering function exists <span class="citation"
+data-cites="lavalle2006planning">(<a href="#ref-lavalle2006planning" id="cite-lavalle2006planning-4"
+role="doc-biblioref">LaValle, 2006</a>)</span>, and if we know that this
+steering function is bounded in length <span class="citation"
+data-cites="vsvestka2005probabilistic">(<a href="#ref-vsvestka2005probabilistic" id="cite-vsvestka2005probabilistic-2" role="doc-biblioref">Švestka and
+Overmars, 2005</a>)</span>. This means that if two configurations are a
+distance <span class="math inline">\(d\)</span> apart, the steering
+function should produce a path with length bounded by some function of
+<span class="math inline">\(d\)</span>. If this is the case, we can
+always make small balls which keep the steering bounded, and thereby
+extend the proof to kinodynamic systems.</p>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-berenson2011task" class="csl-entry" role="listitem">
+Berenson, Dmitry, Siddhartha Srinivasa, and James Kuffner. 2011.
+<span>“Task Space Regions: A Framework for Pose-Constrained Manipulation
+Planning.”</span> <em>The International Journal of Robotics
+Research</em> 30 (12): 1435–60. <span class="citation-backs"><a href="#cite-berenson2011task-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-hsu1997path" class="csl-entry" role="listitem">
+Hsu, David, J-C Latombe, and Rajeev Motwani. 1997. <span>“Path Planning
+in Expansive Configuration Spaces.”</span> In <em>International
+Conference on Robotics and Automation</em>, 3:2719–26. IEEE. <span class="citation-backs"><a href="#cite-hsu1997path-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-kuffner2000rrt" class="csl-entry" role="listitem">
+Kuffner, James J, and Steven M LaValle. 2000. <span>“RRT-Connect: An
+Efficient Approach to Single-Query Path Planning.”</span> In <em>IEEE
+International Conference on Robotics and Automation</em>, 2:995–1001.
+IEEE. <span class="citation-backs"><a href="#cite-kuffner2000rrt-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-kuffner2000rrt-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-kuffner2000rrt-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a></span>
+</div>
+<div id="ref-lavalle2006planning" class="csl-entry" role="listitem">
+LaValle, Steven M. 2006. <em>Planning Algorithms</em>. Cambridge
+university press. <span class="citation-backs"><a href="#cite-lavalle2006planning-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-lavalle2006planning-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-lavalle2006planning-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a> <a href="#cite-lavalle2006planning-4" class="citation-back" role="doc-backlink" title="Back to citation">↩︎4</a></span>
+</div>
+<div id="ref-Munkres2000" class="csl-entry" role="listitem">
+Munkres, James Raymond. 2000. <em>Topology</em>. 2nd ed. Upper Saddle
+River, NJ: Prentice Hall. <span class="citation-backs"><a href="#cite-Munkres2000-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-Munkres2000-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+<div id="ref-Orthey2023AnnualReview" class="csl-entry" role="listitem">
+Orthey, Andreas, Constantinos Chamzas, and Lydia E. Kavraki. 2024.
+<span>“Sampling-Based Motion Planning: A Comparative Review.”</span>
+<em>Annual Review of Control, Robotics, and Autonomous Systems</em> 7
+(1): 285–310. <span class="citation-backs"><a href="#cite-Orthey2023AnnualReview-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-solovey2020revisiting" class="csl-entry" role="listitem">
+Solovey, Kiril, Lucas Janson, Edward Schmerling, Emilio Frazzoli, and
+Marco Pavone. 2020. <span>“Revisiting the Asymptotic Optimality of
+RRT.”</span> In <em>IEEE International Conference on Robotics and
+Automation</em>, 2189–95. IEEE. <span class="citation-backs"><a href="#cite-solovey2020revisiting-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-vsvestka2005probabilistic" class="csl-entry"
+role="listitem">
+Švestka, Petr, and Markus Hendrik Overmars. 2005. <span>“Probabilistic
+Path Planning.”</span> In <em>Robot Motion Planning and Control</em>,
+255–304. Springer. <span class="citation-backs"><a href="#cite-vsvestka2005probabilistic-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-vsvestka2005probabilistic-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+</div>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Recall that a sequence is said to be dense on a
+configuration space <span class="math inline">\(X\)</span> if every
+point of <span class="math inline">\(X\)</span> is arbitrarily close to
+a member of the sequence <span class="citation"
+data-cites="Munkres2000">(<a href="#ref-Munkres2000" id="cite-Munkres2000-2"
+role="doc-biblioref">Munkres, 2000</a>)</span>.<a href="#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</body>
+</html>

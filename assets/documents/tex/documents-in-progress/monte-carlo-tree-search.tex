@@ -1,0 +1,415 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{url}
+\usepackage{adjustbox}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{hyperref}
+\usepackage{natbib}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\tikzset{
+  roundnode/.style={circle, draw, minimum size=0.8cm, align=center, font=\scriptsize},
+  dashednode/.style={circle, draw, dashed, minimum size=0.8cm, align=center, font=\scriptsize},
+}
+\usepackage{makecell}
+\input{util/metadata}
+\title{Monte Carlo Tree Search}
+\author{Andreas Orthey}
+\date{March 2021}
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{A very brief introduction to the Monte Carlo tree search algorithm}
+
+
+%% TODO: Write down the Humanoid Example MCTS rollout
+
+
+\DeclareMathOperator*{\argmin}{\arg\!\min}
+\DeclareMathOperator*{\argmax}{\arg\!\max}
+\begin{document}
+
+\maketitle
+
+\def\node{\text{leaf-node}}
+\def\nodeprime{\text{node}}
+\def\root{\text{root}}
+\def\tree{V}
+
+Monte Carlo tree search (MCTS) is a search algorithm for sequential decision problems, which tries to estimate the best available decision (action) to take. As a prototypical example, you could think about the game of chess, which you play by making a sequence of actions. MCTS is one of the most successful algorithms to solve such sequential decision problems.
+
+To understand MCTS, you should be familiar with tree datastructures~\cite{wiki:tree} and with Upper Confidence Bounds (UCB). MCTS operates on a search tree, which is, in our case, a tree in which every vertex represents a state (e.g. a configuration of a chess board) and every edge represents an action (e.g. a chess piece move). Note that you can often not \emph{explicitly} compute this search tree because there are too many states and it might take you years to create it. MCTS tackles this problem by only using stochastic sampling of paths through this tree.
+
+To find the best available action, the basic idea of MCTS is to iterate over the search tree while a time budget is fulfilled. In one iteration, we choose an action (using a \emph{tree policy}), expand the states for this action (\emph{expansion} step), then follow random paths through the tree (using a \emph{rollout} policy), estimate a reward (binary win/loss or a value) and use this reward to update the utility of the actions in the tree (the \emph{backup} step). Let us write down the complete algorithm in pseudocode. As input, we use a tree $\tree$ which can be empty or filled with nodes and values from previous runs. 
+
+\begin{algorithm}[h]
+\caption{\textsc{Monte Carlo Tree Search}}
+
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\begin{algorithmic}[1]
+    \Require Tree $\tree$, time budget
+    \Ensure Best child of root node
+    \While{time budget is fulfilled}
+        \State $\node \gets \Call{TreePolicy}{\root(\tree)}$ \Comment{Choose a leaf node of $\tree$}
+        \State  $\nodeprime \gets \Call{Expansion}{\node}$\Comment{Create a new child node (either random or using heuristic)}
+        \State $\Delta \gets \Call{RolloutPolicy}{\nodeprime, \tree}$ \Comment{Rolls out a full simulation, with return $\Delta$}
+        \State $\Call{Backup}{\nodeprime, \Delta}$ \Comment{Update the values of $\nodeprime$ and all its parents}
+    \EndWhile
+    \State \Return $\Call{BestChild}{\root(\tree)}$
+  \end{algorithmic}
+\end{algorithm}
+
+To run MCTS, you give it a time budget, i.e. for how long the algorithm should run to estimate the action utilities. The longer you run, the better your estimate is and the better your action becomes. Each iteration of MCTS depends on four methods, which are \textsc{TreePolicy}, \textsc{Expansion}, \textsc{RolloutPolicy} and \textsc{Backup}. Let us explain each method in more detail. 
+
+\section{Tree Policy}
+
+In the tree policy method, we traverse the tree by starting at the root node and end up at a leaf node. A leaf node is a node at which there exists at least one child node from which we have not yet started a rollout (often called a simulation or a playout) \footnote{Note that some MCTS variants define a leaf node as a node which has no child nodes. An expansion step would then expand all child nodes simultaneously and start rollouts in parallel. We, however, do not do that, since it might be too costly if the number of actions is large.}. To traverse the tree, we need to choose a child node $v_c$ from every parent node $v$. For this decision, we use the upper confidence bound, i.e. the child node is chosen as
+%
+\begin{equation}
+    v_c = \underset{v' \in \partial v}{\argmax} \dfrac{Q(v')}{N(v')}+ \beta \sqrt{\dfrac{2 \log{N(v)}}{N(v')}},
+\end{equation}
+%
+whereby $N(v)$ are the total number of rollouts from that vertex in the tree, $Q(v)$ is the cumulative reward obtained over all rollouts, $\beta$ is a parameter to trade-off exploitation and exploration and $\partial v$ returns the child nodes of $v$. 
+
+\section{Expansion}
+
+In the expansion step, we use the leaf node $v$ to create a new child node. Usually, we just pick a random action $a$ from the set of actions at $v$. You can, however, also use heuristics as a smart action selection strategy. 
+
+\section{Rollout Policy}
+
+Starting at the newly expanded node, we use a \emph{rollout policy} to traverse the tree until we reach a terminal vertex and receive a reward $\Delta$. This reward can be binary (win/loss) or a value indicating your performance. To execute the rollout, you can either use a uniform rollout policy, where you play a random action. Or, you can use specialized heuristics to make informed estimates on the next best move. In practice, the performance of MCTS can differ dramatically based on which heuristic you use. 
+
+\section{Backup}
+
+Once you receive a reward, you need to update the expansion node and all its parents. This is done in the backup step. Starting at our last expanded node $v$ and the reward $\Delta$ from the rollout, we traverse the tree upwards towards the root node while adding the reward to each node. The pseudocode is shown in Tab.~\ref{alg:backup}.
+
+\begin{algorithm}[h]
+\caption{\textsc{Backup}}
+
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\begin{algorithmic}[1]
+    \Require Node $v$, Tree $\tree$, Reward $\Delta$
+    \Ensure Update all parents and itself
+    \While{$v$ is not equal to $\root(\tree)$}
+    \State $N(v) \gets N(v) + 1$
+    \State $Q(v) \gets Q(v) + \Delta$ \Comment{Store cumulative reward}
+    \State $v \gets \Call{Parent}{v}$\Comment{Traverse Upwards}
+    \EndWhile
+    \label{alg:backup}
+  \end{algorithmic}
+\end{algorithm}
+
+
+If you want more information, I can also recommend the excellent Wikipedia article:~\cite{wiki:mcts}.
+
+\section{Example: A 2-Player Adversarial Game}
+
+Consider the following simple 2-player game:
+\begin{itemize}
+    \item We consider the state space $s_t$ in $\mathbb{Z}$, the set of all integers.
+    \item The initial state is $s_0 = 0$.
+    \item In each iteration, you can choose an action $a_t$ in $\{-1,+1\}$ that adds plus or minus one to the state, leading to the update $s_{t+1} = s_t + a$.
+    \item Then, the opponent can choose an action $a_t$ in $\{-1,+1\}$ that adds to the state.
+    \item A game always terminates after 5 state transitions.
+    \item Your return (the win value $\Delta$) is equal to the end state.
+\end{itemize}
+
+Obviously, the optimal policy is to always choose a = +1, but our MCTS method does not know that.
+
+\textbf{Exercise}: Manually (on paper) simulate 5 iterations of MCTS, where each iteration includes 1) using a tree policy to
+select a leaf node, 2) expansion, 3) using a rollout policy to finish the game, 4) backpropagating the delta.
+
+After each iteration, write down:
+\begin{itemize}
+    \item [a)] full rollout as sequence of tuples (state, your-action, opponent-action) and resulting $\Delta$, e.g.: $(0, -1, -1), (-2, +1, -1), ..., (-2, +1, -1), \Delta=2$.
+    \item [b)] The state of the MCTS tree, including the N and Q values at each node, written as $(N,Q)$.
+\end{itemize}
+
+Additional considerations:
+\begin{itemize}
+    \item The resulting tree alternates between your-action-branchings and opponent-action-branchings.
+    \item To simplify simulating the rollout policy, assume that both---you and the opponent---play optimally in the rollouts: you always choose $a_t = +1$ and the opponent always chooses $a_t = -1$. (In a real implementation, you would simulate the rollouts using random policies.)
+    \item To simulate the tree policy, use UCT, that is, both---you and the opponent---make UCB decisions to walk to a leaf node.
+    \item Remember to flip signs when assigning the backup to "your nodes" and the "opponent nodes".
+    \item The initial MCTS only has the root node with empty data $(n = 0, Q = 0)$.
+\end{itemize}
+
+You can find the solution below, but I would suggest to only use it to compare with your own solution.
+
+\newcommand{\rollout}[4]{
+\makecell{
+\ensuremath{(#1)}\\
+\ensuremath{(#2)}\\
+\ensuremath{\vdots}\\
+\ensuremath{(#3)}\\
+\ensuremath{\Delta=#4}
+}
+}
+
+\tikzstyle{roundnode}=[circle, draw=gray!60, fill=gray!5, very thick, minimum size=0.9cm, node distance = 1.4cm]
+\tikzstyle{annotation}=[rectangle, dashed, draw=gray!60]
+\tikzstyle{dashednode}=[circle, dashed, draw=gray!60, fill=white, very thick, minimum size=0.9cm, node distance = 1.8cm]
+
+\begin{table}[h]
+\centering
+    \adjustbox{valign=t}{
+
+    \begin{tabularx}{13.3cm}{|c|X|c|X|}
+    \hline
+      Iteration  & Tree Policy Expansion & Rollout & Backup \\
+      \hline
+        1 & 
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$-/-$};
+        \node[dashednode] (A) [below left of=root] {};
+        \draw[-] (root.south) -- (A.north);
+        \end{tikzpicture}
+        &
+        \rollout{{0,-1,-1}}{-2,+1,-1}{-2,+1,-1}{-2}& 
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$2/1$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \draw[-] (root.south) -- (A.north);
+        \end{tikzpicture}
+        \\ \hline
+        2 & 
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$+2/1$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node[dashednode] (B) [below right of=root] {};
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \end{tikzpicture}
+        &
+        \rollout{{0,+1,-1}}{0,+1,-1}{0,+1,-1}{0}&
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$+2/2$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node[roundnode] (B) [below right of=root] {$0/1$};
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \end{tikzpicture}
+        \\ \hline       
+        3 & 
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$+2/2$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node [annotation, right of=A] {$-0.82$};
+        \node[roundnode] (B) [below right of=root] {$0/1$};
+        \node [annotation, right of=B] {$1.18$};
+        \node[dashednode] (C) [below left of=B] {};
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \draw[-] (B.south) -- (C.north);
+        \end{tikzpicture}
+        &
+        \rollout{{0,+1,-1}}{0,+1,-1}{0,+1,-1}{0}&
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$+2/3$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node[roundnode] (B) [below right of=root] {$0/2$};
+        \node[roundnode] (C) [below left of=B] {$0/1$};
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \draw[-] (B.south) -- (C.north);
+        \end{tikzpicture}
+        \\ \hline     
+        4 & 
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$+2/3$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node [annotation, right of=A] {$-0.52$};
+        
+        \node[roundnode] (B) [below right of=root] {$0/2$};
+        \node [annotation, right of=B] {$1.05$};
+        \node[roundnode] (C) [below left of=B] {$0/1$};
+        \node[dashednode] (E) [below right of=B] {};
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \draw[-] (B.south) -- (C.north);
+        \draw[-] (B.south) -- (E.north);
+        \end{tikzpicture}
+        &
+        \rollout{{0,+1,+1}}{+2,+1,-1}{+2,+1,-1}{+2}&
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$0/4$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node[roundnode] (B) [below right of=root] {$+2/3$};
+        \node[roundnode] (C) [below left of=B] {$0/1$};
+        \node[roundnode] (E) [below right of=B] {$-2/1$};
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \draw[-] (B.south) -- (C.north);
+        \draw[-] (B.south) -- (E.north);
+        \end{tikzpicture}\\ \hline    
+        5 & 
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$0/4$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node [annotation, right of=A] {$-0.33$};
+        \node[roundnode] (B) [below right of=root] {$2/3$};
+        \node [annotation, right of=B] {$1.63$};
+        \node[roundnode] (C) [below left of=B] {$0/1$};
+        \node [annotation, left of=C] {$1.48$};
+        \node[dashednode] (D) [below left of=C] {};
+        \node[roundnode] (E) [below right of=B] {$-2/1$};
+        \node [annotation, left of=E] {$-0.52$};
+        
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \draw[-] (B.south) -- (C.north);
+        \draw[-] (B.south) -- (E.north);
+        \draw[-] (C.south) -- (D.north);
+        \end{tikzpicture}   
+        &
+        \rollout{{0,+1,-1}}{0,-1,-1}{-2,+1,-1}{-2}& 
+        \begin{tikzpicture}[baseline=(current bounding box.center)]
+        \scriptsize
+        \node[roundnode] (root) {$+2/5$};
+        \node[roundnode] (A) [below left of=root] {$-2/1$};
+        \node[roundnode] (B) [below right of=root] {$0/4$};
+        \node[roundnode] (C) [below left of=B] {$+2/2$};
+        \node[roundnode] (D) [below left of=C] {$-2/1$};
+        \node[roundnode] (E) [below right of=B] {$-2/1$};
+        \draw[-] (root.south) -- (A.north);
+        \draw[-] (root.south) -- (B.north);
+        \draw[-] (B.south) -- (C.north);
+        \draw[-] (B.south) -- (E.north);
+        \draw[-] (C.south) -- (D.north);
+        \end{tikzpicture}\\
+        \hline
+    \end{tabularx}
+    }
+    \caption{Dashed circles are expansion steps, dashed rectangles are UCB scores for tree traversal.}
+    \label{tab:exercise1}
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Example: Robot Escape Task}
+
+\def\open{\text{open}}
+\def\closed{\text{closed}}
+Let us assume a simplified robot escape task, where a robot is trapped inside a room and has to escape. 
+The robot (R) can execute three actions. 
+It can either grab a key (K) on the floor, move from the inside to the outside, or open (O) the door (D). 
+A state of the system depends on whether the door is open/closed, the key is taken/not taken, and whether the robot is inside or outside.
+
+We can define this problem as follows:
+\begin{itemize}
+    \item A state is represented as $S=\{D,K,R\}$ with $D=\{\open, \closed\}$, $K=\{\text{taken}, \text{not taken}\}$, $R=\{\text{inside}, \text{outside}\}$. Thus, there are 8 unique states. 
+    \item The initial state is $s_0 = \{\closed, \text{not
+taken}, \text{inside}\}$.
+    \item The set of actions is $A=\{(G)rab-key, (M)ove-outside, (O)pen-door\}$. 
+    \item While you can execute every action in every state, you can only transition to the next state with (O)pen-door if you already have the key, and you can only (M)ove-outside if the door is open. Otherwise, the robot remains in the current state. 
+    \item Every action incurs a penalty of $-1$ (maximizing the reward means escaping quickly).
+    \item The game ends if the robot is outside (there are thus 4 goal states). 
+    \item The return is the sum of all penalties (starting at the root node).
+    \item For the rollout policy, assume that you always play the next actions lexicographically, i.e. if we just played action G, your rollout would be $M-O-G-M-O-G-M-O-\ldots$ until you hit the goal state (and the game ends). 
+\end{itemize}
+
+\textbf{Important}: For this exercise, we use MCTS to play all available actions at a state simultaneously. For example, if we are in the start state, in your first iteration you would add the states for each G, O
+and M action and calculate the rewards (you basically do three rollouts). You
+should take a piece of paper and write down the tree as you solve this exercise.
+
+After three iterations, what was the best three-step action sequence so far
+and what reward does it yield? 
+
+\tikzstyle{roundnode}=[circle, draw=gray!60, fill=gray!5, very thick, minimum size=0.9cm, node distance = 1.4cm]
+\tikzstyle{annotation}=[rectangle, dashed, draw=gray!60]
+\tikzstyle{dashednode}=[circle, dashed, draw=gray!60, fill=white, very thick, minimum size=0.9cm, node distance = 1.8cm]
+\newcommand{\state}[1]{\texttt{#1}}
+
+\section{Robot Escape MCTS Example - Visualized}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table}[h]
+\centering
+\begin{tabularx}{13.3cm}{|c|X|c|X|}
+\hline
+Iteration & Tree Policy / Expansion & Rollout & Backup \\
+\hline
+1 &
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \scriptsize
+  \node[roundnode] (root) {$-/-$};
+  \node[dashednode] (G) [below left of=root] {};
+  \node[dashednode] (M) [below of=root] {};
+  \node[dashednode] (O) [below right of=root] {};
+  \draw[-] (root.south) -- (G.north);
+  \draw[-] (root.south) -- (M.north);
+  \draw[-] (root.south) -- (O.north);
+  \node[above left=0.05cm of G] {G};
+  \node[above=0.05cm of M] {M};
+  \node[above right=0.05cm of O] {O};
+\end{tikzpicture}
+&
+\makecell{
+  G branch: $\Delta = -4$ \\
+  M branch: $\Delta = -6$ \\
+  O branch: $\Delta = -5$
+} &
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \scriptsize
+  \node[roundnode] (root) {$-15/3$};
+  \node[roundnode] (G) [below left of=root] {$-4/1$};
+  \node[roundnode] (M) [below of=root] {$-6/1$};
+  \node[roundnode] (O) [below right of=root] {$-5/1$};
+  \draw[-] (root.south) -- (G.north);
+  \draw[-] (root.south) -- (M.north);
+  \draw[-] (root.south) -- (O.north);
+\end{tikzpicture}
+\\ \hline
+
+2 &
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \scriptsize
+  \node[roundnode] (root) {$-15/3$};
+  \node[roundnode] (G) [below left of=root] {$-4/1$};
+  \node[roundnode] (M) [below of=root] {$-6/1$};
+  \node[roundnode] (O) [below right of=root] {$-5/1$};
+  \node[dashednode] (child) [below left of=G] {};
+  \draw[-] (root.south) -- (G.north);
+  \draw[-] (root.south) -- (M.north);
+  \draw[-] (root.south) -- (O.north);
+  \draw[-] (G.south) -- (child.north);
+\end{tikzpicture}
+&
+\makecell{...} &
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \scriptsize
+  % fill in after you calculate the numbers
+\end{tikzpicture}
+\\ \hline
+\end{tabularx}
+\caption{MCTS on the robot escape task. Dashed nodes = expansion steps.}
+\label{tab:robot-mcts}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{plainnat}
+\bibliography{bib/general} 
+\end{document}

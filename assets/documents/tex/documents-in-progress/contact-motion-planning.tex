@@ -1,0 +1,113 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{tikz}
+
+\title{Contact Motion Plannung}
+\author{Andreas Orthey}
+\date{November 2019}
+\def\R{\mathbf{R}}
+\begin{document}
+
+\maketitle
+
+\section{Problem formulation}
+
+Let $X$ be the state space of the robot(s). We assume that we are given a set of task mappings $\phi_k: X \rightarrow Y$. For each task map, we assume a set $Y^{*}_k \subset Y$ given, which we use to define the space of allowable states (free state space). 
+
+\begin{equation*}
+\begin{aligned}
+&\!\min_{x}        &\qquad& {f(x)}\\
+&\text{subject to} &      & g(x) \leq 0,\\
+&                  &      & h(x) = 0.
+\end{aligned}
+\end{equation*}
+
+\subsection{Contact Constraint}
+
+A contact constraint $h_{km}: X \rightarrow \R$ measures the distance from a
+given contact point $c_k$ on the robots body to a given surface (point, line)
+element $s_m$ in workspace. We assume that there are $K$ contact points and $M$
+surface elements.  The constraint $h_{km}$ usually consists of two consecutive
+mappings. First the task mapping $\phi_k: X \rightarrow SE(3)$, where we map a state
+to the predefined contact point $c_k$ of the robot.  Second the cost $J_m: SE(3)
+\rightarrow \R$, which we use to measure the distance of the contact point to
+the surface element $s_m$. We say that the constraint $h_{km}$ is active if
+$h_{km}(x) = 0$.
+
+\subsection{Structure of Constraints}
+
+The set of contact constraints contains several mutually exclusive contraints,
+i.e. if one constraint is active, the other one necessarily has to be inactive.
+For example a contact point can either be on surface $s_1$ or on $s_2$, ..., or on
+$s_K$ or on none (on $\emptyset$) but not on multiple simultaneously. This
+restriction provides us with supersets of contraints in which exactly one
+constraint has to be active. For example, given $K$ contact points and $M$
+surfaces, for each contact point $k$ we get sets
+$h_{k1},\ldots,h_{kM},h_{k\emptyset}$ from which exactly one constraint has to
+be active for the problem to be feasible. We thus obtain sets of constraints
+(called stances \cite{Hauser2008} or contact phases \cite{Tonneau2019}), which
+have the property that for every state $x$ in $X$ exactly one set of constraints
+has to be active. To refer to such a set we assign to it a number $m_1\cdots
+m_K$ which has $K$ digits, each digit having a number between $0$ and $M$,
+whereby the number assigns the contact $k$ to the surface $m$.
+
+Following \cite{Goodwin2004}, we can create a Hasse diagram of constraint sets
+with edges if a transition between contact sets is allowed. As an example, we
+consider a robot with $K=2$ contacts and $M=2$ surface elements in workspace. There
+are six constraints, i.e. $K*(M+1)$, whereby we add an empty surface elements to
+model a contact point in transition. Due to the structure of the constraints, we can call this a constraint graph \cite{Mirabel2017}.
+
+
+\begin{tikzpicture}
+  \node (s00) at (0,4) {$(0,0)$};
+
+  \node (s10) at (-3,2) {$(1,0)$};
+  \node (s01) at (-1,2) {$(0,1)$};
+  \node (s02) at (+1,2) {$(0,2)$};
+  \node (s20) at (+3,2) {$(2,0)$};
+
+  \node (s11) at (-3,0) {$(1,1)$};
+  \node (s12) at (-1,0) {$(1,2)$};
+  \node (s21) at (+1,0) {$(2,1)$};
+  \node (s22) at (+3,0) {$(2,2)$};
+
+  \draw (s00) -- (s01);
+  \draw (s00) -- (s02);
+  \draw (s00) -- (s10);
+  \draw (s00) -- (s20);
+  \draw (s01) -- (s11) -- (s10);
+  \draw (s20) -- (s22) -- (s02) -- (s12);
+  \draw[preaction={draw=white, -,line width=6pt}] (s10) -- (s12);
+  \draw[preaction={draw=white, -,line width=6pt}] (s01) -- (s21);
+  \draw[preaction={draw=white, -,line width=6pt}] (s20) -- (s21);
+\end{tikzpicture}
+
+The Hasse diagram models and visualizes an ordering of the constraint sets, i.e. there is an edge if the free space implied by the upper constraint is a superset of the free space implied by the lower constraint. Following an edge downwards is similar to a projection onto a more constraint subspace.
+
+\subsection{Combinatorial Constraints}
+
+Each constraint can either be active or inactive. This creates a tensor matrix of constraint combination (i.e. $2^K$ combinations). We will continue calling a certain combination of constraints simply a specific constraint. 
+
+Our goal is to find a sequence of constraint switches such that we reach a certain goal constraint. 
+
+\subsection{Constraint Sampling}
+
+Given a certain constraint (a combination), we like to get i.i.d. samples from this constraints. It seems there are two approaches. Either we sample a point on the constraint and use inverse kinematics (IK) to compute a state, or we sample uniformly on the state space and then project down onto the constraint. 
+
+\subsection{Constraint Sequence}
+
+Finding a constraint sequence means finding a high-level minimum (or a skeleton) which we like to refine. 
+
+\subsection{Questions}
+2D vs 3D only because of how triangles are read out, is that correct? 
+
+
+
+
+
+
+
+\end{document}

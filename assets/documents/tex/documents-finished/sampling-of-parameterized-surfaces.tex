@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algnewcommand\algorithmicinput{\textbf{Input:}}
+\algnewcommand\algorithmicoutput{\textbf{Output:}}
+\algnewcommand\Input{\item[\algorithmicinput]}
+\algnewcommand\Output{\item[\algorithmicoutput]}
+\algnewcommand{\Continue}{\textbf{continue}}
+\input{util/metadata}
+
+\title{Curvature-Based Rejection Sampling for Arbitrary Parameterized Surfaces}
+\author{Andreas Orthey}
+\date{June 2023}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{A way to conduct uniform sampling on arbitrary parameterized surfaces}
+
+\def\R{\ensuremath{\mathbb{R}}}
+\def\maxnorm{n_{\text{max}}}
+\def\norm{n_{\text{normed}}}
+
+\begin{document}
+
+\maketitle
+
+Uniform sampling of spaces is fundamental to many algorithms like Monte Carlo methods~\citep{kroese2012monte} or sampling-based planning~\citep{Orthey2023AnnualReview}. However, when the spaces are non-euclidean, it is often difficult to generate uniform samples. Even for simple non-euclidean spaces like the sphere, it is not trivial to sample uniformly~\citep{yershova2004deterministic}. If spaces become more complicated, it is sometimes almost impossible to find a sampling sequence which is really uniform.
+
+Fortunately, there exists a method to generate uniform sampling sequences for parameterized surfaces, which is called curvature-based rejection sampling \citep{williamson1987random}.
+
+\section{Curvature-Based Rejection Sampling}
+
+The curvature-based rejection sampling method~\citep{williamson1987random} is able to generate uniform sampling sequences over arbitrary parameterized surfaces. This method works for parameterized surfaces which are defined by mappings $f: (u,v) \rightarrow (x,y,z)$. The norm of the gradient of this mapping gives a measure of the curvature of this space. Note how the curvature is important for sampling:
+
+\begin{itemize}
+    \item If a point of the space has a high curvature (small norm of the gradient), there are sharper bends at this point, and consequently smaller surface area elements. Sampling should be less in those areas. 
+    \item If a point of the space has a low curvature (high norm of the gradient), the area is relatively flat, and the surface area element larger. Sampling should be higher at those areas. 
+\end{itemize}
+
+This curvature-based rejection sampling method~\citep{williamson1987random} exploits this fact by utilizing the norm of the gradient as a proxy for curvature and rejecting points more often in high-curvature areas.
+
+The full algorithm is shown in 
+Alg.~\ref{Algorithm1}. It takes as input the coordinate mapping $f: (u,v) \rightarrow (x,y,z)$ and the maximum norm gradient on the surface $\maxnorm$. The output is a sample drawn from the parameterized surface which is uniformly distributed. This works in the following way. First, we loop while we found a sample (Line 1). We sample points $(u,v)$ (Line 2,3), and compute the norm gradient on the surface (Line 4). This gradient is normed over the surface by dividing through the maximum gradient norm (Line 5). We then sample a random number in $[0,1]$ (Line 6) and check if the normed gradient is above this number. If yes, we accept the sample and return the surface point. If not, we reject the sample and continue.  
+
+\begin{algorithm}[htp]
+\caption{Curvature-Based Rejection Sampling}\label{Algorithm1}
+\begin{algorithmic}[1]
+  \Input{$f: (u,v) \rightarrow (x,y,z), \maxnorm$}
+  \Output{Uniform Sample $(x,y,z)$}
+  \While{True}
+    \State $u \gets \Call{UniformSampling}{U}$
+    \State $v \gets \Call{UniformSampling}{V}$
+    \State $n \gets \Call{GradientNorm}{f,u,v}$
+    \State $\norm \gets n / \maxnorm$
+    \State $r \gets \Call{UniformSampling}{0,1}$
+    \If {$\norm \geq r$}
+        \State \Return $f(u,v)$
+    \EndIf
+    \EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\section{Practical Considerations}
+
+If this method is to be implemented for a new space, there are two important considerations. First, the gradient has to be computed, which is often difficult to do in practice. It is recommended to use a symbolic representation of the coordinate mapping $f: (u,v) \rightarrow (x,y,z)$ and then use tools like SymPy~\citep{meurer2017sympy} to compute a symbolic formula of the derivation of this mapping. This has been used, for example, to compute the gradient on the Klein bottle~\citep{Orthey2021RSSws}. Second, the maximum norm gradient $\maxnorm$ has to be known for this method to work. This is sometimes available if the spaces are well known like spheres or ellipsoids. However, for general spaces, this value has to be estimated. One method is to sample a large number of points and compute the maximum gradient norm over them. If this should be done online, one can use a burn-in period for the sampler, where the maximum gradient norm is directly computed and constantly updated from the samples drawn. This would give a wrong distribution in the beginning, but would converge more and more to a uniform distribution when the correct maximum norm gradient is known.
+
+\bibliographystyle{plainnat}
+\bibliography{bib/general}
+\end{document}

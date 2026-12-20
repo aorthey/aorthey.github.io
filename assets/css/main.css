@@ -14,6 +14,20 @@ li.link-item .description {
     margin-left: 28px;
 }
 
+a.pdf-icon-link {
+  display: inline-block;
+  margin-left: 0.35em;
+  line-height: 0;
+  vertical-align: -0.2em;
+  text-decoration: none;
+}
+
+a.pdf-icon-link svg {
+  width: 2em;
+  height: 1.05em;
+  display: block;
+}
+
 .general-link {
   display: inline-block; /* Match summary display */
   padding-top: 3px; /* Increase padding inside the button */
@@ -31,6 +45,10 @@ li.link-item .description {
   margin-bottom: 5px;
   border-radius: 15px;
   border: none;
+}
+
+.home-links {
+  padding-top: 18px;
 }
 
 .links-below-publication {

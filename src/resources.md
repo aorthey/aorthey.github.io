@@ -21,8 +21,9 @@ lecture slides (created jointly with <a href="https://imrclab.github.io/teaching
 
 {% for pdf in pdfs %}
 
-<li class="link-item"> 
-<a href="{{ pdf.filename }}" target="_blank">{{ pdf.title }} ({{ pdf.date }})</a>
+<li class="link-item">
+<a href="{{ pdf.html }}">{{ pdf.title }} ({{ pdf.date }})</a>
+<a class="pdf-icon-link" href="{{ pdf.filename }}" target="_blank" rel="noopener" title="PDF" aria-label="PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a>
 <span class="description">{{ pdf.description }}</span>
 </li>
 

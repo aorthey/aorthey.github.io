@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Maximum Ball on a Surface Element of a Polytope</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/max-ball-on-polytope-surface.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/max-ball-on-polytope-surface.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Maximum Ball on a Surface Element of a Polytope</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">September 2014</p>
+</header>
+<div class="center">
+<p><img src="max-ball-on-polytope-surface-fig1.svg" alt="image" /></p>
+</div>
+<p>Let us start with considering the problem of finding the maximum ball
+<span class="math inline">\(\mathcal{B}_R=\{x \in \mathbb{R}^N | \|x\|
+\leq R\}\)</span>, inside a polytope <span
+class="math inline">\(\mathcal{P} = \{x \in \mathbb{R}^N| a_i^T x \leq
+b_i, i=1,\cdots,M\}\)</span>. As explained in <span class="citation"
+data-cites="boyd">(<a href="#ref-boyd" id="cite-boyd-1" role="doc-biblioref">Boyd and
+Vandenberghe, 2004</a>)</span>, this problem can be formulated as a
+linear programming problem. The main insight is: Each hyperplane of the
+polytope can be seen as a tangential plane for a specific ball radius.
+The shortest distance between the tangential plane and the center of the
+ball is given by the radius multiplied by the normal of the plane. To
+see if the ball is inside of the halfspace defined by the hyperplane, we
+need to check the shortest distance only. Let us denote this
+intersection of ball with the hyperplane normal as <span
+class="math inline">\(v_i = y +
+R\frac{a_i}{\|a_i\|}\)</span>, with <span
+class="math inline">\(y\)</span> being the center of the ball.
+Intuitively, the ball is inside of the polytope if and only if (iff)
+each <span class="math inline">\(v_i\)</span> is inside of the polytope,
+meaning we need to have the inequalities <span
+class="math inline">\(a_i^Tv_i \leq b_i\)</span> fulfilled. This gives
+us the linear programming formulation which can be found in <span
+class="citation" data-cites="boyd">(<a href="#ref-boyd" id="cite-boyd-2"
+role="doc-biblioref">Boyd and Vandenberghe, 2004</a>)</span>:</p>
+<p><span class="math display">\[\begin{aligned}
+                &amp;\underset{y \in \mathbb{R}^N, R \in
+\mathbb{R}}{\text{maximize }}&amp;&amp;R\\
+                &amp;\text{subject to }&amp;&amp; a_i^T y + R\|a_i\|_2
+\leq b_i\\
+                &amp;&amp;&amp; R \geq 0
+        \end{aligned}\]</span></p>
+<p>Let us now consider the problem of finding the maximum ball in
+dimension <span class="math inline">\(N-1\)</span>, <span
+class="math inline">\(\mathcal{B}_R=\{x
+\in \mathbb{R}^{N-1} | \|x\| \leq R\}\)</span>, restricted to a surface
+element of <span class="math inline">\(\mathcal{P}\)</span>, which we
+denote as</p>
+<div class="center">
+<p><span class="math inline">\(\mathcal{S} = \{x \in \mathbb{R}^N|
+a_p^Tx=b_p, a_i^T x \leq b_i, i=1,\cdots,p-1,p+1,\cdots,M\}\)</span></p>
+</div>
+<p>Meaning, the surface element <span
+class="math inline">\(a_p^Tx=b_p\)</span> will be intersected by the
+other hyperplanes, which essentially makes this problem a
+lowerdimensional one. Since we are operating on our surface element, we
+are interested in finding the normal vectors, lying on the surface and
+pointing towards the intersection of the other hyperplanes. Meaning,
+instead of having <span class="math inline">\(v_i = y +
+R\frac{a_i}{\|a_i\|}\)</span>, we need to find the orthogonal projection
+of <span class="math inline">\(a_i\)</span> onto the surface element,
+which we get by <span class="math inline">\(v_i = y +
+R\frac{a_i&#39;}{\|a_i&#39;\|}\)</span> with <span
+class="math inline">\(a_i&#39; = a_i -
+(a_i^Ta_p)a_p\)</span> being the orthogonal projected vector. The
+resulting linear optimization problem is</p>
+<p><span class="math display">\[\begin{aligned}
+                &amp;\underset{y \in \mathbb{R}^n, r \in
+\mathbb{R}}{\text{maximize }}&amp;&amp;R\\
+                &amp;\text{subject to }&amp;&amp; a_i^T y + R
+                 \frac{a_i^T a_i&#39;}{\|a_i&#39;\|}\leq b_i,\\
+                 &amp;&amp;&amp;i\in \{1,\cdots,p-1,p+1,\cdots,m\}\\
+                &amp;&amp;&amp; a_i&#39; = a_i - (a_i^Ta_p)a_p\\
+                &amp;&amp;&amp; a_p^Ty = b_p\\
+                &amp;&amp;&amp; R \geq 0
+        \end{aligned}\]</span> whereby <span
+class="math inline">\(R\)</span> is the radius of the circle, <span
+class="math inline">\(y\)</span> the center, <span
+class="math inline">\(a_i&#39;\)</span> is the orthogonal projection
+onto the hyperplane of <span class="math inline">\(a_p\)</span>.</p>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-boyd" class="csl-entry" role="listitem">
+Boyd, Stephen, and Lieven Vandenberghe. 2004. <em><a
+href="http://stanford.edu/~boyd/cvxbook/">Convex Optimization</a></em>.
+Cambridge university press. <span class="citation-backs"><a href="#cite-boyd-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-boyd-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+</div>
+</body>
+</html>

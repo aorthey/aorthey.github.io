@@ -1,0 +1,147 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+
+\input{util/metadata}
+
+\title{A Guide to Writing Scientific Papers}
+\author{Andreas Orthey}
+\date{July 2020}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{Some general advice for writing scientific papers}
+
+\newcommand\latexVerbatim[1]{\colorbox{gray!20}{\textcolor{gray}{\texttt{#1}}}}
+
+\begin{document}
+
+\maketitle
+
+This document is a practical guide to writing scientific papers---with a focus on computer science. It gives advice on three different topics, namely the idea you want to communicate (why you write), the prevalent framework of how papers are written and how to approach each section (what you write), and some advice on typography and formatting (how you write).  
+
+
+\section{Why you Write: The overarching vision}
+
+The purpose of a paper is to communicate a scientific idea which you want  other people in your community to understand and build upon. There are many ways to communicate ideas, through audio, video, or in-person talks. However, a written paper has some unique advantages for communicating ideas over other mediums. Those are:
+
+\begin{itemize}
+    \item \textbf{Efficiency} You can quickly jump between different areas of a paper just by moving your eyes and maybe a slight turn of your hand (or by clicking a button). Since all papers follow a similar format, you know already where to jump to get to the right information. In audio or video, there is often not a common structure, such that different ideas can be communicated in different sections, which is less efficient. A paper has an agreed upon structure, including a list of contribution and experimental parts.
+    \item \textbf{Individual Speed} You can read as slow or as fast as you want. You can stop whenever you want to fully take in the words you just read. This is often difficult to do in audio or video, where stopping is possible, but speeding up or slowing down requires some buttons to be pressed.
+    \item \textbf{Accessibility} You can easily search, skim, or translate a document. While this has changed with audio or video, 
+\end{itemize}
+
+There should be a single goal (a unique selling point) of the paper, which you can summarize in a single sentence.
+
+\section{What to Write: Introduction, Methods, Results, and Discussion}
+
+The prevalent style of writing research papers is based upon the Introduction, Methods, Results, and Discussion (IMRaD)~\cite{Sollaci2004} style. 
+
+In computer science (CS), the style is slightly more extended whereby there are seven sections including Abstract, Introduction, Related Work, Methods, Experiments, and Conclusion. Hereby the section Experiments aligns with Results and Conclusion encompasses Discussion. This will be detailed further below. Before we get to this, let us first discuss why you want to use this structure and not something else.
+
+\subsection{Why you want to use this structure}
+
+Almost every paper is written in the IMRaD style or one of its close cousins. You might not like this style or you think you could do better. But the truth is that you want to follow this style. This has several reasons:
+
+\begin{itemize}
+    \item \textbf{Adhere to Community Decision} It helps you to communicate ideas effectively to the scientific community, because this is how people from the scientific community have decided to communicate. A member of the scientific community expects this format, so that they can quickly skip to the section which answers their specific question they have. If you do not adhere to this, people might think that this is not a paper they should bother to read or they first need to understand your structure so that they can find the answers they seek. 
+
+    \item \textbf{Survival of Best Communication} People have tried writing papers in different styles and ways for centuries. However, the format you see is the one which has survived in the survival of the best way to communicate complex scientific ideas. It can be argued that other formats have not succeeded, because they do not convey ideas as effectively, and they have therefore been discontinued.
+
+    \item \textbf{Proficiency before Change} If you want to use a different style, you should first become intimately familiar with the prevailing style. You need to understand why this style exist, what its advantageous and what its disadvantageous are. Only once you have mastered it you are in a position to play around with the elements or propose a new style. Until then, you better learn it.
+
+    \item \textbf{Follow Flow of Scientific Inquiry}
+\end{itemize}
+
+\subsection{Abstract}
+
+\subsection{Introduction}
+In the Introduction, your job is to put the thesis into the larger context. You should start from the general problem (e.g. "Algorithms for Robots are important to automate tasks like...") and move to a specific problem (e.g. "This requires to develop optimization algorithms for non-holonomic robotic systems like..."). Your task is to open a knowledge gap which this thesis aims to fill. The introduction should therefore end with a list of contributions, contributions filling the knowledge gap. 
+
+
+\subsection{Related Work}
+
+TLDR; Find the 2-3 fundamental topics on which your scientific idea sits. Write
+a one-paragraph synopsis (survey) of each topic and conclude by explaining how
+your paper/idea fits into it (e.g. complementary/orthogonal, extension,
+generalization, verification, alternative). 
+
+When reading a related work section, i often like to know (1) are you the first
+to do that? Who else did it and how exactly do you differ?
+
+For each paragraph, announce the topic upfront in the introduction sentence (see
+structure of paragraphs). 
+
+-- Why important
+
+-- From which year?
+In the Related Work, your goal is to review the existing literature. It is important that you are aware of the most important principal here: You should have read every article you cite. You should take several paper and put them into context (e.g. do "Motion planning problems can be solved by sampling-based methods like RRT [1] or PRM [2]). Note that you should NOT simply list papers and authors (e.g. DON'T do "[Hans '00] gives the PPT algorithm to solve planning problems. [Peter '06] solves the same problem by the BBQ algorithm"). This puts the emphasis on the author not the concept. It is therefore better to write "The planning problem can be solved by the PPT algorithm [Hans'00] or the BBQ algorithm [Peter '06]". (Note that every rule has exceptions. If two researchers disagree, you should actually write "Hans et al. say so, but Peter et al. say otherwise"). 
+In the Background section, you review every method used in your thesis. You should start with a problem formulation, which introduces the notation and the problem you will address. Then you can describe all relevant mathematical concepts and the state-of-the-art algorithms. The background section should demonstrate that you have a good understanding of the state-of-the-art.
+
+\subsection{Method}
+In the Method section, you discuss your contribution. If you do an experimental study, you should discuss here the metric of evaluation. If you develop a new algorithm, you should give details and pseudocode. If you implement a proposed algorithm, you should also discuss what difficulties you faced when implementing. 
+
+\subsection{Experiments}
+In the Experiments section, you compare your method to previous methods or demonstrate the outcome. 
+
+\subsection{Discussion}
+
+\subsection{Conclusion}
+
+In the Conclusion section, you summarize your contributions, discuss limitations, how to overcome them, and you put the work into the larger context. This section can be seen as the inverse of the introduction, we funnel back out from the details. Often it is desirable to show how the larger context has shifted because of this work. How has your paper affected the larger context, or could effect it? In an experimental study, you might highlight our increased understanding of which method works better in which context. Or, if you have developed a new algorithm, you might want to highlight that the algorithm brings us one step closer to (for example) autonomous robots.
+
+\section{How to Write: General Advice}
+
+\subsection{Red Thread}
+
+\subsection{Sentence Structure}
+
+\subsection{Paragraph Structure}
+
+\begin{itemize}
+    \item \textbf{100-years rule}. Always try to write such that your paper could still be read 100 years from now. It is often not easy, but it is useful to think about what part of a paper is timeless and what part could become deprecated in the next $100$ years. For example, mathematical formulas, algorithms, 
+\end{itemize}
+
+
+\subsection{Formatting Advice}
+
+\subsubsection{Figures}
+
+A good recommendation for figures is to have a pull figure on the first page to pull a reader into your paper and a systems figure on the second or third page to give a bird's eye overview~\cite{Karpathy2016}. 
+
+
+
+\subsection{Typography Advice}
+
+\subsubsection{References and avoiding linebreaks}
+
+If you reference a paper or a figure, you should write \latexVerbatim{Fig.$\sim$\textbackslash\\ref\{...\}}, and not \latexVerbatim{Fig.\textbackslash\\ref\{...\}} or \latexVerbatim{Fig. \textbackslash\\ref\{...\}}. Otherwise the reference number might be put on a new line, which would impede readability. By using the tilde operator, you avoid breaking the reference number away. The same goes for any section, equation, or literature references. 
+
+\subsubsection{On dashes}
+
+There are three types of dashes in writing. Here I explain what they are, how you write them in LaTeX, and what they are used for.
+
+\begin{itemize}
+    \item Hyphen: - \\
+    LaTeX writing: \latexVerbatim{-}. Usage: Join words or break words. Example: compound-space.
+    \item En-dash: --\\ LaTeX: \latexVerbatim{--} or \latexVerbatim{\textbackslash\\textendash}. Usage: Range of numbers 3--19.
+    \item Em-dash: ---\\ LaTeX: \latexVerbatim{---} or \latexVerbatim{\textbackslash\\textemdash}. Usage: Create emphasis or indicate a break in a sentence. Example: This algorithm solves your problem---every single time. With this algorithm---developed by our team---we can solve many problems. Note: Use the Em-dash without whitespaces, i.e. Do this---yes. Don't do this --- no.
+
+\end{itemize}
+
+\section{Recommended Reading}
+
+\begin{itemize}
+    \item Style: Toward Clarity and Grace by Joseph M. Williams~\cite{williams1990style}. A great resource to streamline your writing and make text concise.
+    \item The Sense of Style: The Thinking Person's Guide to Writing in the 21st Century by Steven Pinker~\cite{pinker2014sense}. This book is a great overall guideline to writing, it explains how visual guidance is important. 
+\end{itemize}
+
+
+\bibliographystyle{plainnat}
+\bibliography{bib/general} 
+\end{document}

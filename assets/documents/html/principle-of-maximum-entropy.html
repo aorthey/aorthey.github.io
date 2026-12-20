@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>On the Principle of Maximum Entropy</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/principle-of-maximum-entropy.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/principle-of-maximum-entropy.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">On the Principle of Maximum Entropy</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">February 2024</p>
+</header>
+<p>The principle of maximum entropy <span class="citation"
+data-cites="jaynes2003probability">(<a href="#ref-jaynes2003probability" id="cite-jaynes2003probability-1"
+role="doc-biblioref">Jaynes, 2003</a>)</span> is a method to choose a
+probability distribution for a random variable amid partial information.
+The principle states that we should choose a distribution that maximizes
+the amount of uncertainty and gives us the least biased guess given all
+the information we have. In simple terms, we want a distribution that
+does not favor any event over another—unless we have concrete evidence
+to the contrary.</p>
+<p>Let a random variable <span class="math inline">\(X\)</span> be given
+with events <span class="math inline">\(A=\{a_1,\ldots,a_N\}\)</span>
+and corresponding, unknown probabilities <span
+class="math inline">\(P=\{p_1,\ldots,p_N\}\)</span>. The entropy of this
+random variable is defined as <span class="math display" id="eq:entropy">\[H(p_1,\ldots,
+p_N) = - \sum p_i \ln(p_i),\]</span> subject to <span
+class="math inline">\(p_i \geq 0\)</span> and <span
+class="math inline">\(\sum p_i = 1\)</span>, where summation is implied
+over <span class="math inline">\(i=1\)</span> to <span
+class="math inline">\(N\)</span>.</p>
+<p>If you encounter this equation for the first time, you may need some
+time to process it. It helps to ask and answer some elementary
+questions:</p>
+<ul>
+<li><p>How can we optimize Eq. <a href="#eq:entropy"
+data-reference-type="eqref"
+data-reference="eq:entropy">1</a>, especially when other
+information, like the mean, is available? (<span
+class="math inline">\(\Rightarrow\)</span> Sec. <a href="#sec:lagrangian-multiplier" data-reference-type="ref"
+data-reference="sec:lagrangian-multiplier">1</a>)</p></li>
+<li><p>What is a toy example to help us get a better feel for the
+problem? (<span class="math inline">\(\Rightarrow\)</span> Sec. <a href="#sec:toy-example" data-reference-type="ref"
+data-reference="sec:toy-example">2</a>)</p></li>
+<li><p>Why is entropy defined as it is, and how does it reflect our
+ignorance? Couldn’t we just assign <span
+class="math inline">\(\frac{1}{N}\)</span> or something else to every
+event? (<span class="math inline">\(\Rightarrow\)</span> Sec. <a href="#sec:why-defined" data-reference-type="ref"
+data-reference="sec:why-defined">3</a>)</p></li>
+</ul>
+<p>I will try to answer these questions as best I can in the following
+sections. Please feel free to skip to whichever question you find most
+interesting.</p>
+<h2 id="solution-to-the-maximum-entropy-problem">Solution to the Maximum
+Entropy Problem<span id="sec:lagrangian-multiplier"
+label="sec:lagrangian-multiplier"></span></h2>
+<p>To solve Eq. <a href="#eq:entropy" data-reference-type="eqref"
+data-reference="eq:entropy">1</a>, we need to optimize under
+the constraint that <span class="math inline">\(\sum p_i = 1\)</span>.
+One compelling approach is the Lagrange multiplier method <span
+class="citation" data-cites="bertsekas2014constrained">(<a href="#ref-bertsekas2014constrained" id="cite-bertsekas2014constrained-1" role="doc-biblioref">Bertsekas, 2014</a>)</span>, which takes constraints directly into account using
+the Lagrangian function. For our case, we define the Lagrangian as <span class="math display" id="eq:lagrangian">\[L(p_1,\ldots, p_N) = - \sum p_i \ln(p_i) -
+\lambda \left(\sum p_i - 1\right),\]</span> where
+<span class="math inline">\(\lambda\)</span> is the Lagrange multiplier.
+Eq. <a href="#eq:lagrangian" data-reference-type="eqref"
+data-reference="eq:lagrangian">2</a> can be solved by
+taking the derivatives with respect to the probabilities and the
+Lagrange multiplier and setting them to zero, since the derivatives must
+vanish at the maximum point. This gives <span class="math display">\[\begin{aligned}
+\dfrac{dL}{dp_i} = 0, \quad \dfrac{dL}{d\lambda} = 0.
+\end{aligned}\]</span> Suppose we want to add additional information to
+this function, for example, a known mean <span
+class="math inline">\(\mathbb{E}[X]=m\)</span> of the distribution. We
+can do this by adding another term as <span class="math display" id="eq:constrained-lagrangian">\[L(p_1,\ldots, p_N) = - \sum_{i=1}^{N} p_i
+\ln(p_i) - \lambda \left(\sum p_i - 1\right) - \mu \left(\mathbb{E}[X] -
+m\right).\]</span></p>
+<h2 id="example-with-a-loaded-die">Example with a (Loaded) Die<span
+id="sec:toy-example" label="sec:toy-example"></span></h2>
+<p>Let us consider an example where our random variable is a six-sided
+die. First, we consider the case where no other information is
+available. To find the solution to Eq. <a href="#eq:lagrangian"
+data-reference-type="eqref"
+data-reference="eq:lagrangian">2</a>, we first compute the
+derivative with respect to <span class="math inline">\(p_i\)</span> as
+<span class="math display">\[\begin{align}
+\dfrac{dL}{dp_i} &amp;= -(\ln(p_i) + 1) - \lambda\tag{By the product rule}.
+\end{align}\]</span> This derivative must evaluate to zero at the
+maximum point. This gives us <span class="math inline">\(\ln(p_i) =
+-(\lambda + 1)\)</span>, for which the solution is <span
+class="math inline">\(p_i = e^{-(\lambda+1)}\)</span>. Putting this into
+the derivative for <span class="math inline">\(\lambda\)</span>, we
+get</p>
+<p><span class="math display">\[\begin{aligned}
+\dfrac{dL}{d\lambda} = \sum p_i - 1 = N e^{-(\lambda+1)} - 1.
+\end{aligned}\]</span> Setting this to zero, we obtain a solution for
+<span class="math inline">\(p_i\)</span> as <span
+class="math inline">\(e^{-(\lambda+1)} = \frac{1}{N} = p_i\)</span>. We
+stop at this point, since we have found our distribution. Earlier works
+have denoted this result as the principle of indifference <span
+class="citation"
+data-cites="keynes1921treatise jaynes2003probability">(<a href="#ref-keynes1921treatise" id="cite-keynes1921treatise-1" role="doc-biblioref">Keynes, 1921</a>; <a href="#ref-jaynes2003probability" id="cite-jaynes2003probability-2" role="doc-biblioref">Jaynes, 2003</a>)</span>, since no event is favored. The histogram below shows
+the values of this distribution.</p>
+<div class="center">
+<p><img src="principle-of-maximum-entropy-fig1.svg" alt="image" /></p>
+</div>
+<h3 id="an-unexpected-mean">An Unexpected Mean</h3>
+<p>With no constraints, we assign <span class="math inline">\(p_i =
+\frac{1}{N}\)</span> to the probabilities of a die. However, once
+constraints are added, things become more interesting.</p>
+<p>Suppose we know from experiments that our die has an unexpected mean
+value of <span class="math inline">\(\mathbb{E}[X] = \sum i \cdot p_i =
+4\)</span> (note that a fair six-sided die would have a mean value of
+<span class="math inline">\(3.5\)</span>). Let us add this as an
+additional constraint. Our Lagrangian in this case is</p>
+<p><span class="math display" id="eq:constrained-lagrangian2">\[L(p_1,\ldots, p_N) = - \sum_{i=1}^{N}
+p_i \ln(p_i) - \lambda \left(\sum p_i - 1\right) - \mu \left(\sum i
+\cdot p_i - 4\right).\]</span> To find
+our solution, we first evaluate the derivatives as <span class="math display">\[\begin{aligned}
+\dfrac{dL}{dp_i} &amp;= -(\ln(p_i) + 1) - \lambda - i\mu,\\
+\dfrac{dL}{d\lambda} &amp;= \sum p_i - 1,\\
+\dfrac{dL}{d\mu} &amp;= \sum i \cdot p_i - 4.
+\end{aligned}\]</span> We can then evaluate <span
+class="math inline">\(p_i\)</span> as a function of <span
+class="math inline">\(\lambda\)</span> and <span
+class="math inline">\(\mu\)</span> as <span class="math display">\[\begin{aligned}
+p_i = e^{-(1+\lambda+i\mu)} = \dfrac{e^{-i\mu}}{e^{1+\lambda}}.
+\end{aligned}\]</span> Using this, we substitute <span
+class="math inline">\(p_i\)</span> into the two constraints to yield
+<span class="math display" id="eq:mean">\[\begin{aligned}
+\dfrac{1}{e^{1+\lambda}}\left(e^{-\mu} + e^{-2\mu} + e^{-3\mu} +
+e^{-4\mu} + e^{-5\mu} + e^{-6\mu}\right) &amp;= 1,\\
+\dfrac{1}{e^{1+\lambda}}\left(e^{-\mu} + 2e^{-2\mu} + 3e^{-3\mu} +
+4e^{-4\mu} + 5e^{-5\mu} + 6e^{-6\mu}\right) &amp;= 4.
+\end{aligned}\]</span> These are two equations with two unknowns. Let us
+simplify by setting <span class="math inline">\(x = e^{-\mu}\)</span> to
+get <span class="math display">\[\begin{aligned}
+\dfrac{1}{e^{1+\lambda}}\left(x + x^2 + x^3 + x^4 + x^5 + x^6\right)
+&amp;= 1,\\
+\dfrac{1}{e^{1+\lambda}}\left(x + 2x^2 + 3x^3 + 4x^4 + 5x^5 +
+6x^6\right) &amp;= 4.
+\end{aligned}\]</span></p>
+<p>We can equate and rearrange these equations to yield <span class="math display">\[\begin{aligned}
+(x + 2x^2 + 3x^3 + 4x^4 + 5x^5 + 6x^6) - 4(x + x^2 + x^3 + x^4 + x^5 +
+x^6) &amp;= 0.
+\end{aligned}\]</span> After further simplification, this yields <span class="math display">\[\begin{aligned}
+-3x - 2x^2 - x^3 + x^5 + 2x^6 &amp;= 0.
+\end{aligned}\]</span> Since <span class="math inline">\(x &gt;
+0\)</span>, numerical evaluation yields one real root at <span
+class="math inline">\(x \simeq 1.19\)</span><a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.
+This directly yields <span class="math inline">\(\mu = -\ln(1.19) \simeq
+-0.174625\)</span>. Substituting into Eq. <a href="#eq:mean"
+data-reference-type="eqref" data-reference="eq:mean">10</a>, we
+get <span class="math display">\[\begin{aligned}
+\lambda = \ln(x + x^2 + x^3 + x^4 + x^5 + x^6) - 1,
+\end{aligned}\]</span> which gives <span class="math inline">\(\lambda
+\simeq 1.44701\)</span>. This yields the desired values <span
+class="math inline">\(p_i\)</span>, which we can plot to obtain the
+following distribution:</p>
+<div class="center">
+<p><img src="principle-of-maximum-entropy-fig2.svg" alt="image" /></p>
+</div>
+<p>We see that this distribution is skewed toward higher values, which
+reflects the higher mean value. Note that we obtained this distribution
+solely from the given mean value together with the principle of maximum
+entropy.</p>
+<h2 id="why-is-entropy-defined-as-it-is">Why is Entropy Defined as It
+Is?<span id="sec:why-defined" label="sec:why-defined"></span></h2>
+<p>If you encounter Eq. <a href="#eq:entropy"
+data-reference-type="eqref" data-reference="eq:entropy">1</a>
+for the first time, it might look strange, and you might wonder why
+entropy is not defined differently. To be fair, there are many
+possibilities. For example, we could minimize the distance between
+probabilities as <span class="math inline">\(\|p_i - p_j\|\)</span> or
+maximize the squared values <span class="math inline">\(p_i^2\)</span>,
+or do something else. Why do we insist on the structure of Eq. <a href="#eq:entropy" data-reference-type="eqref"
+data-reference="eq:entropy">1</a>, and where does it come
+from?</p>
+<p>It turns out that Eq. <a href="#eq:entropy"
+data-reference-type="eqref" data-reference="eq:entropy">1</a>
+is forced upon us once we clearly define the conditions we want our
+function to have. Let us assume that we want to find a function <span
+class="math inline">\(H(p_1,\ldots,p_N)\)</span> that is maximal for a
+distribution that is maximally non-committal and favors no event over
+another <span class="citation" data-cites="jaynes2003probability">(<a href="#ref-jaynes2003probability" id="cite-jaynes2003probability-3" role="doc-biblioref">Jaynes, 2003</a>)</span>. What mathematical properties should such a function
+possess?</p>
+<ul>
+<li><p><strong>Additivity Property</strong>. If two events <span
+class="math inline">\(p\)</span> and <span
+class="math inline">\(q\)</span> are independent, then <span
+class="math inline">\(H\)</span> should be an additive function of them,
+i.e., <span class="math inline">\(H(p,q) = H(p) +
+H(q)\)</span>.</p></li>
+<li><p><strong>Continuity Property</strong>. <span
+class="math inline">\(H\)</span> should be a continuous function of
+probabilities <span class="math inline">\(p_i\)</span>, since small
+changes in <span class="math inline">\(p_i\)</span> should correspond to
+small changes in <span class="math inline">\(H\)</span>; otherwise, we
+could get large jumps in <span
+class="math inline">\(H\)</span>.</p></li>
+<li><p><strong>Maximum on Uniformity</strong>. Entropy should reach its
+maximum when all probabilities are equally likely.</p></li>
+<li><p><strong>Symmetry Property</strong>. If the probabilities are
+permuted in any way, the result should remain the same; i.e., if we
+relabel but retain the same values, we should expect the same
+output.</p></li>
+</ul>
+<p>These are relatively mild, sensible properties on which we can all
+agree. However, Eq. <a href="#eq:entropy" data-reference-type="eqref"
+data-reference="eq:entropy">1</a> then appears as a logical
+consequence <span class="citation"
+data-cites="jaynes2003probability">(<a href="#ref-jaynes2003probability" id="cite-jaynes2003probability-4"
+role="doc-biblioref">Jaynes, 2003</a>)</span>.</p>
+<h3 id="derivation-of-the-entropy">Derivation of the Entropy</h3>
+<p>We are thus searching for a function <span
+class="math inline">\(H(p_1,\ldots,p_N)\)</span> that fulfills the
+above-mentioned properties. First, let us clarify what <span
+class="math inline">\(H\)</span> should represent. Given a set of
+events, <span class="math inline">\(H\)</span> should measure the
+uncertainty of the events. Consider the six-sided die. If all outcomes
+are equally likely, <span class="math inline">\(H\)</span> should attain
+its maximum. If the die always shows <span
+class="math inline">\(6\)</span> on every throw, the uncertainty is
+zero. However, every event has its own uncertainty. To bring them
+together, the only reasonable way to formulate <span
+class="math inline">\(H\)</span> is as an average uncertainty over all
+events, where each event contributes uncertainty based on the
+probability of the event occurring. Since <span
+class="math inline">\(H\)</span> is supposed to be continuous and
+additive, we arrive at the form <span class="math display">\[H(p_1,\ldots,p_N) = \sum_{i=1}^{N} p_i
+h(p_i),\]</span> where <span class="math inline">\(h\)</span> is a
+continuous function of <span class="math inline">\(p_i\)</span>,
+representing the uncertainty of a specific event. Let us investigate the
+structure of this <span class="math inline">\(h\)</span> function.</p>
+<p>For that, assume we have two independent events with probabilities
+<span class="math inline">\(p\)</span> and <span
+class="math inline">\(q\)</span>. When we compute the uncertainty <span
+class="math inline">\(h(pq)\)</span>, it should be additive, i.e., <span
+class="math inline">\(h(pq) = h(p) + h(q)\)</span>, since the events are
+independent. What form could <span class="math inline">\(h\)</span> have
+to fulfill this?</p>
+<p>To see this, let us substitute <span class="math inline">\(p =
+e^x\)</span> and <span class="math inline">\(q = e^y\)</span> to yield
+<span class="math inline">\(h(e^{x+y}) = h(e^x) + h(e^y)\)</span>.
+Define a new function <span class="math inline">\(f(x) =
+h(e^x)\)</span>, which gives <span class="math display">\[f(x+y) = f(x)
++ f(y).\]</span></p>
+<p>This is Cauchy’s functional equation <span class="citation"
+data-cites="jurkat1965cauchy">(<a href="#ref-jurkat1965cauchy" id="cite-jurkat1965cauchy-1"
+role="doc-biblioref">Jurkat, 1965</a>)</span>, which has a unique
+solution <span class="math inline">\(f(x) = kx\)</span> with <span
+class="math inline">\(k\)</span> being a constant (for <span
+class="math inline">\(f\)</span> continuous). Thus, we have <span
+class="math inline">\(h(p) = h(e^x) = f(x) = kx\)</span>. Since <span
+class="math inline">\(h(e^x) = kx\)</span>, <span
+class="math inline">\(h\)</span> must be the inverse of the exponential
+function, which is the logarithm. Thus, we arrive at <span
+class="math inline">\(h(p) = k \ln(p)\)</span>.</p>
+<p>Note that both <span class="math inline">\(h(p) = k \ln(p)\)</span>
+and <span class="math inline">\(h(p) = - k \ln(p)\)</span> are valid
+solutions. To resolve this, consider the Maximum on Uniformity property.
+If we use the positive term, we would reach a minimum of the function
+when all probabilities are equivalent. The negative term gives the
+maximum, as desired. Thus, <span class="math inline">\(h(p) = - k
+\ln(p)\)</span> fulfills this property. Any logarithm will suffice, so
+we choose the natural logarithm and set <span
+class="math inline">\(k=1\)</span>. We then arrive at the full equation
+for the entropy as <span class="math display">\[H(p_1,\ldots,p_N) = -
+\sum_{i=1}^{N} p_i \ln(p_i).\]</span></p>
+<p>Consider the six-sided die again. If all events are equally likely,
+we get <span class="math inline">\(H = - \sum_{i=1}^{N} \frac{1}{6}
+\ln(\frac{1}{6}) \simeq 1.79\)</span>. However, if one event is certain
+(e.g., we always throw a six, i.e., <span
+class="math inline">\(p_6=1\)</span>), we get <span
+class="math inline">\(H = - 1 \cdot \ln(1) = 0\)</span>, as desired.</p>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-bertsekas2014constrained" class="csl-entry"
+role="listitem">
+Bertsekas, Dimitri P. 2014. <em>Constrained Optimization and Lagrange
+Multiplier Methods</em>. Academic press. <span class="citation-backs"><a href="#cite-bertsekas2014constrained-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-Durand1960" class="csl-entry" role="listitem">
+Durand, E. 1960. <span>“Equations Du Type <span class="nocase">F(x) =
+0</span>: Racines d’un Polynome.”</span> In <em>Solutions Numériques Des
+Equations Algébriques</em>, edited by Masson et al. Vol. 1. <span class="citation-backs"><a href="#cite-Durand1960-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-jaynes2003probability" class="csl-entry" role="listitem">
+Jaynes, Edwin T. 2003. <em>Probability Theory: The Logic of
+Science</em>. Cambridge university press. <span class="citation-backs"><a href="#cite-jaynes2003probability-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-jaynes2003probability-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a> <a href="#cite-jaynes2003probability-3" class="citation-back" role="doc-backlink" title="Back to citation">↩︎3</a> <a href="#cite-jaynes2003probability-4" class="citation-back" role="doc-backlink" title="Back to citation">↩︎4</a></span>
+</div>
+<div id="ref-jurkat1965cauchy" class="csl-entry" role="listitem">
+Jurkat, Wolfgang B. 1965. <span>“On Cauchy’s Functional
+Equation.”</span> <em>Proceedings of the American Mathematical
+Society</em> 16 (4): 683–86. <span class="citation-backs"><a href="#cite-jurkat1965cauchy-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-Kerner1966" class="csl-entry" role="listitem">
+Kerner, Immo O. 1966. <span>“Ein Gesamtschrittverfahren Zur Berechnung
+Der Nullstellen von Polynomen.”</span> <em>Numerische Mathematik</em> 8
+(3): 290–94. <a
+href="https://doi.org/10.1007/BF02162564">https://doi.org/10.1007/BF02162564</a>. <span class="citation-backs"><a href="#cite-Kerner1966-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-keynes1921treatise" class="csl-entry" role="listitem">
+Keynes, John Maynard. 1921. <em>A Treatise on Probability</em>. London:
+Macmillan; Co. <span class="citation-backs"><a href="#cite-keynes1921treatise-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+</div>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Finding roots of a polynomial is a subject in itself,
+and many algorithms exist to find all roots, such as the Durand-Kerner
+method <span class="citation" data-cites="Durand1960 Kerner1966">(<a href="#ref-Durand1960" id="cite-Durand1960-1" role="doc-biblioref">Durand, 1960</a>; <a href="#ref-Kerner1966" id="cite-Kerner1966-1" role="doc-biblioref">Kerner, 1966</a>)</span>. To
+obtain this result, we queried Wolfram Alpha <a
+href="https://www.wolframalpha.com/"
+class="uri">https://www.wolframalpha.com/</a>.<a href="#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</body>
+</html>

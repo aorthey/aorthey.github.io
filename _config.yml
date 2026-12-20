@@ -57,6 +57,9 @@ include:
   - assets/generate/
   - assets/podcast/
 
+exclude:
+  - assets/documents/tex/
+
 header_pages:
   - index.md
   - src/publications.md

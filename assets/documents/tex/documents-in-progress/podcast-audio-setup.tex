@@ -1,0 +1,164 @@
+\documentclass{article}
+\usepackage{url}
+\usepackage{filecontents}
+
+\begin{filecontents}{bibtex.bib}
+@book{author_book,
+title = {Book's title},
+author = {Author, Some},
+location = {The City},
+publisher = {Publisher},
+year = {2005},
+}
+\end{filecontents}
+
+
+\title{Introduction to Audio Engineering for Podcasting}
+\author{Andreas Orthey}
+
+\begin{document}
+\maketitle
+
+A podcast is an audio-first medium, which is why having good, high-quality audio is a must. 
+This document explains what I have learned about basic audio engineering for
+podcasting, what the most important concepts are, and what kind of equipment is
+needed. Everything in this document is based upon the following goals which I
+wanted to achieve:
+
+\begin{itemize}
+    \item \textbf{Free and Accessible} I want to be independent of subscriptions, online services, and expensive tools. Instead, I want to rely on open-source software for post-processing and on hardware which is robust, easy to handle, and which allows me to record high-quality audio without being an audio engineer myself or hiring one.
+    \item \textbf{Location Independent} I will not record in a well-isolated studio, but might record in different locations, which is why I need hardware which still sounds good even without a professional studio.
+    \item \textbf{Basic Voice Engineering} I want to have a basic understanding of audio post-processing for voices, such that I can optimize audio files myself and can fix basic failures. This should be software independent, so that I can easily switch between different programs without problems.
+\end{itemize}
+
+With those three goals in mind, let us look at the two aspects of audio
+engineering. First, how to record the audio and what we need to know to get a
+good audio file. Second, how we can post-process this audio file to make it a
+professional sounding podcast recording. Both aspects are eventually important
+to generate a good audio file.
+
+\section{Audio Recording}
+
+Our first task is to generate an audio file from us and the podcast guests
+talking. This is the recording stage. The better we can capture the voices
+without disturbances, the better the audio quality will be, and the better our
+final audio file will be. While there are many factors influencing the quality,
+the most important one is the microphone
+
+\subsection{Room Choice}
+
+Picking a good spot for a podcast is one of the most important aspects to
+get to a good audio recording. The best possible
+scenario is a well isolated studio, with thick carpets (to reduce echo), wall
+isolation, and minimal external noises. There are no nearby trains, cars,
+airplanes, or other people to interfere with the audio. 
+
+While this is important, it is often difficult to find a studio or get guests to
+that location without having to do a lot of planning or spending money. However,
+it is worth to keep in mind that the audio quality will be better if we can
+record in better conditions.
+
+\subsection{Microphone Choice}
+
+The next important aspect of recording is the microphone. While you can get away
+with a cheap microphone if you are inside a professional
+studio, the audio quality will become
+seriously inferior if you use a cheap microphone outside of a studio. 
+Note that the microphones are the only item which I believe you cannot buy cheap, and where you need to invest some serious money. 
+Hopefully, this equipment can be used for a long time and sold later on.
+With that being said, I want to quickly give an overview about the most
+important aspects we need to consider to choose a good microphone.
+
+\subsubsection{Connection: USB versus XLR}
+
+Our first choice in choosing a microphone is to decide by what means the electrical signal
+is transported from the microphone to your designated audio recorder. There are currently two main choices: USB or XLR. 
+
+To compare USB and XLR, we need to understand first what parameters are important for a good recording.
+While there are many parameters, I found the following three to be the most important one. The first parameter is the \textit{noise floor}, which is the
+amount of background hiss. It is measured in the Equivalent Input Noise (EIN), a
+measure of how loud the background noise is in decibel. A good noise floor is
+-125dB to -130dB, whereby -120 dB and above are already perceptible and create a
+low-volume hiss. The second parameter is \textit{dynamic range}. It provides the range
+between loudest and quietest part which are still covered by the microphone.
+Good ranges are 110dB to 120dB or higher. The third parameter is
+\textit{distortion}. No microphone will be perfect, because imperfections of the membrane, wire, and electronics. To measure this, manufacturers of microphones send a perfect note (basically a sine wave) at 1kHz
+in a noise isolated lab and measure the distortions of the outgoing wave. This is often done using the Total Harmonic Distortion (THD) measure, which estimates the difference between the perfect wave and the outgoing wave.
+For podcasts, values smaller than $0.1$\% are considered to be inaudible.
+
+\begin{itemize}
+    \item Noise floor (Goal: EIN -125dB or lower)
+    \item Dynamic range (Goal: 110dB to 120dB or higher)
+    \item Distortion (Goal: below $0.1$\%)
+\end{itemize}
+
+On top of that, USB microphones often have a much higher latency, and it can
+take 20--100ms of round-trip time from when you talk to when your hear the audio
+in the headphone. XLR microphones are significantly faster, with good
+interfaces reaching 1--3ms. However, human perception can only start noticing
+latencies starting from 15--20ms, so newer and better USB microphones might be able to close the gap further. 
+
+\subsubsection{Dynamic versus condenser}
+
+\subsubsection{Stability of Microphone}
+
+\subsubsection{Transport}
+
+\subsection{Mic-To-Mouth Distance and Angle}
+Fix the microphone angle (Polar Pattern)
+
+\subsection{Recording Levels}
+
+\subsection{Voice Control}
+
+Despite the equipment, it becomes also important to control the voice in pre-recording. Here are two pieces of advice for that: 
+\begin{itemize}
+    \item Keep guest and yourself well hydrated. Water stimulates the production
+      of saliva, which keeps your mouth and the muscles in your vocal tract well
+      lubricated. Water should not be too cold, since cold water can create a
+      thermal shock to your vocal muscles, which in turn leads them to tighten up and interfere with your voice. It is therefore best to use water at room temperature or even warm water.
+    \item Avoid plosives using a pop filter and microphone angle. Plosives are the pop sounds which
+      are created by completely blocking the air in your mouth and then letting it explode all
+      at once. Examples are words like "pop", "top", or "go". This can create a
+      large air rush which creates a boom like sound in the audio file. This can
+      be avoided by either having a pop filter or by putting the microphone a
+      bit at an angle, so that the air just passes by the microphone, while the
+      voice is still recorded correctly.
+\end{itemize}
+
+
+%While I tested
+%multiple microphones, I found good results using the Rode Podmic with a PSA1+
+%boom arm
+%and a RodeCaster duo audio interface. 
+
+\appendix
+
+\section{Reading Material}
+
+\begin{itemize}
+    \item \url{https://www.reddit.com/r/audioengineering/wiki/fundamentals/}
+\end{itemize}
+
+
+\section{How a Microphone works\label{appendix:microphone}}
+
+To understand the audio processing, we should have a rough understanding
+of how microphones work. When we speak, we actuate the muscles of our vocal cord, which then in turn push the air in front of us. This starts a sound wave, which is transmitted by the molecules in the air, and which is eventually reaching the microphone. The microphone has a thin membrane
+(diaphragm) which vibrates once the sound wave hits it. At the back of the 
+membrane there is wire attached, which is coiled around a magnet. Once the
+diaphragm moves, the wire moves. However, if a wire moves in a magnetic field,
+the magnetic field produces a current inside the wire which is proportional to
+the rate of change of the wire itself (Faraday's Law). Basically, this means
+that the amount of electricity produced depends on how quickly the wire wiggles
+back and forth. That way the microphone converts sound into an electrical
+signal. 
+
+\section{Loudness Measure\label{appendix:decibel}}
+
+\subsection{Decibels (dB)}
+
+\subsection{Decibels relative to full scale (dBFS)}
+
+In digital systems, there is an upper limit which can still be encoded. It is often advantageous to measure loudness relative to this upper limit. This measure is called decibels relative to full scale (dBFS). The scale assigns 0 dBFS to the upper limit, and then reports loudness on a negative log-scale. As a rule of thumb, for voice recording, representative values are –3 dBFS (very loud speech, almost screaming), –12 dBFS (normal speech), –25 dBFS (quiet), and –50 dBFS (background noise). 
+\end{document}

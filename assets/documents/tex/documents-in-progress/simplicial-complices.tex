@@ -1,0 +1,219 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+
+\usepackage[noend]{algpseudocode}
+\usepackage{listings}
+\usepackage{xspace}
+
+\input{util/metadata}
+
+\title{Incremental Construction of Simplicial Complices} 
+\author{Andreas Orthey}
+\date{November 2018}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{Approximating data points with a volumetric representation}
+
+\begin{document}
+
+\maketitle
+
+\def\cech{\v{C}ech\xspace}
+\def\vr{Vietoris-Rips\xspace}
+
+Let $X$ be a metric space with metric $d$. Let $S \subset X$ be an unknown subspace of $X$ which we like to estimate by constructing a volumetric representation based upon the concept of a simplicial complex. We are given two sets of samples, $V = \{v_1,\ldots,v_{|V|}\}$ (positive samples) and $W = \{w_1,\ldots,w_{|W|}\}$ (negative samples) such that $v_i \in S$ and $w_j \in X \setminus S$. Our goal is to construct a triangulation of $S$ as a simplicial complex~\cite{hatcher_2002} approximating the true shape of $S$ as closely as possible.
+
+\section{Alpha Shapes and Simplicial Complices}
+
+%The volume occupied by the positive samples can be described using an alpha shape. The volume occupied by positive samples given a set of negative samples can be captured by an alpha-beta shape.
+
+To estimate the shape of $S$, one can construct a volumetric representation of $V$ using a set of overlapping balls. A ball around $x_0 \in X$ is defined as
+\begin{equation}
+B_{\alpha}(x_0) = \{x\in X |\ d(x,x_0) \leq \alpha\}.
+\end{equation}
+%
+Given a $\alpha > 0$, the alpha-shape of $V$ is defined as the union of $\alpha$-balls around $V$ as
+\begin{equation}
+U^{\alpha} = \bigcup_{v \in V} B_{\alpha}(v)
+\end{equation}
+
+\noindent Given the negative samples $W$, one can define a generalization of the $\alpha$-shape as
+
+\begin{equation}
+U = \bigcup_{v \in V} B_{\alpha_v}(v)
+\end{equation}
+\noindent whereby $\alpha_v =\max\limits_{\alpha > 0} \{d(w,v) > \alpha\text{ for any }w\in W\}$.
+
+\subsection{Simplicial Complex}
+
+Given a set of balls covering $S$, one can construct a simplicial complex, a higher-dimensional triangulation capturing the topological structure of $S$. We first define a simplicial complex, then define the covering of $S$ and then discuss the two main methods of constructing the simplicial complex, the \cech and the \vr Complex.
+
+A simplicial complex $K$ \cite{hatcher_2002} of a point set $V$ is the set of subsets of $V$ closed under taking subsets. If $\sigma \in K$ and $\tau \subset \sigma$, then $\tau \in K$. An element of $K$ is called a simplex, and its dimension is defined as $\dim(\sigma) = |\sigma| - 1$, whereby $|\sigma|$ is the cardinality of $\sigma$. 
+The dimension of $K$ is the dimension of the element with maximal cardinality in $K$. Let $\sigma \in K$ be a simplex. Any $\tau \subset \sigma$ is called a face of $\sigma$, and any $\tau \supset \sigma$ is called a coface of $\sigma$. If $|\tau|=|\sigma|-1$, then $\tau$ is called a facet of $\sigma$. Special cases of simplexes are the vertex ($k=0$), the edge ($k=1$), the triangle ($k=2$) and the tetrahedron ($k=3$). The set of all simplexes in $K$ of dimension less or equal $k$ is called the $k$-skeleton of $K$. The $1$-skeleton of $K$ is also called the graph of $K$.
+
+\section{Nerve of a Covering}
+
+Let $U = \{U_1,\cdots,U_M\}$ be collection of closed sets on $X$. We say that $U$ covers $S$ if $S \subset \bigcup_{U_i \in U} U_i$. Given a cover, one can construct the nerve of the cover \cite{cavanna_2015} capturing the connectivity of the sets. This can be done in two different ways. First we can define it as the \cech nerve (NVR) as
+%
+\begin{equation}
+\text{NRV}_{\text{\cech}}(U) = \left\{ I \subset [M] \Bigg| \bigcap_{i\in I} U_i \neq \emptyset\right\}.
+\end{equation}
+%
+Second, we can define it as the \vr nerve as
+%
+\begin{equation}
+\text{NRV}_{\text{\vr}}(U) = \left\{ I \subset [M] \Bigg| U_i \cap U_j \neq \emptyset \text{ for any } i,j \in I\right\}.
+\end{equation}
+%
+While the \cech nerve is more precise it is also computationally more demanding, while the \vr nerve is computationally easier to deal with and can be uniquely constructed from the $1$-skeleton of $U$.
+
+\section{Hasse Diagram of Simplicial Complex}
+
+A convenient way to visualize a simplicial complex is by using a Hasse diagram. A Hasse diagram is a directed acyclic graph representing a partially ordered set, whereby each node is a simplex and an edge from $\sigma \in K$ to $\tau \in K$ exists if $\sigma$ is a facet of $\tau$. An example is shown in Fig.
+
+We are given a dense sampling sequence $X_
+\alpha = \{x_\alpha \in X\}$, and our goal is to update the simplicial complex for each new sampled point $x \in X_\alpha$. To each point $x$ we associate the ball of radius $\alpha[x]$, which is the minimum of the distance to all negative points and $\epsilon$, the maximum size of each ball. 
+
+
+Note: For convenience we define $d(x,\emptyset) = \infty$.
+
+\lstset{language=C}
+\alglanguage{pseudocode}
+\def\xa{x}
+\def\w{w}
+\def\va{v_1}
+\def\vb{v_2}
+\def\wn{w_{n}}
+\def\wj{w_{j}}
+\def\vn{v_{n}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{algorithm}
+  \caption{AddVertex($\xa \in X, K, V, W, \alpha, \epsilon$)}
+  \begin{algorithmic}[1]
+    \If{$\xa \in S$}        
+    	\State $\Call{AddVertex}{\xa, W, \epsilon}$
+    	\State $\Call{UpdateSphereRadii}{\xa, W, \epsilon}$
+
+        \State $\Call{AddSimplexes}{K, \xa, V}$  
+        \State $V \leftarrow V \cup \xa$
+    \Else
+    	\State $\Call{AddVertex}{\xa, V, \epsilon}$
+        \State $\Call{RemoveSimplexes}{K, \xa, V}$       
+        \State $W \leftarrow W \cup \xa$
+    \EndIf
+\end{algorithmic}
+
+\label{alg:cover}
+\end{algorithm}
+
+\begin{algorithm}
+  \caption{AddVertex($\xa, N, \epsilon$)}
+  \begin{algorithmic}[1]
+  %add vertex to V
+  \State $K \leftarrow K \cup \{\xa\}$
+  \State $\w \leftarrow \Call{Nearest}{\xa, N}$
+  \State $\alpha[\xa] \leftarrow \min{(\Call{Distance}{\w, \xa},\epsilon)}$
+  %update sphere radii of all negative samples
+\end{algorithmic}
+\label{alg:updatevertexset}
+\end{algorithm}
+
+\begin{algorithm}
+  \caption{UpdateSphereRadii($\xa, W$)}
+  \begin{algorithmic}[1]
+  %update sphere radii of all negative samples
+  \State $N \leftarrow \Call{Nearest}{\xa, W, \epsilon}$
+  \For{$\wn \in N$}
+      \State $d \leftarrow \Call{Distance}{\xa, \wn}$
+      \If{$\alpha[\wn] < d$}
+          \State $\alpha[\wn] \leftarrow d$
+      \EndIf 
+  \EndFor
+\end{algorithmic}
+\label{alg:updatevertexset}
+\end{algorithm}
+
+
+\begin{algorithm}
+  \caption{AddSimplexes($\xa, \alpha, \epsilon$)}
+  
+  \begin{algorithmic}[1]
+  
+  %update all sphere radii of negative samples
+  \State $N \leftarrow \Call{Nearest}{\xa, W, \epsilon}$
+  \For{$\wn \in N$}
+      \State $d \leftarrow \Call{Distance}{\xa, \wn}$
+      \If{$\alpha[\wn] < d$}
+          \State $\alpha[\wn] \leftarrow d$
+          \State $M \leftarrow \Call{Nearest}{\wn, W, \epsilon}$
+        \For{$\wj \in M$}
+        	\State $d_{nj} \leftarrow \Call{Distance}{(\wn,\wj)}$
+      		\If{$(\alpha[\wn]+\alpha[\wj]) < d_{nj}$}
+          		\State $\Call{RemoveSimplex}{\{\wn,\wj\}}$
+        	\EndIf 
+        \EndFor
+      \EndIf 
+
+   \EndFor
+   \State $V \leftarrow V \cup \xa$
+		\For{$\vn \in N$}
+            	\State $K \leftarrow K \cup \{\xa,\vn\}$
+        \EndFor
+\end{algorithmic}
+\label{alg:updatevertexset}
+\end{algorithm}
+
+\begin{algorithm}
+  \caption{RemoveSimplex($\sigma$)}
+  \begin{algorithmic}[1]
+        \For{$\tau \in \Call{Cofacets}{\sigma}$}
+        	\State \Call{RemoveSimplex}{$\tau$}
+        \EndFor
+        \State $K \leftarrow K \setminus \tau$
+\end{algorithmic}
+\label{alg:updatevertexset}
+\end{algorithm}
+
+
+
+\begin{figure*}
+    \centering
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{figures/simplicial_complex_40.png}
+        \caption{After 40 Iterations}
+        \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{figures/simplicial_complex_60.png}
+        \caption{After 60 Iterations}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=1\linewidth]{figures/simplicial_complex_80.png}
+        \caption{After 80 Iterations}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.24\textwidth}
+        \includegraphics[width=1\linewidth]{figures/simplicial_complex_160.png}
+        \caption{After 160 Iterations}
+    \end{subfigure}
+    \caption{Iterative construction of Vietoris-Rips complex.}
+    \label{fig:vietoris-rips}
+\end{figure*}
+
+
+\bibliographystyle{plainnat}
+\bibliography{bib/general}
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xspace}
+\usepackage{subcaption}
+\usepackage{graphicx}
+
+\input{util/metadata}
+
+\title{Dispersion to Measure Sample Efficiency}
+\author{Andreas Orthey}
+\date{November 2024}
+
+%%TODO: Add 3 dispersion sampling sequences and compare them.
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{}
+
+\begin{document}
+
+\maketitle
+
+One of the fundamental operations underlying sampling-based motion planning is sampling. Sampling is based upon a dedicated sampling sequence which decides which configurations are checked in which order. 
+It is therefore not surprising that efficient sampling has been scrutinized extensively~\cite{Amato1998ObstacleBasedSampling,Hsu2003BridgeTest, Boor1999GaussianSampling,Wilmarth1999MedialAxisSampling, Burns2005UtilitySampling,Kurniawati2004WorkspaceImportanceSampling,lavalle2006planning}. A basic requirement for good sampling sequences is that they cover the space uniformly while avoiding leaving large holes. 
+
+One way to measure if a sampling sequence is efficiently covering a space is \emph{dispersion}~\cite{Niederreiter1992,lavalle2006planning}. Dispersion is the idea that a good sampling sequence will leave no large open holes, but they will cover the space in such a way that holes are minimized. How can we measure this? One way is to look for the point of inaccessibility, which is the point in a space which is farthest away from any point in the sampling sequence. 
+This is analogue to the Oceanic pole of inaccessibility~\cite{Garcia2007PolesOfInaccessibility}, which designates the point (called point Nemo~\cite{lukatela2022pointnemo}), which is farthest away from any landmass. Dispersion uses the same idea, but for sampling sequences. Fig.~\ref{fig:dispersion_comparison} shows a comparison of this measure on three different sampling sequences after $N=36$ samples on a unit square $[0, 1]^2$. Using a random sampling sequence gives us---in this case---a dispersion of $0.2$, while a halton sequence gives us $0.15$ and the uniform grid $0.12$. Note that the random sampling sequence produces different values for each run.
+
+Let us define dispersion. Let $X$ be a configuration space with metric $d$, and let $P = \{p_1,\ldots,p_N\}$ be a point set on $X$. We define the dispersion $\delta(P)$ of $P$ on $X$ as~\cite{Niederreiter1992,lavalle2006planning}
+%
+\begin{equation}
+    \displaystyle \delta(P) = \sup_{x \in X} \big\{ \min_{p \in P} \big\{ d(x,p) \big\}\big\}.\label{eq:dispersion}
+\end{equation}
+%
+whereby $d$ is a distance metric between two points in $X$. The outcome of Eq.~\ref{eq:dispersion} is the radius of the largest metric ball---around the pole of inaccessibility---that does not include any points in $P$. 
+One can think of it as the size of the largest hole left by the sampling sequence.
+
+\begin{figure*}[t!]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/dispersion_random.png}
+    \caption{Dispersion of Random Sampling with Radius $0.2$}
+    \label{fig:random}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/dispersion_halton.png}
+    \caption{Dispersion of Halton Sampling with Radius $0.15$}
+    \label{fig:halton}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/dispersion_uniformgrid.png}
+    \caption{Dispersion of Uniform Grid with Radius $0.12$}
+    \label{fig:uniform}
+\end{subfigure}
+\caption{Comparison of different dispersion patterns after $N=36$ samples on the unit square $[0, 1]^2$.}
+\label{fig:dispersion_comparison}
+\end{figure*}
+
+\section{Minimal Dispersion Sampling Sequences}
+
+It turns out that standard random sampling sequences often create clusters of points. This in turn leads to those sampling sequences having a higher dispersion. It is therefore advantageous to think about alternative sampling sequences which can lower dispersion, thereby leading to a better covering of the space.
+
+\bibliographystyle{unsrtnat}
+\bibliography{bib/general}
+\end{document}

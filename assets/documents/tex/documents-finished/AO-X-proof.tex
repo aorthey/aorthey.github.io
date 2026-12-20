@@ -1,0 +1,129 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage{natbib}
+\input{util/metadata}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{assumption}{Assumption}
+
+\DeclareMathOperator{\E}{\mathbb{E}}
+
+\newcommand{\cost}{C}
+\newcommand{\costbar}{\bar{\cost}}
+\newcommand{\coststar}{\cost^{\star}}
+
+\newenvironment{infobox}[1][]
+{%%
+    \begin{framed}
+        \noindent\textbf{#1.}
+}%%
+{%% 
+    \end{framed}
+}%%
+
+\newcommand{\limn}{\ensuremath{\lim\limits_{n \rightarrow \infty}}}
+
+\author{Andreas Orthey}
+\date{June 2022}
+\title{Asymptotic Optimality of AO-x}
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{A proof that the kinodynamic motion planner AO-x is asymptotically optimal}
+
+\begin{document}
+\maketitle
+
+Asymptotically optimal x (AO-x)~\cite{hauser2016asymptotically} is a meta kinodynamic motion planner~\cite{lavalle2006planning}, which can take as input any feasible kinodynamic motion planner, and convert it into an asymptotically optimal planner. Common choices for $x$ are the rapidly-exploring random tree (RRT)~\cite{kuffner2000rrt} planner or the expansive space-trees (EST)~\cite{hsu1997path} planner. In this document, I will summarize the proof of asymptotic optimality for AO-x, which is fully detailed in~\cite{hauser2016asymptotically}.
+
+Let us first declare some variables. Let $X$ be a feasible kinodynamic motion planning algorithm. Note that $X$ needs to be a probabilistically complete kinodynamic planner (but not necessarily asymptotically optimal). %Additionally, let $Q$ be a state space, $U$ be a control space, $q_I$ be a start state, $Q_G$ a goal region, and $q' = f(q,u)$ be the dynamics of the system.
+
+To prove that AO-x with algorithm $X$ is asymptotically optimal, let us first write down two assumptions:
+
+\begin{assumption}
+Algorithm $X$ will terminate in finite time.
+\end{assumption}
+
+\begin{assumption}\label{assumption:suboptimality}
+
+Algorithm $X$ reduces cost by a non-negligible amount. This means: Let $\costbar$ be the cost limit, and $\coststar$ the optimal cost. Then the expected suboptimality is shrunk toward $\coststar$ by a non-negligible amount each iteration. If $\cost(\pi)$ is the current path cost, then 
+\begin{equation}
+    \E[\cost(\pi)\mid \costbar - \coststar] \leq (1-w)(\costbar-\coststar),
+\end{equation}
+whereby $w > 0$ is a constant positive value. 
+\end{assumption}
+
+By assuming Assumption $1$ and $2$, we can state and prove the following theorem.
+
+\begin{theorem}
+AO-x is asymptotically optimal.
+\end{theorem}
+
+\begin{proof}
+Let $S_0,\ldots,S_n$ be non-negative random variables denoting $\cost(\pi_i)-\coststar$, i.e. the cost difference between the cost of the returned path in iteration $i$ and the optimal path cost $\coststar$. 
+
+Our goal is to prove that the sequence converges almost surely, i.e.
+\begin{equation}
+P(\limn S_n = 0) = 1 \label{eq:converge_as}.  
+\end{equation}
+This means, that the sequence $S_0, \ldots, S_n$ will converge to $0$ when $n$ goes to infinity with probability $1$. The proof itself consists of $4$ steps.
+
+\noindent\textbf{Step 1: Transformation to convergence in probability} 
+
+Let us first make a transformation of Eq.~\eqref{eq:converge_as}. Since $S_n$ is always non-negative, it is sufficient to show that $S_n$ converges in probability (see info box below) as $S_n \rightarrow 0$, to prove the original result which results in
+\begin{equation}
+   \limn P(S_n > \epsilon) = 0.\label{eq:aox:convergence_in_prob}
+\end{equation}
+
+While this is a weaker statement (in probability) compared to Eq.~\eqref{eq:converge_as} (almost surely), we can, however, rely on the fact that if a nonnegative sequence (like $S_n$) converges to 0 in probability, then there exists a subsequence that actually converges to 0 with probability 1~\cite{tkocz2019probnotes}. From here, we are left to prove that the sequence converges in probability.
+
+\begin{infobox}[Convergence in Probability]
+Let $X_1,X_2,\ldots$ be a sequence of random variables. We say this sequence \emph{converges in probability} to a random variable $X$, written as $X_n \overset{p}{\rightarrow} X$, if, for all $\epsilon > 0$
+\begin{equation*}
+    \limn P(|X_n - X| > \epsilon) = 0.
+\end{equation*}
+\end{infobox}
+
+\noindent\textbf{Step 2: Applying Markov inequality}
+
+The Markov inequality states that $P(S_n \geq \epsilon) \leq \frac{\E[S_n]}{\epsilon}$. If we could prove that
+\begin{equation}
+    \limn \dfrac{\E[S_n]}{\epsilon} = 0,
+\end{equation}
+then this would imply Eq.~\ref{eq:aox:convergence_in_prob}. This is a valuable step, since our assumptions already provide an upper bound for the expected value. 
+
+\noindent\textbf{Step 3: Find upper bound to conditional expectancy}
+
+By using Assumption~\eqref{assumption:suboptimality}, we can find an upper bound to the expected value of $S_n$ as
+\begin{align}
+    \E[S_n] &= \int \E[S_n\mid S_{n-1}] P(S_{n-1}) dS_{n-1}\\
+    &\leq (1-w) \int S_{n-1} P(S_{n-1}) dS_{n-1} \\
+    &= (1-w) \E[S_{n-1}] = (1-w)^n \E[S_0]
+\end{align}
+
+\noindent\textbf{Step 4: Evaluate the expectancy}
+
+Using the upper bound for the expectancy we can now evaluate 
+
+\begin{align}
+    \limn P(S_n > \epsilon) 
+    &\leq \limn \dfrac{\E[S_n]}{\epsilon} \\
+    &\leq \limn \dfrac{\E[S_0](1-w)^n}{\epsilon}\\
+    &\leq \dfrac{\E[S_0]}{\epsilon} \limn (1-w)^n = 0.
+\end{align}
+This in turn verifies Eq.~\ref{eq:converge_as} through Eq.~\ref{eq:aox:convergence_in_prob} as desired.
+\end{proof}
+
+
+\bibliographystyle{plain}
+\bibliography{bib/general}
+\end{document}

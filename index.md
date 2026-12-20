@@ -9,8 +9,9 @@ hide_h1: true
 
 <div class="image-text-container">
   <img src="/assets/images/face_square.png" alt="Image of Andreas Orthey" title="Andreas Orthey" class="circular-image">
-  <p>I am a Principal Robotics Scientist at
-  <a target="_blank" href="https://rtr.ai">Realtime Robotics</a> and a Guest Lecturer at <a href="https://www.tu.berlin" target="_blank">Technische Universität Berlin</a>.
+  <p>I am an Assistant Professor in Robotics and Autonomous Systems at Hong Kong University of Science and
+Technology (GZ). Previously, I was Principal Robotics Scientist at
+  <a target="_blank" href="https://rtr.ai">Realtime Robotics</a>, a Guest Lecturer at <a href="https://www.tu.berlin" target="_blank">Technische Universität Berlin</a>, and a Postdoctoral Fellow at <a target="_blank" href="https://is.mpg.de/en">Max-Planck Institute for Intelligent Systems</a>.
 
   If you are interested in collaborating on publications or podcasts, or would like to invite me for a talk, please feel free to reach out at <i>andreas at orthey dot net</i>.
 
@@ -20,9 +21,7 @@ hide_h1: true
 <h2>Current Roles</h2>
 
 <ul>
-<li>Guest Lecturer for Motion Planning at <a href="https://www.tu.berlin" target="_blank">Technische Universität Berlin</a> (Since 2022) </li>
 <li>Associate Editor International Conference on Intelligent Robots and Systems (IROS) (Since 2022) </li>
-<li>Associate Editor International Conference on Robotics and Automation (ICRA) (Since 2025) </li>
 <li>Associate Editor Transactions on Automation Science and Engineering (T-ASE) (Since 2025)</li>
 <li>Associate Co-Chair <a href="https://www.ieee-ras.org/algorithms-for-planning-and-control-of-robot-motion/contact">TC for Algorithms for Planning and Control of Robot Motion</a> (Since 2025)
 
@@ -57,7 +56,7 @@ hide_h1: true
 
 <h2>Links</h2>
 
-<ul>
+<ul class="home-links">
 <li>
 <div class="links-wrapper">
 <p>Podcast:

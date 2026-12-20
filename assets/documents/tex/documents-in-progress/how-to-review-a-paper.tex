@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xspace}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{enumitem,amssymb}
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+
+\input{util/metadata}
+
+\title{Reviewing Checklist: Common Pitfalls of a Paper}
+\author{Andreas Orthey}
+\date{November 2025}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{A small explanation to review papers}
+
+\begin{document}
+
+\maketitle
+
+This document gives a non-exhaustive list of pitfalls in a paper, which you can use as a reviewer to quickly check the most important problems in a paper.
+
+I have divided those pitfalls into different categories which follow the Introduction, Methods, Results, and Discussion (IMRaD)~\cite{Sollaci2004} style of computer science papers.
+
+\section{Pitfalls}
+
+\begin{todolist}
+    \item \textbf{Clear Goal} Does the paper have a clear set of contributions? (Often listed at the end of the introduction). Is it clear what the paper tries to accomplish?
+    \item \textbf{Unique Selling Point} Can you summarize the paper in a single sentence? What is the added benefit of having read this paper? Do you think this is a good idea in general?
+    \item \textbf{Title Summarizes} Does the unique selling point coincide with the title? Does the title summarize the paper succinctly?
+    \item \textbf{Logically Consistent Motivation} Are the goals clearly motivated from first principles or from established insights in the field? Is the chain of reasoning logical and do you agree that the goal is worth pursuing in this context?
+    \item \textbf{Timeliness} Does it make sense to work on the goals at this moment of time? Are those goals already solved in your mind, or are they too far in the future?
+    \item \textbf{State-of-the-art} Does the paper exhaustively capture the most important research directions related to the goals?
+    \begin{todolist}
+        \item \textbf{Overlooked Research} Do you think there are other research topics which are closely related to the goals, but which are not yet covered by the authors?
+        \item \textbf{Key Papers} From the research topics covered, do you think the authors have captured all key papers? Can you think of another paper which would have fit in?
+        \item \textbf{Fenced Off} Have the authors fenced off their research against the state-of-the-art? Could you say how the research differs, if it is complementary or different from the field?
+    \end{todolist}
+\end{todolist}
+\section{Method}
+
+\section{Results}
+
+\begin{todolist}
+    \item \textbf{Sufficient Experiments} Do the experiments support the hypothesis of the paper? Do the experiments sufficiently demonstrate the stated goals/contributions of this paper?
+    \item Are the experiments are technically sound, is there just 
+    \item \textbf{Adequate Comparison] Do the experiments compare to existing state-of-the-art algorithms which could also solve the problem? If not, have the authors clarified why they have chosen to not do it? (e.g. good reasons are missing open-source code, different optimization objectives, superseded by another method etc.)
+    \item \textbf{Problem Space Cover} Do the experiments cover the stated problem space of the authors? What would other problems in this space be which the authors could not solve? \textit{Negative Example:} Just a single scenario to demonstrate that a robot can avoid a human walking by.
+\end{todolist}
+
+\section{Discussion}
+
+\begin{todolist}
+    \item \textbf{Limitations are Clear} Do the authors explain the limitations
+      of the approach and how they could be mitigated? Does that makes sense and
+      do you believe there is a clear path forward to extend this work?
+    \item \textbf{Novelty} Is the approach novel? 
+\end{todolist}
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{bib/general}
+\end{document}

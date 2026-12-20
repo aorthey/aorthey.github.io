@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{xspace}
+
+\input{util/metadata}
+
+\title{Prompting Best Practices for LLMs}
+\author{Andreas Orthey}
+\date{August 2025}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{Overview about best practices for prompting LLMs}
+
+\begin{document}
+
+\maketitle
+
+\section{Prompting to Prompt}
+
+Get the perfect prompt by asking an LLM. Instead of writing a prompt, you ask
+what would be the best prompt for task X. The LLM will usually have a good
+understanding of what is needed to define task X and get the results you need.
+This often ensures that all the edge cases are taken into account. Once the
+prompt has been generated and possibly refined, you can use it in a clean chat.
+
+\section{Simulator not Entity}
+
+An LLM can often be best thought of as a simulator. It can simulate the thought
+process of a specific person, for example a 50yo experienced software developer.
+So instead of prompting "What do you think about ...", you can prompt "What
+would a 50yo experienced software developer think about ..." or "You are a 50yo
+experienced software developer. What do you think about...".
+
+\section{Explain to me like I am X years old}
+
+Whenever you do not comprehend a concept, it often makes sense to let an LLM simplify it to you. This works relatively well. For example, when pretending to be 5 years old, an LLM will give you a very high level description, often involving blocks or balls. A level of 10 goes already more into details, and you can crank up the age number until you get to a desired level of detail. A good metaphor is to zoom into the details from far away, whereby the age number is the amount of magnification.
+
+\end{document}

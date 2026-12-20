@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Convexity Constraints in Optimization over Functional Spaces</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/convexity-in-functional-spaces.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/convexity-in-functional-spaces.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Convexity Constraints in Optimization over Functional
+Spaces</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">April 2014</p>
+</header>
+<p>Let <span class="math inline">\(\tau \in F = C([0,1],X)\)</span> with
+<span class="math inline">\(F\)</span> being an infinite dimensional
+functional space containing all continuous functions from <span
+class="math inline">\([0,1]\)</span> to a space <span
+class="math inline">\(X\)</span> <span class="citation"
+data-cites="kreyszig1991introductory">(<a href="#ref-kreyszig1991introductory" id="cite-kreyszig1991introductory-1" role="doc-biblioref">Kreyszig, 1991</a>)</span>. We can represent <span
+class="math inline">\(F\)</span> by an orthonormal basis of an infinite
+number of basis functions <span
+class="math inline">\(\{f_1,f_2,\cdots\}\)</span>. Any function <span
+class="math inline">\(\tau\)</span> in <span
+class="math inline">\(F\)</span> can then be written as a linear
+combination of basis functions as <span class="citation"
+data-cites="boyd">(<a href="#ref-boyd" id="cite-boyd-1" role="doc-biblioref">Boyd and
+Vandenberghe, 2004</a>)</span> <span class="math display">\[\begin{aligned}
+                \tau(t) &amp;= \sum\limits_{k=0}^\infty w_k f_k(t),
+        \end{aligned}\]</span> whereby <span
+class="math inline">\(w_k\)</span> are called the coefficients of the
+basis functions. Optimization over <span
+class="math inline">\(F\)</span> can now be done by optimizing over the
+linear coefficients <span class="math inline">\(w_k\)</span>,
+corresponding to a linear program: <span class="math display">\[\begin{aligned}
+                &amp;\underset{\{w_1,w_2,\cdots\}}{\text{optimize
+}}&amp;&amp;
+                \tau = \sum\limits_{k=0}^\infty w_k f_k(t).
+        \end{aligned}\]</span></p>
+<p>Let us approximate this linear program by using only a finite number
+of basis function, corresponding to a subspace of <span
+class="math inline">\(F\)</span>. This corresponds to a loss of
+completeness. However, for applications where for example high frequency
+functions are undesirable, this approximation will actually be almost
+not noticeable. Let us choose a <span
+class="math inline">\(K\gg0\)</span> such that <span class="math display">\[\begin{aligned}
+                &amp;\underset{\{w_1,\cdots,w_K\}}{\text{optimize
+}}&amp;&amp;
+                \tau = \sum\limits_{k=0}^K w_k f_k(t).
+        \end{aligned}\]</span> This convex (linear) program will be our
+(approximate) representation of the functional space <span
+class="math inline">\(F\)</span>.</p>
+<h2 id="classical-convex-constraints">Classical Convex Constraints</h2>
+<p>We can now apply any convex constraints on the functional space, so
+that we preserve convexity of our optimization procedure. A good
+overview is given by <span class="citation" data-cites="boyd">(<a href="#ref-boyd" id="cite-boyd-2" role="doc-biblioref">Boyd and Vandenberghe, 2004</a>)</span>. We will try to list here all known convex constraints,
+whereby</p>
+<ul>
+<li><p>LEC = Linear Equality Constraint</p></li>
+<li><p>LIC = Linear Inequality Constraint</p></li>
+<li><p>QEC = Quadratic Equality Constraint</p></li>
+<li><p>QIC = Quadratic Inequality Constraint</p></li>
+<li><p>CEC = Convex Equality Constraint</p></li>
+<li><p>CIC = Convex Inequality Constraint</p></li>
+</ul>
+<h3 id="interpolation-condition-lec">Interpolation Condition (LEC)</h3>
+<p>At point <span class="math inline">\(t_i\)</span>, we like the
+function <span class="math inline">\(\tau\)</span> to have the value
+<span class="math inline">\(z_i\)</span>, corresponding for example to a
+waypoint at <span class="math inline">\(z_i\)</span>. <span class="math display">\[\begin{aligned}
+                \boxed{\tau(t_i) = z_i, \hspace{0.5cm}i=1,\cdots,m}
+        \end{aligned}\]</span> this is an LEC on the functional
+space.</p>
+<h3 id="neighborhood-constraint-lic">Neighborhood Constraint (LIC)</h3>
+<p>We can also require the function to be in an <span
+class="math inline">\(\epsilon\)</span>-neighborhood of the waypoint at
+point <span class="math inline">\(t_i\)</span> as: <span class="math display">\[\begin{aligned}
+                \boxed{\|\tau(t_i) - z_i\|_2 \leq \epsilon
+\hspace{0.5cm}i=1,\cdots,m}
+        \end{aligned}\]</span></p>
+<h3 id="polytope-constraint-lic">Polytope Constraint (LIC)</h3>
+<p>Going even further, we can restrict the position of <span
+class="math inline">\(\tau\)</span> at point <span
+class="math inline">\(t_i\)</span> to any convex polytope <span
+class="math inline">\(P=\{x| Ax\leq b\}\)</span> as <span class="math display">\[\begin{aligned}
+                \boxed{A\tau(t_i) \leq b \hspace{0.5cm}i=1,\cdots,m}
+        \end{aligned}\]</span></p>
+<h3 id="lipschitz-constraint-lic">Lipschitz Constraint (LIC)</h3>
+<p><span class="math display">\[\begin{aligned}
+                \boxed{\|\tau(t_j)-\tau(t_k)\| \leq L\|t_j-t_k\|
+\hspace{0.5cm}i=1,\cdots,m}
+        \end{aligned}\]</span></p>
+<h2 id="convex-derivative-constraints">Convex Derivative
+Constraints</h2>
+<p>Let us assume that <span class="math inline">\(F\)</span> is actually
+<span class="math inline">\(C^1\)</span>, contains only functions which
+are differentiable. Given a point <span
+class="math inline">\(t_i\)</span>, the derivative of <span
+class="math inline">\(\tau\)</span> is given by</p>
+<p><span class="math display">\[\begin{aligned}
+                \dfrac{d}{dt}\tau(t) = \sum\limits_{k=0}^K w_k
+\dfrac{d}{dt} f_k(t)
+        \end{aligned}\]</span> which is again a linear function of x. We
+can therefore apply any constraints which we applied to <span
+class="math inline">\(\tau\)</span> also to its derivative <span
+class="math inline">\(\dfrac{d}{dt}\tau\)</span>.</p>
+<h3 id="maximum-gradient-norm-qic">Maximum Gradient Norm (QIC)</h3>
+<p>If we like to constraint the maximum gradient of <span
+class="math inline">\(\tau\)</span> (corresponding to a maximum speed),
+we can do this via a QIC <span class="math display">\[\begin{aligned}
+                \boxed{\| \dfrac{d}{dt}\tau (t_i)\| \leq M}
+        \end{aligned}\]</span></p>
+<h3 id="monotonity-lic">Monotonity (LIC)</h3>
+<p>If we like our function to be increasing we can restrict the
+derivative to the positive halfspace <span class="math display">\[\begin{aligned}
+                \boxed{\tau(t_i) \geq 0 \hspace{0.5cm}i=1,\cdots,m}
+        \end{aligned}\]</span></p>
+<h2 id="combination-constraints">Combination Constraints</h2>
+<h3 id="circle-on-polygonal-surface-constraint">Circle on Polygonal
+Surface Constraint</h3>
+<figure>
+<img src="convexity-in-functional-spaces-fig1.svg" />
+</figure>
+<p>Let a polytope be given by <span class="math inline">\(P =\{x\in
+R^n|a_k x \leq b_k, k=1,\cdots,D\}\)</span>, non-empty, bounded. Given a
+surface <span class="math inline">\(p\)</span> of this polytope, we can
+construct a convex equation to determine if a point on the surface <span
+class="math inline">\(p\)</span> has a circle of radius <span
+class="math inline">\(R\)</span>, which is fully contained in the
+surface element <span class="math inline">\(p\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+                        a_k^T x + R a_k^T a_k&#39;&amp;\leq
+b_k,&amp;&amp;i=\{1,\cdots,p-1,p+1,\cdots,T\}\\
+                        a_p^Tx &amp;= b_p\\
+        \end{aligned}\]</span> whereby <span
+class="math inline">\(R\)</span> is the radius of the circle, <span
+class="math inline">\(x\)</span> the center, <span
+class="math inline">\(a_p\)</span> is the surface normal of the element
+<span class="math inline">\(p\)</span>, and <span
+class="math inline">\(a_k&#39;\)</span> is the orthogonal projection
+onto the hyperplane of <span class="math inline">\(a_p\)</span>, i.e.
+<span class="math inline">\(a_k&#39; = a_k -
+        (a_k^Ta_p)a_p\)</span>. This could correspond to the (circular)
+foot of a humanoid robot stepping on a box or another surface element.
+If our trajectory is actually a trajectory for a foot, we might want to
+restrict the whole foot to this surface element. The corresponding
+constraint on our trajectory would be</p>
+<p><span class="math display">\[\begin{aligned}
+        \boxed{A \tau(t_i) \leq b - \epsilon
+\mathop{\mathrm{\mathbf{diag}}}(A^T A&#39;)}
+        \end{aligned}\]</span> whereby we have <span
+class="math inline">\(A=\{a_1,\cdots,a_D\}\)</span> and <span
+class="math inline">\(A&#39;=\{a&#39;_1,\cdots,a&#39;_D\}\)</span> with
+<span class="math inline">\(a&#39;_k = a_k - (a_k^Ta_p)a_p\)</span></p>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-boyd" class="csl-entry" role="listitem">
+Boyd, Stephen, and Lieven Vandenberghe. 2004. <em><a
+href="http://stanford.edu/~boyd/cvxbook/">Convex Optimization</a></em>.
+Cambridge university press. <span class="citation-backs"><a href="#cite-boyd-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎1</a> <a href="#cite-boyd-2" class="citation-back" role="doc-backlink" title="Back to citation">↩︎2</a></span>
+</div>
+<div id="ref-kreyszig1991introductory" class="csl-entry"
+role="listitem">
+Kreyszig, Erwin. 1991. <em>Introductory Functional Analysis with
+Applications</em>. John Wiley &amp; Sons. <span class="citation-backs"><a href="#cite-kreyszig1991introductory-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+</div>
+</body>
+</html>

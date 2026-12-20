@@ -1,0 +1,59 @@
+
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{xspace}
+
+\begin{filecontents}{bibtex.bib}
+@article{hirsch2005index,
+  title={An index to quantify an individual's scientific research output},
+  author={Hirsch, Jorge E},
+  journal={Proceedings of the National academy of Sciences},
+  volume={102},
+  number={46},
+  pages={16569--16572},
+  year={2005},
+  publisher={National Academy of Sciences}
+}
+\end{filecontents}
+
+\input{util/metadata}
+
+\title{Effect of H-index on Science}
+\author{Andreas Orthey}
+\date{May 2026}
+
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{Some thoughts on what the effects are of the h-index on the way researchers work}
+
+\begin{document}
+
+\maketitle
+
+The h-index~\cite{hirsch2005index} has become the de facto standard metric to evaluate research output and judge even researchers themselves. Regardless of if you are in favor of it or not, it is fair to say that the h-index has significantly changed the way science is done. In this document, I want to investigate the effects the h-index has on the way researchers work. 
+
+\section{H-index: Why it matters}
+
+One could argue that the h-index does not matter, because we should care first and foremost about good science, not about a number. While this might be true, it is also true that many decision, from who to hire at a university to who gets a prestigious funding, is deeply influenced (explicitly or implicitly) by the h-index. 
+
+\section{Hacking The System}
+
+Since the h-index is influential, people with a high h-index are staying in academia, while people with a low h-index tend to leave academia. Natural selection based on who can best exploit this index. The question becomes who actually gets a high h-index?
+
+\begin{itemize}
+    \item \textbf{Self Citations}. Especially in the beginning of a career, no one knows you and your research. The only person who can reliably cite you is yourself. The h-index therefore incentivizes you to cite yourself. However, you can only do that if you work on similar approaches. This means that we will see more incremental work on a specific topic in the beginning of a career. Advantage: Doubling down on a specific topic and making progress into a concise direction is a good way to advance science. Disadvantage: It is often important to look at different directions before commiting to a certain one which is, however, disincentivized.
+
+    \item \textbf{Collaborations}. Working together with other researchers
+      increases your audience. Everyone on the paper benefits it they cite this paper, which in turn benefits the h-index of everyone involved. Advantage: Researchers are incentivized to go beyond their bubble and interact with other people. This creates more feedback and potentially better research which can benefit everyone. Disadvantage: People who try to game the system might collaborate to create h-index mafias, which cite themselves, but do not produce meaningful research. In the worst case, those players take over a niche and review their own papers. 
+\end{itemize}
+
+
+\bibliographystyle{plainnat}
+\bibliography{bibtex}
+
+\end{document}

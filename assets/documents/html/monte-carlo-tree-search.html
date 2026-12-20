@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Andreas Orthey" />
+  <title>Monte Carlo Tree Search</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+<link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="doc-toolbar" aria-label="Document"><a class="back-link" href="/src/resources.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.78 3.22a.75.75 0 0 1 0 1.06L7.06 8l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0z"/></svg>Back</a><p class="pdf-download"><a href="../pdf/monte-carlo-tree-search.pdf" target="_blank" rel="noopener" aria-label="Download as Pdf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 18" aria-hidden="true"><rect width="34" height="18" rx="2" fill="#c62828"/><text x="17" y="13" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#ffffff">PDF</text></svg></a><a href="../pdf/monte-carlo-tree-search.pdf" target="_blank" rel="noopener">Download as Pdf</a></p></nav>
+<header id="title-block-header">
+<h1 class="title">Monte Carlo Tree Search</h1>
+<p class="author">Andreas Orthey</p>
+<p class="date">March 2021</p>
+</header>
+<p>Monte Carlo tree search (MCTS) is a search algorithm for sequential
+decision problems, which tries to estimate the best available decision
+(action) to take. As a prototypical example, you could think about the
+game of chess, which you play by making a sequence of actions. MCTS is
+one of the most successful algorithms to solve such sequential decision
+problems.</p>
+<p>To understand MCTS, you should be familiar with tree
+datastructures <span class="citation" data-cites="wiki:tree">(<a href="#ref-wiki:tree" id="cite-wiki:tree-1" role="doc-biblioref">Tree (data structure), 2018</a>)</span> and with Upper Confidence Bounds (UCB). MCTS operates
+on a search tree, which is, in our case, a tree in which every vertex
+represents a state (e.g. a configuration of a chess board) and every
+edge represents an action (e.g. a chess piece move). Note that you can
+often not <em>explicitly</em> compute this search tree because there are
+too many states and it might take you years to create it. MCTS tackles
+this problem by only using stochastic sampling of paths through this
+tree.</p>
+<p>To find the best available action, the basic idea of MCTS is to
+iterate over the search tree while a time budget is fulfilled. In one
+iteration, we choose an action (using a <em>tree policy</em>), expand
+the states for this action (<em>expansion</em> step), then follow random
+paths through the tree (using a <em>rollout</em> policy), estimate a
+reward (binary win/loss or a value) and use this reward to update the
+utility of the actions in the tree (the <em>backup</em> step). Let us
+write down the complete algorithm in pseudocode. As input, we use a tree
+<span class="math inline">\(V\)</span> which can be empty or filled with
+nodes and values from previous runs.</p>
+<div class="algorithm"><p class="algorithm-caption"><strong>Algorithm 1</strong> <span class="smallcaps">Monte Carlo Tree
+Search</span></p><div class="algorithmic"><div class="alg-line plain" style="--indent:0"><span class="alg-text"><strong>Input:</strong> Tree <span class="math inline">\(V\)</span>,
+time budget</span></div><div class="alg-line plain" style="--indent:0"><span class="alg-text"><strong>Output:</strong> Best child of root node</span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>while</strong> time budget is fulfilled
+<strong>do</strong></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(\text{leaf-node}\gets
+\text{TreePolicy}(\text{root}(V))\)</span><span class="alg-comment">▹ Choose a leaf node of <span class="math inline">\(V\)</span></span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(\text{node}\gets
+\text{Expansion}(\text{leaf-node})\)</span><span class="alg-comment">▹ Create a new child node (either random or using heuristic)</span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(\Delta \gets
+\text{RolloutPolicy}(\text{node}, V)\)</span><span class="alg-comment">▹ Rolls out a full simulation, with return <span
+class="math inline">\(\Delta\)</span></span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(\text{Backup}(\text{node},
+\Delta)\)</span><span class="alg-comment">▹ Update the values of <span class="math inline">\(\text{node}\)</span>
+and all its parents</span></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>end while</strong></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>return</strong> <span
+class="math inline">\(\text{BestChild}(\text{root}(V))\)</span></span></div></div></div>
+<p>To run MCTS, you give it a time budget, i.e. for how long the
+algorithm should run to estimate the action utilities. The longer you
+run, the better your estimate is and the better your action becomes.
+Each iteration of MCTS depends on four methods, which are <span
+class="smallcaps">TreePolicy</span>, <span
+class="smallcaps">Expansion</span>, <span
+class="smallcaps">RolloutPolicy</span> and <span
+class="smallcaps">Backup</span>. Let us explain each method in more
+detail.</p>
+<h2 id="tree-policy">Tree Policy</h2>
+<p>In the tree policy method, we traverse the tree by starting at the
+root node and end up at a leaf node. A leaf node is a node at which
+there exists at least one child node from which we have not yet started
+a rollout (often called a simulation or a playout) <a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. To
+traverse the tree, we need to choose a child node <span
+class="math inline">\(v_c\)</span> from every parent node <span
+class="math inline">\(v\)</span>. For this decision, we use the upper
+confidence bound, i.e. the child node is chosen as <span class="math display">\[v_c = \underset{v&#39; \in \partial
+v}{\mathop{\mathrm{\arg\!\max}}} \dfrac{Q(v&#39;)}{N(v&#39;)}+ \beta
+\sqrt{\dfrac{2 \log{N(v)}}{N(v&#39;)}},\]</span> whereby <span
+class="math inline">\(N(v)\)</span> are the total number of rollouts
+from that vertex in the tree, <span class="math inline">\(Q(v)\)</span>
+is the cumulative reward obtained over all rollouts, <span
+class="math inline">\(\beta\)</span> is a parameter to trade-off
+exploitation and exploration and <span class="math inline">\(\partial
+v\)</span> returns the child nodes of <span
+class="math inline">\(v\)</span>.</p>
+<h2 id="expansion">Expansion</h2>
+<p>In the expansion step, we use the leaf node <span
+class="math inline">\(v\)</span> to create a new child node. Usually, we
+just pick a random action <span class="math inline">\(a\)</span> from
+the set of actions at <span class="math inline">\(v\)</span>. You can,
+however, also use heuristics as a smart action selection strategy.</p>
+<h2 id="rollout-policy">Rollout Policy</h2>
+<p>Starting at the newly expanded node, we use a <em>rollout policy</em>
+to traverse the tree until we reach a terminal vertex and receive a
+reward <span class="math inline">\(\Delta\)</span>. This reward can be
+binary (win/loss) or a value indicating your performance. To execute the
+rollout, you can either use a uniform rollout policy, where you play a
+random action. Or, you can use specialized heuristics to make informed
+estimates on the next best move. In practice, the performance of MCTS
+can differ dramatically based on which heuristic you use.</p>
+<h2 id="backup">Backup</h2>
+<p>Once you receive a reward, you need to update the expansion node and
+all its parents. This is done in the backup step. Starting at our last
+expanded node <span class="math inline">\(v\)</span> and the reward
+<span class="math inline">\(\Delta\)</span> from the rollout, we
+traverse the tree upwards towards the root node while adding the reward
+to each node. The pseudocode is shown in Tab. <a href="#alg:backup"
+data-reference-type="ref"
+data-reference="alg:backup">2</a>.</p>
+<div class="algorithm" id="alg:backup"><p class="algorithm-caption"><strong>Algorithm 2</strong> <span
+class="smallcaps">Backup</span></p><div class="algorithmic"><div class="alg-line plain" style="--indent:0"><span class="alg-text"><strong>Input:</strong> Node <span class="math inline">\(v\)</span>,
+Tree <span class="math inline">\(V\)</span>, Reward <span
+class="math inline">\(\Delta\)</span></span></div><div class="alg-line plain" style="--indent:0"><span class="alg-text"><strong>Output:</strong> Update all parents and itself</span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>while</strong> <span class="math inline">\(v\)</span> is not
+equal to <span class="math inline">\(\text{root}(V)\)</span>
+<strong>do</strong></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(N(v) \gets N(v) + 1\)</span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(Q(v) \gets Q(v) + \Delta\)</span><span class="alg-comment">▹ Store cumulative reward</span></span></div><div class="alg-line numbered" style="--indent:1"><span class="alg-text"><span class="math inline">\(v \gets \text{Parent}(v)\)</span><span class="alg-comment">▹ Traverse Upwards</span></span></div><div class="alg-line numbered" style="--indent:0"><span class="alg-text"><strong>end while</strong></span></div></div></div>
+<p>If you want more information, I can also recommend the excellent
+Wikipedia article: <span class="citation" data-cites="wiki:mcts">(<a href="#ref-wiki:mcts" id="cite-wiki:mcts-1" role="doc-biblioref">Monte Carlo tree search, 2019</a>)</span>.</p>
+<h2 id="example-a-2-player-adversarial-game">Example: A 2-Player
+Adversarial Game</h2>
+<p>Consider the following simple 2-player game:</p>
+<ul>
+<li><p>We consider the state space <span
+class="math inline">\(s_t\)</span> in <span
+class="math inline">\(\mathbb{Z}\)</span>, the set of all
+integers.</p></li>
+<li><p>The initial state is <span class="math inline">\(s_0 =
+0\)</span>.</p></li>
+<li><p>In each iteration, you can choose an action <span
+class="math inline">\(a_t\)</span> in <span
+class="math inline">\(\{-1,+1\}\)</span> that adds plus or minus one to
+the state, leading to the update <span class="math inline">\(s_{t+1} =
+s_t + a\)</span>.</p></li>
+<li><p>Then, the opponent can choose an action <span
+class="math inline">\(a_t\)</span> in <span
+class="math inline">\(\{-1,+1\}\)</span> that adds to the
+state.</p></li>
+<li><p>A game always terminates after 5 state transitions.</p></li>
+<li><p>Your return (the win value <span
+class="math inline">\(\Delta\)</span>) is equal to the end
+state.</p></li>
+</ul>
+<p>Obviously, the optimal policy is to always choose a = +1, but our
+MCTS method does not know that.</p>
+<p><strong>Exercise</strong>: Manually (on paper) simulate 5 iterations
+of MCTS, where each iteration includes 1) using a tree policy to select
+a leaf node, 2) expansion, 3) using a rollout policy to finish the game,
+4) backpropagating the delta.</p>
+<p>After each iteration, write down:</p>
+<ul>
+<li><p>full rollout as sequence of tuples (state, your-action,
+opponent-action) and resulting <span
+class="math inline">\(\Delta\)</span>, e.g.: <span
+class="math inline">\((0, -1, -1), (-2, +1, -1), ..., (-2, +1, -1),
+\Delta=2\)</span>.</p></li>
+<li><p>The state of the MCTS tree, including the N and Q values at each
+node, written as <span class="math inline">\((N,Q)\)</span>.</p></li>
+</ul>
+<p>Additional considerations:</p>
+<ul>
+<li><p>The resulting tree alternates between your-action-branchings and
+opponent-action-branchings.</p></li>
+<li><p>To simplify simulating the rollout policy, assume that both—you
+and the opponent—play optimally in the rollouts: you always choose <span
+class="math inline">\(a_t = +1\)</span> and the opponent always chooses
+<span class="math inline">\(a_t = -1\)</span>. (In a real
+implementation, you would simulate the rollouts using random
+policies.)</p></li>
+<li><p>To simulate the tree policy, use UCT, that is, both—you and the
+opponent—make UCB decisions to walk to a leaf node.</p></li>
+<li><p>Remember to flip signs when assigning the backup to "your nodes"
+and the "opponent nodes".</p></li>
+<li><p>The initial MCTS only has the root node with empty data <span
+class="math inline">\((n = 0, Q = 0)\)</span>.</p></li>
+</ul>
+<p>You can find the solution below, but I would suggest to only use it
+to compare with your own solution.</p>
+<div id="tab:exercise1">
+<table>
+<caption>Dashed circles are expansion steps, dashed rectangles are UCB
+scores for tree traversal.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Iteration</th>
+<th style="text-align: left;">Tree Policy Expansion</th>
+<th style="text-align: center;">Rollout</th>
+<th style="text-align: left;">Backup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig1.svg" alt="image" /></td>
+<td style="text-align: center;"><span
+class="math inline">\((0,-1,-1)\)</span> <br /> <span
+class="math inline">\((-2,+1,-1)\)</span> <br /> <span
+class="math inline">\(\vdots\)</span> <br /> <span
+class="math inline">\((-2,+1,-1)\)</span> <br /> <span
+class="math inline">\(\Delta=-2\)</span></td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig2.svg" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig3.svg" alt="image" /></td>
+<td style="text-align: center;"><span
+class="math inline">\((0,+1,-1)\)</span> <br /> <span
+class="math inline">\((0,+1,-1)\)</span> <br /> <span
+class="math inline">\(\vdots\)</span> <br /> <span
+class="math inline">\((0,+1,-1)\)</span> <br /> <span
+class="math inline">\(\Delta=0\)</span></td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig4.svg" alt="image" /></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig5.svg" alt="image" /></td>
+<td style="text-align: center;"><span
+class="math inline">\((0,+1,-1)\)</span> <br /> <span
+class="math inline">\((0,+1,-1)\)</span> <br /> <span
+class="math inline">\(\vdots\)</span> <br /> <span
+class="math inline">\((0,+1,-1)\)</span> <br /> <span
+class="math inline">\(\Delta=0\)</span></td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig6.svg" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig7.svg" alt="image" /></td>
+<td style="text-align: center;"><span
+class="math inline">\((0,+1,+1)\)</span> <br /> <span
+class="math inline">\((+2,+1,-1)\)</span> <br /> <span
+class="math inline">\(\vdots\)</span> <br /> <span
+class="math inline">\((+2,+1,-1)\)</span> <br /> <span
+class="math inline">\(\Delta=+2\)</span></td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig8.svg" alt="image" /></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig9.svg" alt="image" /></td>
+<td style="text-align: center;"><span
+class="math inline">\((0,+1,-1)\)</span> <br /> <span
+class="math inline">\((0,-1,-1)\)</span> <br /> <span
+class="math inline">\(\vdots\)</span> <br /> <span
+class="math inline">\((-2,+1,-1)\)</span> <br /> <span
+class="math inline">\(\Delta=-2\)</span></td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig10.svg" alt="image" /></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="example-robot-escape-task">Example: Robot Escape Task</h2>
+<p>Let us assume a simplified robot escape task, where a robot is
+trapped inside a room and has to escape. The robot (R) can execute three
+actions. It can either grab a key (K) on the floor, move from the inside
+to the outside, or open (O) the door (D). A state of the system depends
+on whether the door is open/closed, the key is taken/not taken, and
+whether the robot is inside or outside.</p>
+<p>We can define this problem as follows:</p>
+<ul>
+<li><p>A state is represented as <span
+class="math inline">\(S=\{D,K,R\}\)</span> with <span
+class="math inline">\(D=\{\text{open}, \text{closed}\}\)</span>, <span
+class="math inline">\(K=\{\text{taken}, \text{not taken}\}\)</span>,
+<span class="math inline">\(R=\{\text{inside},
+\text{outside}\}\)</span>. Thus, there are 8 unique states.</p></li>
+<li><p>The initial state is <span class="math inline">\(s_0 =
+\{\text{closed}, \text{not
+taken}, \text{inside}\}\)</span>.</p></li>
+<li><p>The set of actions is <span class="math inline">\(A=\{(G)rab-key,
+(M)ove-outside, (O)pen-door\}\)</span>.</p></li>
+<li><p>While you can execute every action in every state, you can only
+transition to the next state with (O)pen-door if you already have the
+key, and you can only (M)ove-outside if the door is open. Otherwise, the
+robot remains in the current state.</p></li>
+<li><p>Every action incurs a penalty of <span
+class="math inline">\(-1\)</span> (maximizing the reward means escaping
+quickly).</p></li>
+<li><p>The game ends if the robot is outside (there are thus 4 goal
+states).</p></li>
+<li><p>The return is the sum of all penalties (starting at the root
+node).</p></li>
+<li><p>For the rollout policy, assume that you always play the next
+actions lexicographically, i.e. if we just played action G, your rollout
+would be <span class="math inline">\(M-O-G-M-O-G-M-O-\ldots\)</span>
+until you hit the goal state (and the game ends).</p></li>
+</ul>
+<p><strong>Important</strong>: For this exercise, we use MCTS to play
+all available actions at a state simultaneously. For example, if we are
+in the start state, in your first iteration you would add the states for
+each G, O and M action and calculate the rewards (you basically do three
+rollouts). You should take a piece of paper and write down the tree as
+you solve this exercise.</p>
+<p>After three iterations, what was the best three-step action sequence
+so far and what reward does it yield?</p>
+<h2 id="robot-escape-mcts-example---visualized">Robot Escape MCTS
+Example - Visualized</h2>
+<div id="tab:robot-mcts">
+<table>
+<caption>MCTS on the robot escape task. Dashed nodes = expansion
+steps.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Iteration</th>
+<th style="text-align: left;">Tree Policy / Expansion</th>
+<th style="text-align: center;">Rollout</th>
+<th style="text-align: left;">Backup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig11.svg" alt="image" /></td>
+<td style="text-align: center;">G branch: <span
+class="math inline">\(\Delta = -4\)</span> <br /> M branch: <span
+class="math inline">\(\Delta = -6\)</span> <br /> O branch: <span
+class="math inline">\(\Delta = -5\)</span></td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig12.svg" alt="image" /></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig13.svg" alt="image" /></td>
+<td style="text-align: center;">...</td>
+<td style="text-align: left;"><img
+src="monte-carlo-tree-search-fig14.svg" alt="image" /></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="references" class="references-title">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-wiki:mcts" class="csl-entry" role="listitem">
+Monte Carlo tree search. 2019. <span>“Monte Carlo Tree Search —
+<span>W</span>ikipedia<span>,</span> the Free Encyclopedia.”</span> <a
+href="https://en.wikipedia.org/wiki/Monte_Carlo_tree_search">https://en.wikipedia.org/wiki/Monte_Carlo_tree_search</a>. <span class="citation-backs"><a href="#cite-wiki:mcts-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+<div id="ref-wiki:tree" class="csl-entry" role="listitem">
+Tree (data structure). 2018. <span>“Tree (Data Structure) —
+<span>W</span>ikipedia<span>,</span> the Free Encyclopedia.”</span> <a
+href="https://en.wikipedia.org/wiki/Tree_(data_structure)">https://en.wikipedia.org/wiki/Tree_(data_structure)</a>. <span class="citation-backs"><a href="#cite-wiki:tree-1" class="citation-back" role="doc-backlink" title="Back to citation">↩︎</a></span>
+</div>
+</div>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Note that some MCTS variants define a leaf node as a
+node which has no child nodes. An expansion step would then expand all
+child nodes simultaneously and start rollouts in parallel. We, however,
+do not do that, since it might be too costly if the number of actions is
+large.<a href="#fnref1" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</body>
+</html>

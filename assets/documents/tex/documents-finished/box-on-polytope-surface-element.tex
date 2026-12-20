@@ -1,0 +1,100 @@
+\documentclass{article}
+
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage[bookmarks=true]{hyperref}
+\input{util/util.tex}
+\input{util/util-tikz.tex}
+\input{util/metadata}
+
+\title{Geometry of Quaders on Top of Surface Elements of Polytopes}
+\author{Andreas Orthey}
+\date{November 2014}
+\makeatletter
+\edef\pdftitle{\@title}
+\edef\pdfauthor{\@author}
+\edef\pdfdate{\@date}
+\makeatother
+
+\CreateMetaDataDescription{\pdftitle}{\pdfauthor}{\pdfdate}{How to formulate geometric quaders above the surface of a polytope}
+
+
+\def\R{\ensuremath{\mathbb{R}}}
+
+\begin{document} 
+
+\maketitle
+\begin{center}
+\input{figures/figure-stack-of-boxes-on-surface-element.tex}
+\end{center}
+
+\noindent Let us give an explicit expression for a quader which is hovering on top of a surface element of a polytope. First we start with the definition of a polytope~\cite{boyd}:
+
+\begin{definition}
+        Let an object $O_i$ be a convex bounded polytope 
+        \begin{equation}
+                \begin{aligned}
+                        O_i=\{x\in \R^3| \ajit x\leq \bji, \|\aji\|_2=1,
+                        j\in[1,M_i]\}
+                \end{aligned}
+        \end{equation}
+        with $M_i$ the number of halfspaces.
+\end{definition}
+
+\noindent Let us take one surface element $\sip$ of $O_i$. This is defined as:
+\begin{definition}[Surface Element]
+        Given an object $O_i$, we call
+        
+        \begin{equation}
+                \begin{aligned}
+                        S_i^p = \{x \in \R^3|&\apit x = \bpi, \ajit x \leq \bji, \\
+                                             &j=1,\cdots,p-1,p+1,\cdots,M_i\}
+                \end{aligned}
+        \end{equation}
+        the $p$-th surface element of object $O_i$, and $\api$ is the
+        surface normal with distance $\bpi$ to the origin.
+\end{definition}
+
+\noindent A quader on top of $\sip$ can now be defined as
+
+\begin{definition}
+        The quader $\bip(\Delta_L, \Delta_U)$ of height $\delta=\Delta_U-\Delta_L$ located
+        with distance $\Delta_L$ above $\sip$ is defined as the set of points in
+
+        \begin{equation}
+                \begin{aligned}
+                        \bip(\Delta_L, \Delta_U) = \{ x\in \R^3| -&\apit x \leq -\bpi-\Delta_L, \\
+                                       &\apit x \leq \bpi + \Delta_U, \\
+                                        &\ajipt x \leq \bjip,\\
+                                        &{\scriptstyle j=1,\cdots,p-1,p+1,\cdots,M_i}\}
+                \end{aligned}
+        \end{equation}
+
+        with $\ajip,\bjip$ belonging to the projected hyperplane $j$, with 
+        
+        \begin{equation}
+                \begin{aligned}
+                        \ajip &= \aji - (\ajit \api)\api\\
+                        \bjip &= \ajipt \xji
+                \end{aligned}
+        \end{equation}
+        whereby $\xji$ is one point on the intersection between hyperplane $H_j$
+        and surface element $\sip$
+        \begin{equation}
+                \begin{aligned}
+                        \xji \in \{x\in \R^3| &\ajit x = \bji, \\
+                            &\akit y \leq \bki, \\
+                            &{\scriptstyle k=1,\cdots,j-1,j+1,\cdots,p-1,p+1,\cdots,M_i}\}, \\
+                            &\apit y = \bpi,\\
+                            &\| x-y \|^2 = 0\}
+                \end{aligned}
+        \end{equation}
+        Note that $x_0$ does only exist, when there is a common border between $\sip$ and
+        $H_j$. If there is no border, then $\ajip$ and $\bjip$ do not exist, i.e. they are not
+        halfspace intersections of the box.
+\end{definition}
+
+\bibliographystyle{plainnat}
+\bibliography{bib/general} 
+\end{document}
