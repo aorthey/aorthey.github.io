@@ -28,6 +28,13 @@ theme: minima
 minima:
   skin: auto
 
+sass:
+  quiet_deps: true
+  silence_deprecations:
+    - import
+    - global-builtin
+    - color-functions
+
 favicon:
   source: assets/favicon/favicon.ico
 

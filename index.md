@@ -9,8 +9,8 @@ nav_order: 1
     <source srcset="/assets/images/face_square.webp" type="image/webp">
     <img src="/assets/images/face_square.png" alt="Image of Andreas Orthey" title="Andreas Orthey" class="circular-image" width="200" height="200" fetchpriority="high" decoding="async">
   </picture>
-  <p>I am an Assistant Professor in Robotics and Autonomous Systems at Hong Kong University of Science and
-Technology (GZ). Previously, I was Principal Robotics Scientist at
+  <p>I am an Assistant Professor in the Robotics and Autonomous Systems Thrust at Hong Kong University of Science and
+Technology (Guangzhou), starting January 2027. Previously, I was Principal Robotics Scientist at
   <a target="_blank" rel="noopener noreferrer" href="https://rtr.ai">Realtime Robotics</a>, a Guest Lecturer at <a href="https://www.tu.berlin" target="_blank" rel="noopener noreferrer">Technische Universität Berlin</a>, and a Postdoctoral Fellow at <a target="_blank" rel="noopener noreferrer" href="https://is.mpg.de/en">Max-Planck Institute for Intelligent Systems</a>.
 
   If you are interested in collaborating on publications or podcasts, or would like to invite me for a talk, please feel free to reach out at <i>andreas at orthey dot net</i>.

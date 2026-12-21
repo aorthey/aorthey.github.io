@@ -1,4 +1,5 @@
 *.pyc
 .bundle/
 _site/
+vendor/bundle/
 
