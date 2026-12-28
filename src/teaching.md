@@ -1,10 +1,10 @@
 ---
-title: Resources
+title: Teaching
 layout: default
 nav_order: 2
 ---
 
-<h1>Resources</h1>
+<h1>Teaching</h1>
 
 Here are some learning resources that I created. This includes teaching notes, motion planning
 lecture slides (created jointly with <a href="https://imrclab.github.io/teaching/motion-planning" target="_blank" rel="noopener noreferrer">Wolfgang Hönig</a>), and code libraries that you might find helpful.

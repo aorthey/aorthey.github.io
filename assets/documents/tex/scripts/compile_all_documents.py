@@ -609,8 +609,8 @@ SITE_HEADER = """<header class="site-header" role="banner">
       <div class="trigger">
         <a class="page-link" href="/">Home</a>
         <a class="page-link" href="/src/publications.html">Publications</a>
+        <a class="page-link" href="/src/teaching.html">Teaching</a>
         <a class="page-link" href="/src/talks.html">Talks</a>
-        <a class="page-link" href="/src/resources.html">Resources</a>
         <a class="page-link" href="/src/podcast.html">Podcast</a>
         <a class="page-link" href="/src/about.html">About</a>
       </div>
@@ -643,7 +643,7 @@ def document_toolbar(slug):
     )
     return (
         '<nav class="doc-toolbar" aria-label="Document">'
-        f'<a class="back-link" href="/src/resources.html">{back_icon}Back</a>'
+        f'<a class="back-link" href="/src/teaching.html">{back_icon}Back</a>'
         '<div class="doc-toolbar-actions">'
         '<p class="pdf-download">'
         f'<a href="{href}" target="_blank" rel="noopener noreferrer" aria-label="Download as PDF">{pdf_icon}</a>'

@@ -71,7 +71,7 @@ exclude:
 header_pages:
   - index.md
   - src/publications.md
+  - src/teaching.md
   - src/talks.md
-  - src/resources.md
   - src/podcast.md
   - src/about.md

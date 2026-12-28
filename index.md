@@ -49,7 +49,7 @@ Technology (Guangzhou), starting January 2027. Previously, I was Principal Robot
 </li>
 
 <li class="link-item"> 
-<a href="/src/resources.html">Resources</a>
+<a href="/src/teaching.html">Teaching</a>
 <span class="description">Lecture slides, teaching notes, and code libraries.</span>
 </li>
 </ul>

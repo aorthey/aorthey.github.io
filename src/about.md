@@ -14,7 +14,7 @@ nav_order: 2
 
 <h2>Short Bio (120 words)</h2>
 
-Andreas Orthey is an Assistant Professor in robotics and autonomous systems at HKUST (GZ) in Guangzhou, China.
+Andreas Orthey is an Assistant Professor in the Robotics and Autonomous Systems Thrust at HKUST (GZ) in Guangzhou, China.
 Previously, he was Principal Robotics Scientist at Realtime Robotics, where he pioneered real-time motion planning for industrial automation. 
 His academic career includes a postdoc at the Max Planck Institute for Intelligent Systems, a Feodor Lynen Return Fellowship from the Alexander von Humboldt Foundation at the University of Stuttgart, a two-year JSPS fellowship at the National Institute of Advanced Industrial Science and Technology in Japan, and being Guest Lecturer at the Technical University of Berlin. 
 He received his PhD in Computer Science and Robotics from the National Polytechnic Institute of Toulouse, France, with a thesis on motion planning for humanoid robots.

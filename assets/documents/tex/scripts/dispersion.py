@@ -67,6 +67,23 @@ def get_grid_dimensions(n):
                 best_cols = cols
     return best_rows, best_cols
 
+def near_minimal_dispersion_samples():
+    # Staggered 6x6 lattice for N=36 on the unit square, close to the
+    # Euclidean covering / dispersion optimum. Parameters were obtained by
+    # minimizing the covering radius of this lattice family.
+    y0, y1 = 0.06621005, 0.93378992
+    x_even0, dx_even = 0.03424653, 0.1757991
+    x_odd0, dx_odd = 0.08675802, 0.17808219
+    ys = np.linspace(y0, y1, 6)
+    points = []
+    for i, y in enumerate(ys):
+        if i % 2 == 0:
+            xs = x_even0 + dx_even * np.arange(6)
+        else:
+            xs = x_odd0 + dx_odd * np.arange(6)
+        points.append(np.c_[xs, np.full(6, y)])
+    return np.clip(np.vstack(points), 0.0, 1.0)
+
 N = 36
 tick_fontsize = 20  # Adjustable tick fontsize
 
@@ -80,11 +97,15 @@ x_coords = np.linspace(0.5 / cols, 1 - 0.5 / cols, cols)
 y_coords = np.linspace(0.5 / rows, 1 - 0.5 / rows, rows)
 X, Y = np.meshgrid(x_coords, y_coords)
 points_uniform = np.c_[X.ravel(), Y.ravel()]
+points_minimal = near_minimal_dispersion_samples()
 
 # Compute dispersion for each
 center_random, r_random = compute_dispersion(points_random)
 center_halton, r_halton = compute_dispersion(points_halton)
 center_uniform, r_uniform = compute_dispersion(points_uniform)
+center_minimal, r_minimal = compute_dispersion(points_minimal)
+print(f"Dispersion radii: random={r_random:.4f}, halton={r_halton:.4f}, "
+      f"uniform={r_uniform:.4f}, near-minimal={r_minimal:.4f}")
 
 # Plot Random Sampling
 fig, ax = plt.subplots(figsize=(6, 6))
@@ -126,4 +147,18 @@ ax.set_aspect('equal')
 ax.tick_params(axis='both', which='major', labelsize=tick_fontsize)
 plt.tight_layout()
 plt.savefig('dispersion_uniformgrid.png', bbox_inches='tight')
+plt.close()
+
+# Plot Near-Minimal Dispersion Samples
+fig, ax = plt.subplots(figsize=(6, 6))
+ax.scatter(points_minimal[:, 0], points_minimal[:, 1], color='black', s=20)
+circle_minimal = plt.Circle(center_minimal, r_minimal, color='gray', fill=False, linewidth=2)
+ax.add_patch(circle_minimal)
+ax.plot(center_minimal[0], center_minimal[1], 'x', color='black', markersize=5)
+ax.set_xlim(0, 1)
+ax.set_ylim(0, 1)
+ax.set_aspect('equal')
+ax.tick_params(axis='both', which='major', labelsize=tick_fontsize)
+plt.tight_layout()
+plt.savefig('dispersion_minimal.png', bbox_inches='tight')
 plt.close()
