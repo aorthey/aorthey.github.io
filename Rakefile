@@ -44,7 +44,8 @@ task :proofer => :build do
       %r{doi\.org/10\.1177},
       %r{journals\.sagepub\.com},
       %r{doi\.org/10\.1007},
-      %r{link\.springer\.com}
+      %r{link\.springer\.com},
+      %r{spinningup\.openai\.com}
     ]
   }
   HTMLProofer.check_directory("./_site", options).run
