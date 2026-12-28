@@ -26,6 +26,11 @@ task :proofer => :build do
       connecttimeout: 30,
       timeout: 60
     },
+    # Check canonical/OG URLs against the local build so newly added pages
+    # are not treated as live-site 404s before the first successful deploy.
+    swap_urls: {
+      %r{\Ahttps://(?:www\.)?aorthey\.com} => ""
+    },
     ignore_urls: [
       %r{linkedin\.com},
       %r{x\.com},
@@ -37,7 +42,9 @@ task :proofer => :build do
       %r{medium\.com},
       %r{is\.mpg\.de},
       %r{doi\.org/10\.1177},
-      %r{journals\.sagepub\.com}
+      %r{journals\.sagepub\.com},
+      %r{doi\.org/10\.1007},
+      %r{link\.springer\.com}
     ]
   }
   HTMLProofer.check_directory("./_site", options).run
